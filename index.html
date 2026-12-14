@@ -1,0 +1,1145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlgoVista — Explore the Logic</title>
+
+    <meta name="description" content="Explore algorithms, visualize data structures, and learn DSA through interactive experiences with AlgoVista.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            <span class="logo-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#explore">Explore</a>
+            <a href="#playground">Playground</a>
+            <a href="#games">Games</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#explore" class="nav-button">
+            START EXPLORING
+            <span>↗</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-left">
+
+                <div class="hero-label">
+                    <span class="label-dot"></span>
+                    THE INTERACTIVE DSA PLAYGROUND
+                </div>
+
+                <h1>
+                    THINK IN
+                    <span class="heading-highlight">LOGIC.</span>
+                    <br>
+                    PLAY WITH
+                    <span class="heading-outline">ALGORITHMS.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Algorithms don't have to be complicated.
+                    Explore the logic, watch the magic happen,
+                    and understand every step along the way.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#explore" class="primary-button">
+                        EXPLORE THE PLAYGROUND
+                        <span>↗</span>
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        DISCOVER ALGOVISTA
+                    </a>
+
+                </div>
+
+                <div class="hero-bottom-info">
+
+                    <div class="hero-mini-stat">
+                        <strong>13+</strong>
+                        <span>DSA TOPICS</span>
+                    </div>
+
+                    <div class="hero-mini-stat">
+                        <strong>04</strong>
+                        <span>GAME MODES</span>
+                    </div>
+
+                    <div class="hero-mini-stat">
+                        <strong>∞</strong>
+                        <span>WAYS TO LEARN</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+
+            <div class="hero-visual">
+
+                <div class="visual-top-line">
+                    <span>FIG. 001 — ALGORITHM STUDY</span>
+                    <span>EST. 2026</span>
+                </div>
+
+                <div class="visual-canvas">
+
+                    <div class="visual-sticker sticker-one">
+                        VISUALIZE IT.
+                    </div>
+
+                    <div class="visual-sticker sticker-two">
+                        UNDERSTAND IT.
+                    </div>
+
+                    <!-- SORTING VISUAL -->
+
+                    <div class="visual-card sorting-art">
+
+                        <div class="art-card-heading">
+                            <span>01 / SORTING</span>
+                            <span>ARRAY STUDY</span>
+                        </div>
+
+                        <div class="art-bars">
+                            <div class="art-bar bar-a"></div>
+                            <div class="art-bar bar-b"></div>
+                            <div class="art-bar bar-c"></div>
+                            <div class="art-bar bar-d"></div>
+                            <div class="art-bar bar-e"></div>
+                            <div class="art-bar bar-f"></div>
+                            <div class="art-bar bar-g"></div>
+                            <div class="art-bar bar-h"></div>
+                        </div>
+
+                        <div class="art-card-footer">
+                            <span>COMPARE</span>
+                            <span>SWAP</span>
+                            <span>REPEAT</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TREE VISUAL -->
+
+                    <div class="visual-card tree-art">
+
+                        <span class="art-small-label">02 / TREE STRUCTURE</span>
+
+                        <div class="tree-diagram">
+
+                            <div class="tree-level level-one">
+                                <span>8</span>
+                            </div>
+
+                            <div class="tree-lines">
+                                <i></i>
+                                <i></i>
+                            </div>
+
+                            <div class="tree-level level-two">
+                                <span>4</span>
+                                <span>12</span>
+                            </div>
+
+                            <div class="tree-lines second-lines">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </div>
+
+                            <div class="tree-level level-three">
+                                <span>2</span>
+                                <span>6</span>
+                                <span>10</span>
+                                <span>14</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CODE VISUAL -->
+
+                    <div class="visual-card code-art">
+
+                        <div class="code-top">
+                            <span>03 / LOGIC LAB</span>
+                            <span>JAVA</span>
+                        </div>
+
+                        <div class="code-content">
+                            <p><span>01</span> <b>for</b> (int i = 0; i &lt; n; i++)</p>
+                            <p><span>02</span> &nbsp; compare(arr[i], arr[j]);</p>
+                            <p><span>03</span> &nbsp; <b>if</b> (found) {</p>
+                            <p><span>04</span> &nbsp;&nbsp; return result;</p>
+                            <p><span>05</span> }</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+
+                    <div class="visual-caption">
+                        <span>THE ART OF</span>
+                        <strong>ALGORITHMS.</strong>
+                    </div>
+
+                </div>
+
+                <div class="visual-bottom-line">
+                    <span>LEARN BY SEEING</span>
+                    <span>SCROLL TO EXPLORE ↓</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MARQUEE -->
+
+        <section class="marquee-section">
+
+            <div class="marquee-track">
+                <span>THINK</span>
+                <i>✳</i>
+                <span>EXPLORE</span>
+                <i>✳</i>
+                <span>VISUALIZE</span>
+                <i>✳</i>
+                <span>UNDERSTAND</span>
+                <i>✳</i>
+                <span>THINK</span>
+                <i>✳</i>
+                <span>EXPLORE</span>
+                <i>✳</i>
+                <span>VISUALIZE</span>
+                <i>✳</i>
+            </div>
+
+        </section>
+
+
+        <!-- EXPLORE SECTION -->
+
+        <section class="explore-section section-padding" id="explore">
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-eyebrow">01 / THE KNOWLEDGE LIBRARY</span>
+
+                    <h2>
+                        YOUR DSA
+                        <span>UNIVERSE.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    From the first line of logic to complex algorithms.
+                    Pick a topic and start exploring.
+                </p>
+
+            </div>
+
+
+            <div class="module-grid">
+
+                <a href="modules/sorting/sorting.html" class="module-card sorting-module">
+
+                    <div class="module-card-top">
+                        <span>01 — ARRAYS</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art sorting-mini-art">
+                        <span style="height: 35%"></span>
+                        <span style="height: 70%"></span>
+                        <span style="height: 48%"></span>
+                        <span style="height: 90%"></span>
+                        <span style="height: 58%"></span>
+                        <span style="height: 78%"></span>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Sorting</h3>
+                            <p>Arrange the chaos.</p>
+                        </div>
+                        <span class="module-count">06 ALGORITHMS</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/searching/searching.html" class="module-card searching-module">
+
+                    <div class="module-card-top">
+                        <span>02 — SEARCH</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art search-mini-art">
+                        <div class="search-circle"></div>
+                        <div class="search-line"></div>
+                        <span>?</span>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Searching</h3>
+                            <p>Find what matters.</p>
+                        </div>
+                        <span class="module-count">02 ALGORITHMS</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/recursion/recursion.html" class="module-card recursion-module">
+
+                    <div class="module-card-top">
+                        <span>03 — FUNCTION CALLS</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art recursion-mini-art">
+                        <div class="recursion-box">f(n)</div>
+                        <div class="recursion-branches">
+                            <span>f(n-1)</span>
+                            <span>f(n-2)</span>
+                        </div>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Recursion</h3>
+                            <p>Break it down.</p>
+                        </div>
+                        <span class="module-count">CALL STACK</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/linked-list/linked-list.html" class="module-card linked-module">
+
+                    <div class="module-card-top">
+                        <span>04 — LINEAR STRUCTURES</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art linked-mini-art">
+                        <span>10</span>
+                        <i>→</i>
+                        <span>20</span>
+                        <i>→</i>
+                        <span>30</span>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Linked Lists</h3>
+                            <p>Connect the nodes.</p>
+                        </div>
+                        <span class="module-count">OPERATIONS</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/stack-queue/stack-queue.html" class="module-card stack-module">
+
+                    <div class="module-card-top">
+                        <span>05 — LINEAR STRUCTURES</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art stack-mini-art">
+                        <div class="stack-shape">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="queue-shape">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Stacks & Queues</h3>
+                            <p>Manage the order.</p>
+                        </div>
+                        <span class="module-count">02 STRUCTURES</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/trees/trees.html" class="module-card trees-module">
+
+                    <div class="module-card-top">
+                        <span>06 — NON-LINEAR STRUCTURES</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art trees-mini-art">
+                        <span class="tree-root">A</span>
+                        <div class="tree-branches">
+                            <span>B</span>
+                            <span>C</span>
+                        </div>
+                        <div class="tree-leaves">
+                            <span>D</span>
+                            <span>E</span>
+                            <span>F</span>
+                            <span>G</span>
+                        </div>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Trees</h3>
+                            <p>Grow your logic.</p>
+                        </div>
+                        <span class="module-count">TRAVERSALS</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/graphs/graphs.html" class="module-card graphs-module">
+
+                    <div class="module-card-top">
+                        <span>07 — NETWORKS</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art graphs-mini-art">
+                        <svg viewBox="0 0 220 130" role="img" aria-label="Connected graph nodes">
+                            <g stroke="currentColor" stroke-width="2">
+                                <path d="M110 20 L45 65 L90 110 L175 90 L185 35 L110 20"/>
+                                <path d="M45 65 L175 90 M110 20 L90 110 M110 20 L175 90"/>
+                            </g>
+                            <g fill="currentColor">
+                                <circle cx="110" cy="20" r="9"/>
+                                <circle cx="45" cy="65" r="9"/>
+                                <circle cx="90" cy="110" r="9"/>
+                                <circle cx="175" cy="90" r="9"/>
+                                <circle cx="185" cy="35" r="9"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Graphs</h3>
+                            <p>Explore connections.</p>
+                        </div>
+                        <span class="module-count">BFS & DFS</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/hashing/hashing.html" class="module-card hashing-module">
+
+                    <div class="module-card-top">
+                        <span>08 — DATA MAPPING</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art hashing-mini-art">
+                        <span>01</span>
+                        <span>04</span>
+                        <span>08</span>
+                        <span>12</span>
+                        <span>16</span>
+                        <span>20</span>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Hashing</h3>
+                            <p>Map the values.</p>
+                        </div>
+                        <span class="module-count">HASH TABLES</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/heaps/heaps.html" class="module-card heaps-module">
+
+                    <div class="module-card-top">
+                        <span>09 — PRIORITY STRUCTURES</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art heaps-mini-art">
+                        <span>90</span>
+                        <div>
+                            <span>70</span>
+                            <span>60</span>
+                        </div>
+                        <div>
+                            <span>30</span>
+                            <span>40</span>
+                            <span>20</span>
+                        </div>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Heaps</h3>
+                            <p>Prioritize smartly.</p>
+                        </div>
+                        <span class="module-count">MIN & MAX</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/tries/tries.html" class="module-card tries-module">
+
+                    <div class="module-card-top">
+                        <span>10 — PREFIX TREES</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art tries-mini-art">
+                        <span>T</span>
+                        <div>
+                            <span>R</span>
+                            <span>A</span>
+                        </div>
+                        <div>
+                            <span>E</span>
+                            <span>I</span>
+                        </div>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Tries</h3>
+                            <p>Follow the prefixes.</p>
+                        </div>
+                        <span class="module-count">WORD SEARCH</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/dynamic-programming/dynamic-programming.html" class="module-card dp-module">
+
+                    <div class="module-card-top">
+                        <span>11 — OPTIMIZATION</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art dp-mini-art">
+                        <span>01</span>
+                        <span>01</span>
+                        <span>02</span>
+                        <span>03</span>
+                        <span>05</span>
+                        <span>08</span>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Dynamic Programming</h3>
+                            <p>Build on solutions.</p>
+                        </div>
+                        <span class="module-count">MEMOIZATION</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/greedy/greedy.html" class="module-card greedy-module">
+
+                    <div class="module-card-top">
+                        <span>12 — OPTIMIZATION</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art greedy-mini-art">
+                        <span>01</span>
+                        <i>→</i>
+                        <span>03</span>
+                        <i>→</i>
+                        <span>05</span>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Greedy Algorithms</h3>
+                            <p>Choose the next best.</p>
+                        </div>
+                        <span class="module-count">STRATEGIES</span>
+                    </div>
+
+                </a>
+
+
+                <a href="modules/backtracking/backtracking.html" class="module-card backtracking-module">
+
+                    <div class="module-card-top">
+                        <span>13 — SEARCH STRATEGIES</span>
+                        <span class="module-arrow">↗</span>
+                    </div>
+
+                    <div class="module-art backtracking-mini-art">
+                        <span>START</span>
+                        <div class="backtrack-path">↗ ↘ ↗ ↙ ↗</div>
+                        <span>GOAL</span>
+                    </div>
+
+                    <div class="module-card-bottom">
+                        <div>
+                            <h3>Backtracking</h3>
+                            <p>Try, explore, rethink.</p>
+                        </div>
+                        <span class="module-count">N-QUEENS</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLAYGROUND SECTION -->
+
+        <section class="playground-section section-padding" id="playground">
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-eyebrow">02 / EXPERIMENT WITH LOGIC</span>
+
+                    <h2>
+                        LESS READING.
+                        <span>MORE DOING.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Don't just read how an algorithm works.
+                    Change the inputs, explore the steps,
+                    and see the results yourself.
+                </p>
+
+            </div>
+
+
+            <div class="playground-grid">
+
+                <div class="playground-main-card">
+
+                    <div class="playground-card-label">
+                        INTERACTIVE LAB / 001
+                    </div>
+
+                    <div class="playground-main-content">
+
+                        <div>
+                            <span class="playground-tag">EXPERIMENT 01</span>
+
+                            <h3>
+                                SEE THE
+                                <span>ALGORITHM</span>
+                                IN ACTION.
+                            </h3>
+
+                            <p>
+                                Choose an algorithm, generate an array,
+                                and watch each operation happen step by step.
+                            </p>
+
+                            <a href="modules/sorting/sorting.html" class="dark-button">
+                                OPEN SORTING LAB ↗
+                            </a>
+                        </div>
+
+                        <div class="playground-bars">
+                            <span style="height: 35%"></span>
+                            <span style="height: 70%"></span>
+                            <span style="height: 45%"></span>
+                            <span style="height: 90%"></span>
+                            <span style="height: 60%"></span>
+                            <span style="height: 78%"></span>
+                            <span style="height: 30%"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="playground-card-footer">
+                        <span>INPUT → PROCESS → OUTPUT</span>
+                        <span>001 / SORTING</span>
+                    </div>
+
+                </div>
+
+
+                <div class="playground-side-card">
+
+                    <span class="playground-tag">EXPERIMENT 02</span>
+
+                    <div class="side-card-art">
+                        <div class="side-node">A</div>
+                        <div class="side-node">B</div>
+                        <div class="side-node">C</div>
+                        <div class="side-node">D</div>
+                        <div class="side-node">E</div>
+                        <div class="side-node">F</div>
+                    </div>
+
+                    <h3>FOLLOW THE LOGIC.</h3>
+
+                    <p>
+                        Explore how data moves through different structures.
+                    </p>
+
+                    <a href="modules/trees/trees.html">
+                        EXPLORE STRUCTURES ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAMES SECTION -->
+
+        <section class="games-section section-padding" id="games">
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-eyebrow">03 / THE GAME ROOM</span>
+
+                    <h2>
+                        LEARN IT.
+                        <span>BEAT IT.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Put your understanding to the test.
+                    Solve challenges, predict outputs,
+                    and improve your problem-solving skills.
+                </p>
+
+            </div>
+
+
+            <div class="games-grid">
+
+                <a href="games/quiz-arena/quiz-arena.html" class="game-card quiz-card">
+
+                    <div class="game-card-top">
+                        <span>GAME 01</span>
+                        <span>↗</span>
+                    </div>
+
+                    <div class="game-art quiz-art">
+                        <span>?</span>
+                        <div class="quiz-shapes">A B C D</div>
+                    </div>
+
+                    <div>
+                        <h3>QUIZ ARENA</h3>
+                        <p>Test your DSA knowledge.</p>
+                    </div>
+
+                    <span class="game-action">ENTER ARENA ↗</span>
+
+                </a>
+
+
+                <a href="games/daily-challenge/daily-challenge.html" class="game-card daily-card">
+
+                    <div class="game-card-top">
+                        <span>GAME 02</span>
+                        <span>↗</span>
+                    </div>
+
+                    <div class="game-art daily-art">
+                        <div class="daily-calendar">
+                            <span>MON</span>
+                            <strong>01</strong>
+                        </div>
+                        <span class="daily-star">✳</span>
+                    </div>
+
+                    <div>
+                        <h3>DAILY CHALLENGE</h3>
+                        <p>One problem. Every day.</p>
+                    </div>
+
+                    <span class="game-action">TAKE THE CHALLENGE ↗</span>
+
+                </a>
+
+
+                <a href="games/time-trials/time-trials.html" class="game-card trials-card">
+
+                    <div class="game-card-top">
+                        <span>GAME 03</span>
+                        <span>↗</span>
+                    </div>
+
+                    <div class="game-art trials-art">
+                        <div class="timer-shape">
+                            <span>00:30</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>TIME TRIALS</h3>
+                        <p>Think fast. Solve smart.</p>
+                    </div>
+
+                    <span class="game-action">START THE CLOCK ↗</span>
+
+                </a>
+
+
+                <a href="games/boss-battles/boss-battles.html" class="game-card boss-card">
+
+                    <div class="game-card-top">
+                        <span>GAME 04</span>
+                        <span>↗</span>
+                    </div>
+
+                    <div class="game-art boss-art">
+                        <div class="boss-symbol">B</div>
+                        <span>LEVEL UP</span>
+                    </div>
+
+                    <div>
+                        <h3>BOSS BATTLES</h3>
+                        <p>Take on bigger challenges.</p>
+                    </div>
+
+                    <span class="game-action">FACE THE CHALLENGE ↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING SECTION -->
+
+        <section class="learning-section section-padding" id="learning">
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-eyebrow">04 / YOUR LEARNING DESK</span>
+
+                    <h2>
+                        THE LITTLE
+                        <span>EXTRAS.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Need a quick revision or a clearer explanation?
+                    Your learning resources are right here.
+                </p>
+
+            </div>
+
+
+            <div class="learning-grid">
+
+                <a href="learning/cheat-sheets/cheat-sheets.html" class="learning-card">
+
+                    <span class="learning-number">01</span>
+
+                    <div class="learning-icon cheat-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <h3>CHEAT SHEETS</h3>
+                    <p>Quick revision for busy minds.</p>
+
+                    <span class="learning-link">OPEN NOTES ↗</span>
+
+                </a>
+
+
+                <a href="learning/complexity/complexity.html" class="learning-card">
+
+                    <span class="learning-number">02</span>
+
+                    <div class="learning-icon complexity-icon">
+                        <span>O(n)</span>
+                        <span>O(log n)</span>
+                    </div>
+
+                    <h3>COMPLEXITY EXPLORER</h3>
+                    <p>Understand how efficient your code is.</p>
+
+                    <span class="learning-link">EXPLORE BIG O ↗</span>
+
+                </a>
+
+
+                <a href="learning/roadmap/roadmap.html" class="learning-card">
+
+                    <span class="learning-number">03</span>
+
+                    <div class="learning-icon roadmap-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <h3>LEARNING ROADMAP</h3>
+                    <p>Find your next step.</p>
+
+                    <span class="learning-link">VIEW ROADMAP ↗</span>
+
+                </a>
+
+
+                <a href="learning/glossary/glossary.html" class="learning-card">
+
+                    <span class="learning-number">04</span>
+
+                    <div class="learning-icon glossary-icon">
+                        <strong>ABC</strong>
+                    </div>
+
+                    <h3>DSA GLOSSARY</h3>
+                    <p>Make sense of the terminology.</p>
+
+                    <span class="learning-link">LOOK IT UP ↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS SECTION -->
+
+        <section class="progress-section section-padding">
+
+            <div class="progress-panel">
+
+                <div class="progress-copy">
+
+                    <span class="section-eyebrow">05 / YOUR JOURNEY</span>
+
+                    <h2>
+                        EVERY STEP
+                        <span>COUNTS.</span>
+                    </h2>
+
+                    <p>
+                        Learning DSA is a journey, not a race.
+                        Keep exploring, track your progress,
+                        and celebrate what you've learned.
+                    </p>
+
+                    <a href="progress/progress.html" class="dark-button">
+                        VIEW MY PROGRESS ↗
+                    </a>
+
+                </div>
+
+
+                <div class="progress-visual">
+
+                    <div class="progress-circle">
+                        <span>GO</span>
+                    </div>
+
+                    <div class="progress-note note-one">
+                        KEEP LEARNING
+                    </div>
+
+                    <div class="progress-note note-two">
+                        KEEP GROWING
+                    </div>
+
+                    <div class="progress-bottom-text">
+                        YOUR JOURNEY STARTS HERE.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about-section section-padding" id="about">
+
+            <div class="about-left">
+
+                <span class="section-eyebrow">06 / THE IDEA BEHIND IT</span>
+
+                <h2>
+                    COMPLEX
+                    <span>IDEAS.</span>
+                    <br>
+                    SIMPLE
+                    <span>VISUALS.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="about-right">
+
+                <p>
+                    AlgoVista is an interactive space designed to make
+                    Data Structures and Algorithms easier to understand.
+                </p>
+
+                <p>
+                    Instead of memorizing steps, explore how things work.
+                    See the logic, experiment with the inputs,
+                    and learn at your own pace.
+                </p>
+
+                <div class="about-stamp">
+                    MADE FOR THE CURIOUS.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CTA -->
+
+        <section class="final-cta">
+
+            <div class="cta-decoration">AV.</div>
+
+            <span class="section-eyebrow">READY WHEN YOU ARE</span>
+
+            <h2>
+                LET'S MAKE
+                <br>
+                LOGIC
+                <span>CLICK.</span>
+            </h2>
+
+            <a href="#explore" class="cta-button">
+                ENTER ALGOVISTA
+                <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <a href="#home" class="logo footer-logo">
+                <span class="logo-symbol">A.</span>
+                <span>ALGOVISTA</span>
+            </a>
+
+            <p>
+                PLAY WITH LOGIC.
+                <br>
+                MASTER THE ALGORITHM.
+            </p>
+
+            <a href="#home" class="back-to-top">
+                BACK TO TOP ↑
+            </a>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>© 2026 ALGOVISTA</span>
+
+            <span>BUILT TO MAKE LEARNING VISUAL.</span>
+
+            <span>END OF PAGE / 001</span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

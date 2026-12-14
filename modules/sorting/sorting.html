@@ -1,0 +1,1130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore and visualize sorting algorithms with AlgoVista.">
+
+    <title>Sorting Lab | AlgoVista</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="sorting.css">
+
+    <!-- JavaScript -->
+    <script src="sorting.js" defer></script>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header class="navbar">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-icon">A</span>
+            <span>AlgoVista<span class="logo-dot">.</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="#algorithms">Algorithms</a>
+            <a href="#visualizer">Visualizer</a>
+            <a href="#complexity">Complexity</a>
+        </nav>
+
+        <a href="../../index.html" class="back-btn">
+            <span>←</span> BACK HOME
+        </a>
+
+    </header>
+
+
+
+    <main>
+
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-tag">
+                    <span class="status-dot"></span>
+                    ALGOVISTA / MODULE 01
+                </p>
+
+                <h1>
+                    SORT IT.
+                    <span>SEE IT.</span>
+                    MASTER IT.
+                </h1>
+
+                <p class="hero-description">
+                    What happens when algorithms compete to
+                    organize the same data?
+
+                    Choose your algorithm, create your own
+                    array and watch every step unfold.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#visualizer" class="hero-btn">
+                        START EXPERIMENTING <span>↘</span>
+                    </a>
+
+                    <a href="#algorithms" class="text-btn">
+                        EXPLORE ALGORITHMS
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+
+            <div class="hero-visual">
+
+                <div class="hero-visual-top">
+                    <span>SORTING LAB / 001</span>
+                    <span>INTERACTIVE MODE</span>
+                </div>
+
+
+                <div class="hero-art">
+
+                    <div class="hero-art-label">
+                        ARRAY TRANSFORMATION
+                    </div>
+
+                    <div class="hero-art-bars">
+
+                        <span style="--height: 35%"></span>
+                        <span style="--height: 75%"></span>
+                        <span style="--height: 45%"></span>
+                        <span style="--height: 90%"></span>
+                        <span style="--height: 60%"></span>
+                        <span style="--height: 25%"></span>
+                        <span style="--height: 80%"></span>
+                        <span style="--height: 50%"></span>
+
+                    </div>
+
+                    <div class="hero-art-bottom">
+                        <span>UNSORTED</span>
+                        <span>→</span>
+                        <span>SORTED</span>
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual-bottom">
+                    <span>COMPARE</span>
+                    <span>SWAP</span>
+                    <span>REPEAT</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             TICKER
+        ====================================== -->
+
+        <section class="ticker">
+
+            <div class="ticker-content">
+
+                <span>COMPARE</span>
+                <span>✳</span>
+                <span>SWAP</span>
+                <span>✳</span>
+                <span>VISUALIZE</span>
+                <span>✳</span>
+                <span>UNDERSTAND</span>
+                <span>✳</span>
+
+                <span>COMPARE</span>
+                <span>✳</span>
+                <span>SWAP</span>
+                <span>✳</span>
+                <span>VISUALIZE</span>
+                <span>✳</span>
+                <span>UNDERSTAND</span>
+                <span>✳</span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             ALGORITHM SELECTION
+        ====================================== -->
+
+        <section class="learn-section" id="algorithms">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="section-tag">
+                        THE ALGORITHM COLLECTION / 01
+                    </p>
+
+                    <h2>
+                        CHOOSE YOUR
+                        <span>ALGORITHM.</span>
+                    </h2>
+
+                </div>
+
+                <p class="section-description">
+                    Six different approaches.
+                    One goal: arrange the elements in order.
+                </p>
+
+            </div>
+
+
+
+            <div class="algorithm-cards">
+
+
+                <!-- BUBBLE SORT -->
+
+                <button class="algorithm-card active"
+                    type="button"
+                    data-algorithm="bubble"
+                    aria-pressed="true">
+
+                    <div class="card-top">
+                        <span class="card-number">01 / BASIC</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="algorithm-icon bubble-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div>
+                            <h3>Bubble Sort</h3>
+                            <p>Compare neighbouring elements.</p>
+                        </div>
+
+                        <span class="difficulty beginner">
+                            BEGINNER
+                        </span>
+
+                    </div>
+
+                    <div class="complexity">
+                        TIME: O(N²)
+                    </div>
+
+                </button>
+
+
+
+                <!-- SELECTION SORT -->
+
+                <button class="algorithm-card"
+                    type="button"
+                    data-algorithm="selection"
+                    aria-pressed="false">
+
+                    <div class="card-top">
+                        <span class="card-number">02 / BASIC</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="algorithm-icon selection-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div>
+                            <h3>Selection Sort</h3>
+                            <p>Find the smallest element.</p>
+                        </div>
+
+                        <span class="difficulty beginner">
+                            BEGINNER
+                        </span>
+
+                    </div>
+
+                    <div class="complexity">
+                        TIME: O(N²)
+                    </div>
+
+                </button>
+
+
+
+                <!-- INSERTION SORT -->
+
+                <button class="algorithm-card"
+                    type="button"
+                    data-algorithm="insertion"
+                    aria-pressed="false">
+
+                    <div class="card-top">
+                        <span class="card-number">03 / BASIC</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="algorithm-icon insertion-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div>
+                            <h3>Insertion Sort</h3>
+                            <p>Insert elements in the right place.</p>
+                        </div>
+
+                        <span class="difficulty beginner">
+                            BEGINNER
+                        </span>
+
+                    </div>
+
+                    <div class="complexity">
+                        TIME: O(N²)
+                    </div>
+
+                </button>
+
+
+
+                <!-- MERGE SORT -->
+
+                <button class="algorithm-card"
+                    type="button"
+                    data-algorithm="merge"
+                    aria-pressed="false">
+
+                    <div class="card-top">
+                        <span class="card-number">04 / DIVIDE & CONQUER</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="algorithm-icon merge-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div>
+                            <h3>Merge Sort</h3>
+                            <p>Divide, sort and merge.</p>
+                        </div>
+
+                        <span class="difficulty intermediate">
+                            INTERMEDIATE
+                        </span>
+
+                    </div>
+
+                    <div class="complexity">
+                        TIME: O(N LOG N)
+                    </div>
+
+                </button>
+
+
+
+                <!-- QUICK SORT -->
+
+                <button class="algorithm-card"
+                    type="button"
+                    data-algorithm="quick"
+                    aria-pressed="false">
+
+                    <div class="card-top">
+                        <span class="card-number">05 / DIVIDE & CONQUER</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="algorithm-icon quick-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div>
+                            <h3>Quick Sort</h3>
+                            <p>Choose a pivot and partition.</p>
+                        </div>
+
+                        <span class="difficulty intermediate">
+                            INTERMEDIATE
+                        </span>
+
+                    </div>
+
+                    <div class="complexity">
+                        TIME: O(N LOG N) AVG
+                    </div>
+
+                </button>
+
+
+
+                <!-- BUCKET SORT -->
+
+                <button class="algorithm-card"
+                    type="button"
+                    data-algorithm="bucket"
+                    aria-pressed="false">
+
+                    <div class="card-top">
+                        <span class="card-number">06 / DISTRIBUTION</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="algorithm-icon bucket-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div>
+                            <h3>Bucket Sort</h3>
+                            <p>Group values into buckets.</p>
+                        </div>
+
+                        <span class="difficulty intermediate">
+                            INTERMEDIATE
+                        </span>
+
+                    </div>
+
+                    <div class="complexity">
+                        TIME: O(N + K) AVG
+                    </div>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             VISUALIZER
+        ====================================== -->
+
+        <section class="visualizer-section" id="visualizer">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="section-tag">
+                        EXPERIMENT / 02
+                    </p>
+
+                    <h2>
+                        YOUR ARRAY.
+                        <span>YOUR RULES.</span>
+                    </h2>
+
+                </div>
+
+                <p class="section-description">
+                    Enter your own values or generate a
+                    random array. Then watch the algorithm work.
+                </p>
+
+            </div>
+
+
+
+            <div class="visualizer-box">
+
+
+                <!-- VISUALIZER HEADER -->
+
+                <div class="visualizer-top">
+
+                    <div>
+                        <p class="small-label">
+                            CURRENT ALGORITHM
+                        </p>
+
+                        <h3 id="algorithm-name">
+                            Bubble Sort
+                        </h3>
+                    </div>
+
+                    <div class="status" id="sort-status"
+                        aria-live="polite">
+
+                        <span class="status-dot"></span>
+                        READY TO SORT
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CUSTOM ARRAY INPUT -->
+
+                <div class="input-section">
+
+                    <div class="input-heading">
+
+                        <label for="array-input">
+                            CUSTOM ARRAY INPUT
+                        </label>
+
+                        <span>
+                            ENTER INTEGER VALUES
+                        </span>
+
+                    </div>
+
+
+                    <div class="array-input-row">
+
+                        <input
+                            type="text"
+                            id="array-input"
+                            placeholder="Example: 45, 12, 89, 23, 5, 67"
+                            value="45, 12, 89, 23, 5, 67, 34"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-describedby="input-help array-error"
+                        >
+
+                        <button
+                            type="button"
+                            id="apply-array-btn"
+                            class="apply-btn">
+
+                            APPLY ARRAY ↗
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="input-bottom">
+
+                        <p id="input-help">
+                            Use commas or spaces between numbers.
+                            Negative values and duplicates are allowed.
+                        </p>
+
+                        <span id="array-count">
+                            7 ELEMENTS
+                        </span>
+
+                    </div>
+
+
+                    <p class="input-error"
+                        id="array-error"
+                        role="alert"
+                        aria-live="polite">
+                    </p>
+
+
+                    <button
+                        type="button"
+                        id="new-array-btn"
+                        class="random-array-btn">
+
+                        + GENERATE RANDOM ARRAY
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- ARRAY VISUALIZATION -->
+
+                <div class="visualizer-display">
+
+
+                    <div class="visualizer-display-top">
+
+                        <span>ARRAY VISUALIZATION</span>
+
+                        <span id="array-label">
+                            ORIGINAL ARRAY
+                        </span>
+
+                    </div>
+
+
+                    <div class="bars-container"
+                        id="bars-container"
+                        role="img"
+                        aria-label="Sorting array visualization">
+
+                        <!-- JavaScript will generate bars here -->
+
+                    </div>
+
+
+                    <div class="bar-index-container"
+                        id="bar-index-container">
+
+                        <!-- JavaScript will generate indexes here -->
+
+                    </div>
+
+
+
+                    <!-- LEGEND -->
+
+                    <div class="legend">
+
+                        <div>
+                            <span class="legend-box normal"></span>
+                            <p>UNSORTED</p>
+                        </div>
+
+                        <div>
+                            <span class="legend-box comparing"></span>
+                            <p>COMPARING</p>
+                        </div>
+
+                        <div>
+                            <span class="legend-box sorted"></span>
+                            <p>SORTED</p>
+                        </div>
+
+                        <div>
+                            <span class="legend-box pivot"></span>
+                            <p>PIVOT / KEY</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SORTING CONTROLS -->
+
+                <div class="controls-section">
+
+
+                    <div class="visualizer-controls">
+
+                        <button
+                            type="button"
+                            id="start-btn"
+                            class="control-btn start-btn">
+
+                            START SORTING
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="pause-btn"
+                            class="control-btn pause-btn"
+                            disabled>
+
+                            PAUSE
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="step-btn"
+                            class="control-btn step-btn">
+
+                            NEXT STEP →
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="reset-btn"
+                            class="control-btn reset-btn">
+
+                            RESET
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- SPEED CONTROL -->
+
+                    <div class="speed-control">
+
+                        <div class="speed-heading">
+
+                            <label for="speed">
+                                ANIMATION SPEED
+                            </label>
+
+                            <span id="speed-value">
+                                NORMAL
+                            </span>
+
+                        </div>
+
+
+                        <input
+                            type="range"
+                            id="speed"
+                            min="1"
+                            max="5"
+                            value="3"
+                            step="1"
+                        >
+
+                        <div class="speed-labels">
+                            <span>SLOW</span>
+                            <span>FAST</span>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- STATISTICS -->
+
+                <div class="sorting-stats">
+
+                    <div class="stat-box">
+
+                        <p>COMPARISONS</p>
+
+                        <h3 id="comparisons">
+                            0
+                        </h3>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <p>SWAPS / MOVES</p>
+
+                        <h3 id="swaps">
+                            0
+                        </h3>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <p>ARRAY SIZE</p>
+
+                        <h3 id="array-size">
+                            7
+                        </h3>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <p>STEPS</p>
+
+                        <h3 id="step-count">
+                            0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STEP INFORMATION -->
+
+                <div class="step-info">
+
+                    <div class="step-info-heading">
+
+                        <span>WHAT IS HAPPENING?</span>
+
+                        <span id="step-progress">
+                            STEP 0
+                        </span>
+
+                    </div>
+
+
+                    <p id="step-info" aria-live="polite">
+                        Select an algorithm and press start
+                        to begin the visualization.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             ALGORITHM EXPLANATION
+        ====================================== -->
+
+        <section class="explanation-section">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="section-tag">
+                        UNDERSTAND THE LOGIC / 03
+                    </p>
+
+                    <h2>
+                        BEHIND THE
+                        <span>STEPS.</span>
+                    </h2>
+
+                </div>
+
+                <p class="section-description">
+                    Don't just watch the bars move.
+                    Understand the logic behind every algorithm.
+                </p>
+
+            </div>
+
+
+
+            <div class="explanation-grid">
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="explanation-card">
+
+                    <div class="explanation-card-top">
+                        <span>01 / CONCEPT</span>
+                    </div>
+
+                    <h3 id="explanation-title">
+                        How does Bubble Sort work?
+                    </h3>
+
+                    <p id="algorithm-description">
+                        Bubble Sort repeatedly compares
+                        neighbouring elements. If they are
+                        in the wrong order, it swaps them.
+
+                        This process continues until the
+                        entire array is sorted.
+                    </p>
+
+
+                    <div class="key-idea">
+
+                        <span>KEY IDEA</span>
+
+                        <p id="key-idea">
+                            The largest unsorted element
+                            moves towards the end in each pass.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PSEUDOCODE -->
+
+                <div class="explanation-card pseudocode-card">
+
+                    <div class="explanation-card-top">
+                        <span>02 / PSEUDOCODE</span>
+                        <span>LOGIC VIEW</span>
+                    </div>
+
+                    <h3>Algorithm Logic</h3>
+
+
+                    <pre id="pseudocode"><code>for i = 0 to n - 1
+    for j = 0 to n - i - 2
+
+        if arr[j] > arr[j + 1]
+            swap arr[j], arr[j + 1]
+
+return arr</code></pre>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             COMPLEXITY TABLE
+        ====================================== -->
+
+        <section class="complexity-section" id="complexity">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="section-tag">
+                        PERFORMANCE CHECK / 04
+                    </p>
+
+                    <h2>
+                        KNOW THE
+                        <span>COMPLEXITY.</span>
+                    </h2>
+
+                </div>
+
+                <p class="section-description">
+                    Compare the performance of all six
+                    sorting algorithms.
+                </p>
+
+            </div>
+
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ALGORITHM</th>
+                            <th>BEST CASE</th>
+                            <th>AVERAGE CASE</th>
+                            <th>WORST CASE</th>
+                            <th>SPACE</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+                            <td>Bubble Sort</td>
+                            <td>O(N)</td>
+                            <td>O(N²)</td>
+                            <td>O(N²)</td>
+                            <td>O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Selection Sort</td>
+                            <td>O(N²)</td>
+                            <td>O(N²)</td>
+                            <td>O(N²)</td>
+                            <td>O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Insertion Sort</td>
+                            <td>O(N)</td>
+                            <td>O(N²)</td>
+                            <td>O(N²)</td>
+                            <td>O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Merge Sort</td>
+                            <td>O(N LOG N)</td>
+                            <td>O(N LOG N)</td>
+                            <td>O(N LOG N)</td>
+                            <td>O(N)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Quick Sort</td>
+                            <td>O(N LOG N)</td>
+                            <td>O(N LOG N)</td>
+                            <td>O(N²)</td>
+                            <td>O(LOG N) AVG</td>
+                        </tr>
+
+                        <tr>
+                            <td>Bucket Sort</td>
+                            <td>O(N + K)</td>
+                            <td>O(N + K)</td>
+                            <td>O(N²)</td>
+                            <td>O(N + K)</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="table-note">
+                N = number of elements.
+                K = number of buckets.
+                Complexity depends on the implementation
+                and input distribution.
+            </p>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             FINAL CTA
+        ====================================== -->
+
+        <section class="final-section">
+
+            <p class="section-tag">
+                END OF MODULE / 01
+            </p>
+
+            <h2>
+                LOGIC OVER
+                <span>GUESSWORK.</span>
+            </h2>
+
+            <p>
+                You have explored six ways to sort.
+                Now try different inputs and see which
+                algorithm works best for your experiment.
+            </p>
+
+            <a href="#visualizer" class="hero-btn">
+                TRY ANOTHER ARRAY ↗
+            </a>
+
+        </section>
+
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <a href="../../index.html" class="logo">
+                <span class="logo-icon">A</span>
+                <span>AlgoVista<span class="logo-dot">.</span></span>
+            </a>
+
+            <p>
+                PLAY WITH LOGIC.
+                MASTER THE ALGORITHM.
+            </p>
+
+            <a href="#top" class="back-to-top">
+                BACK TO TOP ↑
+            </a>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="year">2026</span> ALGOVISTA
+            </span>
+
+            <span>
+                BUILT TO MAKE DSA VISUAL.
+            </span>
+
+            <a href="../../index.html">
+                HOME ↗
+            </a>
+
+        </div>
+
+    </footer>
+
+
+
+</body>
+
+</html>
