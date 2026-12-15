@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphs Lab | AlgoVista</title>
+    <link rel="stylesheet" href="graphs.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-mark">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="#visualizer">VISUALIZER</a>
+            <a href="#learn">LEARN</a>
+            <a href="#complexity">COMPLEXITY</a>
+        </nav>
+
+        <a href="#visualizer" class="nav-button">
+            START EXPLORING <span>↗</span>
+        </a>
+
+    </header>
+
+
+    <!-- INTRO -->
+
+    <main>
+
+        <section class="page-intro">
+
+            <div class="intro-content">
+
+                <p class="eyebrow">
+                    <span class="status-dot"></span>
+                    THE INTERACTIVE DSA PLAYGROUND
+                </p>
+
+                <h1>
+                    CONNECT THE
+                    <span class="highlight">DOTS.</span>
+                    <br>
+                    EXPLORE
+                    <span class="outline-text">GRAPHS.</span>
+                </h1>
+
+                <p class="intro-description">
+                    Every node has a connection. Discover how graphs
+                    represent relationships, explore paths and understand
+                    how algorithms move through a network.
+                </p>
+
+                <div class="intro-buttons">
+
+                    <a href="#visualizer" class="primary-button">
+                        EXPLORE THE GRAPH <span>↗</span>
+                    </a>
+
+                    <a href="#learn" class="secondary-button">
+                        DISCOVER GRAPHS
+                    </a>
+
+                </div>
+
+                <div class="intro-stats">
+
+                    <div class="intro-stat">
+                        <h3>04</h3>
+                        <p>GRAPH TYPES</p>
+                    </div>
+
+                    <div class="intro-stat">
+                        <h3>03</h3>
+                        <p>ALGORITHMS</p>
+                    </div>
+
+                    <div class="intro-stat">
+                        <h3>∞</h3>
+                        <p>CONNECTIONS</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTRO ILLUSTRATION -->
+
+            <div class="intro-visual">
+
+                <div class="visual-label">
+                    <span>FIG. 006 — GRAPH STUDY</span>
+                    <span>EST. 2026</span>
+                </div>
+
+                <div class="illustration-board">
+
+                    <svg class="intro-graph" viewBox="0 0 440 290">
+
+                        <g class="illustration-edges">
+                            <line x1="220" y1="45" x2="105" y2="120"/>
+                            <line x1="220" y1="45" x2="335" y2="120"/>
+                            <line x1="105" y1="120" x2="75" y2="230"/>
+                            <line x1="105" y1="120" x2="220" y2="220"/>
+                            <line x1="335" y1="120" x2="365" y2="230"/>
+                            <line x1="335" y1="120" x2="220" y2="220"/>
+                            <line x1="75" y1="230" x2="220" y2="220"/>
+                            <line x1="220" y1="220" x2="365" y2="230"/>
+                        </g>
+
+                        <g class="illustration-vertices">
+                            <circle cx="220" cy="45" r="24"/>
+                            <circle cx="105" cy="120" r="24"/>
+                            <circle cx="335" cy="120" r="24"/>
+                            <circle cx="75" cy="230" r="24"/>
+                            <circle cx="220" cy="220" r="24"/>
+                            <circle cx="365" cy="230" r="24"/>
+                        </g>
+
+                        <g class="illustration-labels">
+                            <text x="220" y="50">A</text>
+                            <text x="105" y="125">B</text>
+                            <text x="335" y="125">C</text>
+                            <text x="75" y="235">D</text>
+                            <text x="220" y="225">E</text>
+                            <text x="365" y="235">F</text>
+                        </g>
+
+                    </svg>
+
+                    <span class="illustration-sticker">
+                        CONNECT. EXPLORE. REPEAT.
+                    </span>
+
+                </div>
+
+                <div class="visual-footer">
+                    <span>LEARN BY CONNECTING</span>
+                    <span>SCROLL TO EXPLORE ↓</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TICKER -->
+
+        <div class="ticker">
+
+            <div class="ticker-content">
+
+                <span>CONNECT</span>
+                <span class="ticker-star">✳</span>
+                <span>EXPLORE</span>
+                <span class="ticker-star">✳</span>
+                <span>TRAVERSE</span>
+                <span class="ticker-star">✳</span>
+                <span>DISCOVER</span>
+                <span class="ticker-star">✳</span>
+                <span>CONNECT</span>
+                <span class="ticker-star">✳</span>
+                <span>EXPLORE</span>
+                <span class="ticker-star">✳</span>
+                <span>TRAVERSE</span>
+                <span class="ticker-star">✳</span>
+                <span>DISCOVER</span>
+                <span class="ticker-star">✳</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- GRAPH VISUALIZER -->
+
+        <section class="visualizer-section" id="visualizer">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">01 / INTERACTIVE WORKSPACE</p>
+
+                    <h2>
+                        BUILD YOUR
+                        <span class="highlight">GRAPH.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Create your own network, connect vertices and
+                        run graph algorithms. Every connection matters.
+                    </p>
+                </div>
+
+                <span class="section-number">FIG. 001</span>
+
+            </div>
+
+
+            <div class="workspace-grid">
+
+
+                <!-- LEFT CONTROL PANEL -->
+
+                <aside class="control-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <p class="eyebrow">GRAPH CONTROLS</p>
+                            <h3>Build Network</h3>
+                        </div>
+
+                        <span class="panel-number">01</span>
+
+                    </div>
+
+
+                    <!-- GRAPH SETTINGS -->
+
+                    <div class="input-group">
+
+                        <label for="graph-type">GRAPH DIRECTION</label>
+
+                        <select id="graph-type">
+                            <option value="undirected">Undirected</option>
+                            <option value="directed">Directed</option>
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="weighted-toggle">EDGE WEIGHTS</label>
+
+                        <select id="weighted-toggle">
+                            <option value="weighted">Weighted</option>
+                            <option value="unweighted">Unweighted</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- ADD VERTEX -->
+
+                    <div class="operation-section">
+
+                        <p class="operation-heading">01 / VERTICES</p>
+
+                        <div class="input-group">
+
+                            <label for="vertex-value">VERTEX LABEL</label>
+
+                            <input
+                                type="text"
+                                id="vertex-value"
+                                placeholder="Example: A"
+                                maxlength="8"
+                            >
+
+                        </div>
+
+                        <button class="action-button yellow-button" id="add-vertex-btn">
+                            ADD VERTEX <span>+</span>
+                        </button>
+
+                        <button class="action-button light-button" id="remove-vertex-btn">
+                            REMOVE VERTEX <span>−</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- ADD EDGE -->
+
+                    <div class="operation-section">
+
+                        <p class="operation-heading">02 / CONNECTIONS</p>
+
+                        <div class="input-group">
+
+                            <label for="edge-from">SOURCE VERTEX</label>
+
+                            <input
+                                type="text"
+                                id="edge-from"
+                                placeholder="Example: A"
+                                maxlength="8"
+                            >
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="edge-to">DESTINATION VERTEX</label>
+
+                            <input
+                                type="text"
+                                id="edge-to"
+                                placeholder="Example: B"
+                                maxlength="8"
+                            >
+
+                        </div>
+
+                        <div class="input-group" id="weight-input-group">
+
+                            <label for="edge-weight">EDGE WEIGHT</label>
+
+                            <input
+                                type="number"
+                                id="edge-weight"
+                                placeholder="Example: 5"
+                                min="0"
+                                step="1"
+                            >
+
+                        </div>
+
+                        <button class="action-button cyan-button" id="add-edge-btn">
+                            ADD CONNECTION <span>↗</span>
+                        </button>
+
+                        <button class="action-button light-button" id="remove-edge-btn">
+                            REMOVE CONNECTION <span>−</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- ALGORITHMS -->
+
+                    <div class="operation-section">
+
+                        <p class="operation-heading">03 / ALGORITHMS</p>
+
+                        <div class="input-group">
+
+                            <label for="start-vertex">START VERTEX</label>
+
+                            <input
+                                type="text"
+                                id="start-vertex"
+                                placeholder="Example: A"
+                                maxlength="8"
+                            >
+
+                        </div>
+
+                        <button class="action-button purple-button" id="bfs-btn">
+                            RUN BFS <span>→</span>
+                        </button>
+
+                        <button class="action-button purple-button" id="dfs-btn">
+                            RUN DFS <span>→</span>
+                        </button>
+
+
+                        <div class="input-group destination-input">
+
+                            <label for="destination-vertex">DESTINATION VERTEX</label>
+
+                            <input
+                                type="text"
+                                id="destination-vertex"
+                                placeholder="Example: F"
+                                maxlength="8"
+                            >
+
+                        </div>
+
+                        <button class="action-button orange-button" id="dijkstra-btn">
+                            SHORTEST PATH <span>↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- WORKSPACE ACTIONS -->
+
+                    <div class="list-actions">
+
+                        <button class="secondary-button" id="sample-btn">
+                            LOAD SAMPLE GRAPH
+                        </button>
+
+                        <button class="danger-button" id="reset-btn">
+                            CLEAR GRAPH
+                        </button>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- RIGHT VISUALIZATION -->
+
+                <div class="visualizer-panel">
+
+                    <div class="visualizer-header">
+
+                        <div>
+                            <p class="eyebrow">LIVE GRAPH VISUALIZATION</p>
+                            <h3>Network View</h3>
+                        </div>
+
+                        <span class="live-indicator">
+                            <span class="status-dot"></span>
+                            <span id="visualization-status">READY</span>
+                        </span>
+
+                    </div>
+
+
+                    <!-- STATS -->
+
+                    <div class="graph-stats">
+
+                        <div class="stat-card">
+                            <p>VERTICES</p>
+                            <h3 id="vertex-count">0</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>EDGES</p>
+                            <h3 id="edge-count">0</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>GRAPH TYPE</p>
+                            <h3 id="direction-stat">UNDIRECTED</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>WEIGHTED</p>
+                            <h3 id="weight-stat">YES</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- GRAPH CANVAS -->
+
+                    <div class="graph-canvas">
+
+                        <div class="canvas-label">
+                            <span>FIG. 002 — NETWORK MAP</span>
+                            <span>INTERACTIVE</span>
+                        </div>
+
+                        <svg
+                            id="graph-svg"
+                            viewBox="0 0 800 500"
+                            role="img"
+                            aria-label="Interactive graph visualization"
+                        >
+
+                            <defs>
+
+                                <marker
+                                    id="arrowhead"
+                                    markerWidth="8"
+                                    markerHeight="8"
+                                    refX="6"
+                                    refY="3"
+                                    orient="auto"
+                                >
+                                    <path
+                                        d="M0,0 L0,6 L6,3 z"
+                                        fill="#171717"
+                                    />
+                                </marker>
+
+                            </defs>
+
+                            <g id="edges-layer"></g>
+                            <g id="vertices-layer"></g>
+
+                        </svg>
+
+                        <div class="empty-message" id="empty-message">
+                            YOUR GRAPH STARTS HERE.
+                            <br>
+                            ADD A VERTEX TO BEGIN.
+                        </div>
+
+                    </div>
+
+
+                    <!-- LEGEND -->
+
+                    <div class="graph-legend">
+
+                        <span>
+                            <i class="legend-node"></i>
+                            VERTEX
+                        </span>
+
+                        <span>
+                            <i class="legend-edge"></i>
+                            EDGE
+                        </span>
+
+                        <span>
+                            <i class="legend-highlight"></i>
+                            VISITED
+                        </span>
+
+                        <span>
+                            <i class="legend-path"></i>
+                            SHORTEST PATH
+                        </span>
+
+                    </div>
+
+
+                    <!-- ALGORITHM RESULT -->
+
+                    <div class="result-panel">
+
+                        <div class="result-heading">
+
+                            <p class="eyebrow">ALGORITHM OUTPUT</p>
+
+                            <span id="result-type">WAITING</span>
+
+                        </div>
+
+                        <div id="result-output" class="result-output">
+                            Algorithm results will appear here.
+                        </div>
+
+                        <div id="result-details" class="result-details">
+                            Select an algorithm to explore your graph.
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADJACENCY LIST -->
+
+                    <div class="representation-grid">
+
+                        <div class="representation-card">
+
+                            <div class="representation-heading">
+                                <h4>ADJACENCY LIST</h4>
+                                <span>01</span>
+                            </div>
+
+                            <pre id="adjacency-list">No vertices added yet.</pre>
+
+                        </div>
+
+
+                        <div class="representation-card">
+
+                            <div class="representation-heading">
+                                <h4>ADJACENCY MATRIX</h4>
+                                <span>02</span>
+                            </div>
+
+                            <div class="matrix-wrapper">
+                                <table id="adjacency-matrix">
+                                    <tbody>
+                                        <tr>
+                                            <td>Empty graph</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING SECTION -->
+
+        <section class="learning-section" id="learn">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">02 / UNDERSTAND THE STRUCTURE</p>
+
+                    <h2>
+                        WHAT MAKES A
+                        <span class="highlight">GRAPH?</span>
+                    </h2>
+
+                    <p class="section-description">
+                        A graph is a collection of vertices connected
+                        through edges. It helps represent relationships
+                        between different objects.
+                    </p>
+                </div>
+
+                <span class="section-number">FIG. 003</span>
+
+            </div>
+
+
+            <!-- TERMINOLOGY -->
+
+            <div class="terminology-grid">
+
+                <article class="term-card">
+                    <span class="term-number">01 / V</span>
+                    <h3>Vertex</h3>
+                    <p>A vertex is a node or point in a graph.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">02 / E</span>
+                    <h3>Edge</h3>
+                    <p>An edge connects two vertices.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">03 / DEG</span>
+                    <h3>Degree</h3>
+                    <p>The number of edges connected to a vertex in an undirected graph.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">04 / PATH</span>
+                    <h3>Path</h3>
+                    <p>A sequence of vertices connected by edges.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">05 / LOOP</span>
+                    <h3>Cycle</h3>
+                    <p>A path that starts and ends at the same vertex.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">06 / LINK</span>
+                    <h3>Connected Graph</h3>
+                    <p>A graph where every pair of vertices has a path between them.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">07 / W</span>
+                    <h3>Weight</h3>
+                    <p>A value assigned to an edge, such as distance or cost.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">08 / DEG</span>
+                    <h3>Adjacent</h3>
+                    <p>Two vertices are adjacent when an edge connects them.</p>
+                </article>
+
+            </div>
+
+
+            <!-- GRAPH TYPES -->
+
+            <div class="tree-types-section">
+
+                <p class="eyebrow">GRAPH CLASSIFICATION</p>
+
+                <h3>
+                    FOUR WAYS TO
+                    <span class="outline-text">CONNECT.</span>
+                </h3>
+
+                <div class="tree-types-grid">
+
+                    <article class="type-card">
+
+                        <span class="type-number">TYPE 01</span>
+
+                        <h4>Undirected Graph</h4>
+
+                        <p>
+                            Edges have no direction. The connection works
+                            both ways.
+                        </p>
+
+                        <div class="type-mini">
+                            <span>A</span>
+                            <i>—</i>
+                            <span>B</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="type-card">
+
+                        <span class="type-number">TYPE 02</span>
+
+                        <h4>Directed Graph</h4>
+
+                        <p>
+                            Edges have a direction, represented by arrows.
+                        </p>
+
+                        <div class="type-mini">
+                            <span>A</span>
+                            <i>→</i>
+                            <span>B</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="type-card">
+
+                        <span class="type-number">TYPE 03</span>
+
+                        <h4>Weighted Graph</h4>
+
+                        <p>
+                            Each edge has a value representing distance,
+                            cost or another measurement.
+                        </p>
+
+                        <div class="type-mini">
+                            <span>A</span>
+                            <i>— 5 —</i>
+                            <span>B</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="type-card">
+
+                        <span class="type-number">TYPE 04</span>
+
+                        <h4>Unweighted Graph</h4>
+
+                        <p>
+                            Edges represent connections without an
+                            assigned numerical weight.
+                        </p>
+
+                        <div class="type-mini">
+                            <span>A</span>
+                            <i>——</i>
+                            <span>B</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- BFS AND DFS -->
+
+            <div class="traversal-learning">
+
+                <p class="eyebrow">TRAVERSAL METHODS</p>
+
+                <h3>
+                    BFS OR
+                    <span class="highlight">DFS?</span>
+                </h3>
+
+                <div class="comparison-grid">
+
+                    <article class="comparison-card">
+
+                        <span class="term-number">01 / BFS</span>
+
+                        <h4>Breadth First Search</h4>
+
+                        <p>
+                            Explores all nearby vertices first before
+                            moving to the next level.
+                        </p>
+
+                        <strong>Uses: Queue</strong>
+
+                        <small>Useful for finding the shortest path in an unweighted graph.</small>
+
+                    </article>
+
+
+                    <article class="comparison-card">
+
+                        <span class="term-number">02 / DFS</span>
+
+                        <h4>Depth First Search</h4>
+
+                        <p>
+                            Explores one path as deeply as possible before
+                            backtracking.
+                        </p>
+
+                        <strong>Uses: Stack / Recursion</strong>
+
+                        <small>Useful for exploring components and detecting cycles.</small>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATIONS -->
+
+            <div class="applications-section">
+
+                <p class="eyebrow">GRAPHS IN THE REAL WORLD</p>
+
+                <h3>
+                    CONNECTIONS
+                    <span class="outline-text">EVERYWHERE.</span>
+                </h3>
+
+                <div class="applications-grid">
+
+                    <article class="application-card">
+                        <span>01</span>
+                        <h4>Social Networks</h4>
+                        <p>People are vertices and relationships are edges.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span>02</span>
+                        <h4>Navigation</h4>
+                        <p>Locations connect through roads and routes.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span>03</span>
+                        <h4>Computer Networks</h4>
+                        <p>Devices communicate through network connections.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span>04</span>
+                        <h4>Recommendations</h4>
+                        <p>Graphs help represent relationships between users and items.</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPLEXITY -->
+
+        <section class="complexity-section" id="complexity">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">03 / PERFORMANCE STUDY</p>
+
+                    <h2>
+                        KNOW THE
+                        <span class="highlight">COST.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Understand how graph algorithms scale as the
+                        number of vertices and edges increases.
+                    </p>
+                </div>
+
+                <span class="section-number">FIG. 004</span>
+
+            </div>
+
+
+            <div class="complexity-table-wrapper">
+
+                <table class="complexity-table">
+
+                    <thead>
+                        <tr>
+                            <th>ALGORITHM</th>
+                            <th>TIME COMPLEXITY</th>
+                            <th>SPACE COMPLEXITY</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>BFS</td>
+                            <td>O(V + E)</td>
+                            <td>O(V)</td>
+                        </tr>
+
+                        <tr>
+                            <td>DFS</td>
+                            <td>O(V + E)</td>
+                            <td>O(V)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Dijkstra</td>
+                            <td>O((V + E) log V)</td>
+                            <td>O(V + E)</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="complexity-note">
+                V = number of vertices. E = number of edges.
+                Dijkstra's listed complexity assumes an adjacency list
+                and a priority queue implemented with a binary heap.
+            </p>
+
+        </section>
+
+
+        <!-- CODE EXAMPLES -->
+
+        <section class="code-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">04 / THINK IN CODE</p>
+
+                    <h2>
+                        SEE THE
+                        <span class="highlight">LOGIC.</span>
+                    </h2>
+
+                </div>
+
+                <span class="section-number">FIG. 005</span>
+
+            </div>
+
+
+            <div class="code-grid">
+
+                <article class="code-card">
+
+                    <div class="code-card-header">
+                        <span>BFS — BREADTH FIRST SEARCH</span>
+                        <span>JAVA</span>
+                    </div>
+
+                    <pre><code>void bfs(int start) {
+
+    Queue&lt;Integer&gt; q = new LinkedList&lt;&gt;();
+
+    boolean[] visited = new boolean[n];
+
+    q.add(start);
+    visited[start] = true;
+
+    while (!q.isEmpty()) {
+
+        int node = q.poll();
+
+        System.out.println(node);
+
+        for (int next : graph[node]) {
+
+            if (!visited[next]) {
+
+                visited[next] = true;
+                q.add(next);
+
+            }
+
+        }
+
+    }
+}</code></pre>
+
+                </article>
+
+
+                <article class="code-card">
+
+                    <div class="code-card-header">
+                        <span>DFS — DEPTH FIRST SEARCH</span>
+                        <span>JAVA</span>
+                    </div>
+
+                    <pre><code>void dfs(int node) {
+
+    visited[node] = true;
+
+    System.out.println(node);
+
+    for (int next : graph[node]) {
+
+        if (!visited[next]) {
+
+            dfs(next);
+
+        }
+
+    }
+}</code></pre>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHALLENGE -->
+
+        <section class="challenge-section">
+
+            <div class="challenge-content">
+
+                <p class="eyebrow">05 / QUICK KNOWLEDGE CHECK</p>
+
+                <h2>
+                    THINK YOU
+                    <span class="outline-text">GOT IT?</span>
+                </h2>
+
+                <p>
+                    Which data structure is commonly used by
+                    Breadth First Search to explore vertices level by level?
+                </p>
+
+                <div class="challenge-options">
+
+                    <button class="challenge-option" data-answer="wrong">
+                        A. Stack
+                    </button>
+
+                    <button class="challenge-option" data-answer="correct">
+                        B. Queue
+                    </button>
+
+                    <button class="challenge-option" data-answer="wrong">
+                        C. Array
+                    </button>
+
+                    <button class="challenge-option" data-answer="wrong">
+                        D. Tree
+                    </button>
+
+                </div>
+
+                <p id="challenge-feedback" aria-live="polite">
+                    Select your answer to check your understanding.
+                </p>
+
+            </div>
+
+            <div class="challenge-decoration">
+                <span>GRAPH THEORY</span>
+                <span>G</span>
+                <span>THINK. CONNECT. SOLVE.</span>
+            </div>
+
+        </section>
+
+
+        <!-- MODULE NAVIGATION -->
+
+        <section class="module-navigation">
+
+            <a href="../sorting/sorting.html" class="module-nav-card">
+                <span>← PREVIOUS MODULE</span>
+                <h3>Sorting Lab</h3>
+            </a>
+
+            <a href="../greedy/greedy.html" class="module-nav-card next-module">
+                <span>NEXT MODULE →</span>
+                <h3>Greedy Algorithms</h3>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>ALGOVISTA — PLAY WITH LOGIC. MASTER THE ALGORITHM.</p>
+
+        <span class="footer-copy">
+            © <span id="year"></span> ALGOVISTA. BUILT TO EXPLORE.
+        </span>
+
+    </footer>
+
+
+    <script src="graphs.js"></script>
+
+</body>
+
+</html>

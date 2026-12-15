@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trees Lab | AlgoVista</title>
+    <link rel="stylesheet" href="trees.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-mark">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="#visualizer">PLAYGROUND</a>
+            <a href="#learn">LEARN</a>
+            <a href="#complexity">COMPLEXITY</a>
+        </nav>
+
+        <a href="#visualizer" class="nav-button">
+            START EXPLORING <span>↗</span>
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- INTRO -->
+        <section class="page-intro">
+
+            <div class="intro-content">
+
+                <p class="eyebrow">
+                    <span class="status-dot"></span>
+                    ALGOVISTA / DATA STRUCTURES / 04
+                </p>
+
+                <h1>
+                    BUILD THE
+                    <span class="highlight">TREE.</span>
+                    <br>
+                    FIND THE
+                    <span class="outline-text">LOGIC.</span>
+                </h1>
+
+                <p class="intro-description">
+                    Data doesn't always move in a straight line.
+                    Explore hierarchical structures, build your own
+                    Binary Search Tree and watch every operation unfold.
+                </p>
+
+                <div class="intro-buttons">
+
+                    <a href="#visualizer" class="primary-button">
+                        OPEN PLAYGROUND <span>↗</span>
+                    </a>
+
+                    <a href="#learn" class="secondary-button">
+                        DISCOVER THE LOGIC
+                    </a>
+
+                </div>
+
+                <div class="intro-stats">
+
+                    <div class="intro-stat">
+                        <h3>04</h3>
+                        <p>TRAVERSALS</p>
+                    </div>
+
+                    <div class="intro-stat">
+                        <h3>10+</h3>
+                        <p>TREE CONCEPTS</p>
+                    </div>
+
+                    <div class="intro-stat">
+                        <h3>O(log n)</h3>
+                        <p>AVERAGE BST SEARCH</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TREE ILLUSTRATION -->
+            <div class="intro-visual">
+
+                <div class="visual-label">
+                    <span>FIG. 004 — HIERARCHICAL STRUCTURE</span>
+                    <span>EST. 2026</span>
+                </div>
+
+                <div class="illustration-board">
+
+                    <div class="illustration-tree">
+
+                        <div class="illustration-node root-node">50</div>
+
+                        <div class="illustration-branches">
+                            <div class="branch-column">
+
+                                <div class="illustration-node">30</div>
+
+                                <div class="small-branch">
+                                    <span class="illustration-node">20</span>
+                                    <span class="illustration-node">40</span>
+                                </div>
+
+                            </div>
+
+                            <div class="branch-column">
+
+                                <div class="illustration-node">70</div>
+
+                                <div class="small-branch">
+                                    <span class="illustration-node">60</span>
+                                    <span class="illustration-node">80</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="illustration-sticker">
+                        ROOT TO LEAF.
+                    </div>
+
+                </div>
+
+                <div class="visual-footer">
+                    <span>LEARN BY SEEING</span>
+                    <span>SCROLL TO EXPLORE ↓</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TICKER -->
+        <section class="ticker">
+
+            <div class="ticker-content">
+
+                <span>ROOT</span>
+                <span class="ticker-star">✳</span>
+                <span>BRANCH</span>
+                <span class="ticker-star">✳</span>
+                <span>LEAF</span>
+                <span class="ticker-star">✳</span>
+                <span>TRAVERSE</span>
+                <span class="ticker-star">✳</span>
+                <span>INSERT</span>
+                <span class="ticker-star">✳</span>
+                <span>SEARCH</span>
+                <span class="ticker-star">✳</span>
+
+                <span>ROOT</span>
+                <span class="ticker-star">✳</span>
+                <span>BRANCH</span>
+                <span class="ticker-star">✳</span>
+                <span>LEAF</span>
+                <span class="ticker-star">✳</span>
+                <span>TRAVERSE</span>
+                <span class="ticker-star">✳</span>
+                <span>INSERT</span>
+                <span class="ticker-star">✳</span>
+                <span>SEARCH</span>
+                <span class="ticker-star">✳</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISUALIZER -->
+        <section class="visualizer-section" id="visualizer">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">01 / INTERACTIVE PLAYGROUND</p>
+
+                    <h2>
+                        GROW YOUR
+                        <span class="highlight">TREE.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Insert values, search for nodes, delete elements
+                        and explore all four traversal methods.
+                    </p>
+
+                </div>
+
+                <span class="section-number">LAB. 001</span>
+
+            </div>
+
+
+            <div class="workspace-grid">
+
+                <!-- CONTROL PANEL -->
+                <aside class="control-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <p class="eyebrow">02 / OPERATIONS</p>
+                            <h3>Control Center</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="node-value">NODE VALUE</label>
+
+                        <input
+                            type="number"
+                            id="node-value"
+                            placeholder="Enter a number"
+                        >
+
+                    </div>
+
+
+                    <div class="operation-section">
+
+                        <p class="operation-heading">TREE OPERATIONS</p>
+
+                        <button class="operation-button" data-operation="insert">
+                            <span>01</span>
+                            Insert Node
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button" data-operation="search">
+                            <span>02</span>
+                            Search Node
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button" data-operation="delete">
+                            <span>03</span>
+                            Delete Node
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <div class="operation-section">
+
+                        <p class="operation-heading">TRAVERSAL METHODS</p>
+
+                        <button class="operation-button" data-operation="inorder">
+                            <span>04</span>
+                            Inorder
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button" data-operation="preorder">
+                            <span>05</span>
+                            Preorder
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button" data-operation="postorder">
+                            <span>06</span>
+                            Postorder
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button" data-operation="levelorder">
+                            <span>07</span>
+                            Level Order
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <div class="operation-section">
+
+                        <p class="operation-heading">TREE INFORMATION</p>
+
+                        <button class="operation-button" data-operation="minimum">
+                            <span>08</span>
+                            Find Minimum
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button" data-operation="maximum">
+                            <span>09</span>
+                            Find Maximum
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button" data-operation="height">
+                            <span>10</span>
+                            Tree Height
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <div class="list-actions">
+
+                        <button id="sample-btn" class="secondary-button">
+                            LOAD SAMPLE TREE
+                        </button>
+
+                        <button id="reset-btn" class="danger-button">
+                            RESET TREE
+                        </button>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- VISUALIZER PANEL -->
+                <div class="visualizer-panel">
+
+                    <div class="visualizer-header">
+
+                        <div>
+                            <p class="eyebrow">03 / LIVE VISUALIZATION</p>
+                            <h3>Binary Search Tree</h3>
+                        </div>
+
+                        <span class="live-indicator">
+                            <span class="status-dot"></span>
+                            LIVE
+                        </span>
+
+                    </div>
+
+
+                    <!-- STATS -->
+                    <div class="tree-stats">
+
+                        <div class="stat-card">
+                            <p>NODES</p>
+                            <h3 id="node-count">7</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>ROOT</p>
+                            <h3 id="root-value">50</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>HEIGHT</p>
+                            <h3 id="height-value">2</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>LEAVES</p>
+                            <h3 id="leaf-count">4</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TREE DISPLAY -->
+                    <div class="tree-visualization">
+
+                        <div class="visualization-label">
+                            <span>TREE STRUCTURE</span>
+                            <span id="visualization-status">READY</span>
+                        </div>
+
+                        <div id="tree-container" class="tree-container">
+
+                            <!-- JavaScript builds the tree here -->
+
+                        </div>
+
+                        <div id="empty-message" class="empty-message" hidden>
+                            TREE EMPTY.
+                            <br>
+                            INSERT A VALUE TO BEGIN.
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRAVERSAL OUTPUT -->
+                    <div class="traversal-panel">
+
+                        <div class="traversal-heading">
+                            <p class="eyebrow">04 / TRAVERSAL OUTPUT</p>
+                            <span id="traversal-name">WAITING</span>
+                        </div>
+
+                        <div id="traversal-output" class="traversal-output">
+                            Traversal results will appear here.
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPERATION MESSAGE -->
+                    <div class="operation-message" aria-live="polite">
+
+                        <p class="eyebrow">OPERATION STATUS</p>
+
+                        <p id="operation-output">
+                            Your BST is ready. Choose an operation to begin.
+                        </p>
+
+                    </div>
+
+
+                    <!-- COMPLEXITY -->
+                    <div class="current-complexity">
+
+                        <div>
+                            <p class="eyebrow">CURRENT OPERATION</p>
+                            <h4 id="current-operation">Waiting for operation</h4>
+                        </div>
+
+                        <div>
+                            <p class="eyebrow">TIME COMPLEXITY</p>
+                            <h4 id="time-complexity">O(log n)</h4>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING -->
+        <section class="learning-section" id="learn">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">05 / UNDERSTAND THE LOGIC</p>
+
+                    <h2>
+                        KNOW YOUR
+                        <span class="highlight">NODES.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Every node has a place. Understand how a tree is connected.
+                    </p>
+
+                </div>
+
+                <span class="section-number">FIG. 002</span>
+
+            </div>
+
+
+            <!-- TERMINOLOGY -->
+            <div class="terminology-grid">
+
+                <article class="term-card root-term">
+                    <span class="term-number">01</span>
+                    <h3>ROOT</h3>
+                    <p>The topmost node of a tree. It has no parent.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">02</span>
+                    <h3>PARENT</h3>
+                    <p>A node that has one or more child nodes.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">03</span>
+                    <h3>CHILD</h3>
+                    <p>A node directly connected below another node.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">04</span>
+                    <h3>LEAF</h3>
+                    <p>A node that has no children.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">05</span>
+                    <h3>EDGE</h3>
+                    <p>The connection between two nodes.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">06</span>
+                    <h3>SUBTREE</h3>
+                    <p>A node together with all of its descendants.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">07</span>
+                    <h3>DEPTH</h3>
+                    <p>The number of edges from the root to a node.</p>
+                </article>
+
+                <article class="term-card">
+                    <span class="term-number">08</span>
+                    <h3>HEIGHT</h3>
+                    <p>The maximum number of edges from a node to a leaf.</p>
+                </article>
+
+            </div>
+
+
+            <!-- TREE TYPES -->
+            <div class="tree-types-section">
+
+                <p class="eyebrow">06 / DIFFERENT TREE STRUCTURES</p>
+
+                <h3>
+                    NOT EVERY TREE
+                    <span class="highlight">LOOKS THE SAME.</span>
+                </h3>
+
+                <div class="tree-types-grid">
+
+                    <article class="type-card">
+
+                        <span class="type-number">01</span>
+                        <h4>BINARY TREE</h4>
+
+                        <p>
+                            Each node can have at most two children:
+                            a left child and a right child.
+                        </p>
+
+                        <div class="type-diagram">
+                            <span>10</span>
+                            <div>
+                                <i>5</i>
+                                <i>15</i>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="type-card">
+
+                        <span class="type-number">02</span>
+                        <h4>BINARY SEARCH TREE</h4>
+
+                        <p>
+                            Left values are smaller than the node;
+                            right values are greater.
+                        </p>
+
+                        <div class="type-diagram">
+                            <span>20</span>
+                            <div>
+                                <i>10</i>
+                                <i>30</i>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="type-card">
+
+                        <span class="type-number">03</span>
+                        <h4>FULL BINARY TREE</h4>
+
+                        <p>
+                            Every node has either zero children
+                            or exactly two children.
+                        </p>
+
+                        <div class="type-diagram">
+                            <span>20</span>
+                            <div>
+                                <i>10</i>
+                                <i>30</i>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="type-card">
+
+                        <span class="type-number">04</span>
+                        <h4>COMPLETE BINARY TREE</h4>
+
+                        <p>
+                            Every level is full except possibly
+                            the last, which fills from left to right.
+                        </p>
+
+                        <div class="type-diagram complete-diagram">
+                            <span>20</span>
+                            <div>
+                                <i>10</i>
+                                <i>30</i>
+                            </div>
+                            <div>
+                                <i>5</i>
+                                <i>15</i>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRAVERSALS -->
+            <div class="traversal-learning">
+
+                <p class="eyebrow">07 / FOUR WAYS TO EXPLORE</p>
+
+                <h3>
+                    CHANGE THE
+                    <span class="highlight">VISITING ORDER.</span>
+                </h3>
+
+                <div class="traversal-learning-grid">
+
+                    <article class="traversal-card">
+                        <span>01</span>
+                        <h4>INORDER</h4>
+                        <p>Left → Root → Right</p>
+                        <small>Produces sorted values in a BST.</small>
+                    </article>
+
+                    <article class="traversal-card">
+                        <span>02</span>
+                        <h4>PREORDER</h4>
+                        <p>Root → Left → Right</p>
+                        <small>Visits the root before its subtrees.</small>
+                    </article>
+
+                    <article class="traversal-card">
+                        <span>03</span>
+                        <h4>POSTORDER</h4>
+                        <p>Left → Right → Root</p>
+                        <small>Visits the root after its subtrees.</small>
+                    </article>
+
+                    <article class="traversal-card">
+                        <span>04</span>
+                        <h4>LEVEL ORDER</h4>
+                        <p>Level by level</p>
+                        <small>Uses a queue to visit nodes.</small>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATIONS -->
+            <div class="applications-section">
+
+                <p class="eyebrow">08 / WHERE ARE TREES USED?</p>
+
+                <h3>
+                    HIERARCHY
+                    <span class="highlight">EVERYWHERE.</span>
+                </h3>
+
+                <div class="applications-grid">
+
+                    <article class="application-card">
+                        <span>01</span>
+                        <h4>FILE SYSTEMS</h4>
+                        <p>Folders and files are organized in hierarchical structures.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span>02</span>
+                        <h4>DATABASE INDEXING</h4>
+                        <p>Tree-based structures help organize and retrieve records.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span>03</span>
+                        <h4>HTML DOM</h4>
+                        <p>HTML elements form a tree-like document structure.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span>04</span>
+                        <h4>DECISION MAKING</h4>
+                        <p>Decision trees represent choices and their possible outcomes.</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPLEXITY -->
+        <section class="complexity-section" id="complexity">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">09 / PERFORMANCE ANALYSIS</p>
+
+                    <h2>
+                        UNDERSTAND THE
+                        <span class="highlight">COST.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        BST performance depends on how balanced the tree is.
+                    </p>
+
+                </div>
+
+                <span class="section-number">DATA. 004</span>
+
+            </div>
+
+
+            <div class="complexity-table-wrapper">
+
+                <table class="complexity-table">
+
+                    <thead>
+                        <tr>
+                            <th>OPERATION</th>
+                            <th>AVERAGE CASE</th>
+                            <th>WORST CASE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Search</td>
+                            <td>O(log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Insertion</td>
+                            <td>O(log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Deletion</td>
+                            <td>O(log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Minimum / Maximum</td>
+                            <td>O(log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Traversal</td>
+                            <td>O(n)</td>
+                            <td>O(n)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Height Calculation</td>
+                            <td>O(n)</td>
+                            <td>O(n)</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="complexity-note">
+                * Average-case values assume a reasonably balanced BST.
+                A skewed BST can behave like a linked list, making
+                search, insertion and deletion O(n).
+            </p>
+
+        </section>
+
+
+        <!-- CODE -->
+        <section class="code-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">10 / THINK LIKE A PROGRAMMER</p>
+
+                    <h2>
+                        FROM TREE
+                        <span class="highlight">TO CODE.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Understand the basic recursive logic behind a BST.
+                    </p>
+
+                </div>
+
+                <span class="section-number">CODE. 005</span>
+
+            </div>
+
+
+            <div class="code-grid">
+
+                <div class="code-card">
+
+                    <div class="code-card-header">
+                        <span>01 / INSERT INTO BST</span>
+                        <span>JAVA</span>
+                    </div>
+
+                    <pre><code>Node insert(Node root, int value) {
+
+    if (root == null) {
+        return new Node(value);
+    }
+
+    if (value < root.data) {
+        root.left = insert(root.left, value);
+    }
+
+    else if (value > root.data) {
+        root.right = insert(root.right, value);
+    }
+
+    return root;
+}</code></pre>
+
+                </div>
+
+
+                <div class="code-card">
+
+                    <div class="code-card-header">
+                        <span>02 / INORDER TRAVERSAL</span>
+                        <span>JAVA</span>
+                    </div>
+
+                    <pre><code>void inorder(Node root) {
+
+    if (root == null) {
+        return;
+    }
+
+    inorder(root.left);
+
+    System.out.print(root.data + " ");
+
+    inorder(root.right);
+}</code></pre>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHALLENGE -->
+        <section class="challenge-section">
+
+            <div class="challenge-content">
+
+                <p class="eyebrow">11 / TEST YOUR LOGIC</p>
+
+                <h2>
+                    FOLLOW THE
+                    <span class="highlight">BRANCH.</span>
+                </h2>
+
+                <p>
+                    A BST contains the root 50, with 30 on the left
+                    and 70 on the right. Where should the value 40 be inserted?
+                </p>
+
+                <div class="challenge-options" id="challenge-options">
+
+                    <button class="challenge-option" data-answer="wrong">
+                        Left of 30
+                    </button>
+
+                    <button class="challenge-option" data-answer="correct">
+                        Right of 30
+                    </button>
+
+                    <button class="challenge-option" data-answer="wrong">
+                        Left of 50
+                    </button>
+
+                    <button class="challenge-option" data-answer="wrong">
+                        Right of 70
+                    </button>
+
+                </div>
+
+                <p id="challenge-feedback" aria-live="polite">
+                    Select your answer to check your understanding.
+                </p>
+
+            </div>
+
+
+            <div class="challenge-decoration">
+
+                <span>01</span>
+                <span>?</span>
+                <span>LOGIC LAB</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE NAVIGATION -->
+        <section class="module-navigation">
+
+            <a href="../stack-queue/stack-queue.html"
+                class="module-nav-card previous-module">
+
+                <span>← PREVIOUS MODULE</span>
+                <h3>STACK & QUEUE</h3>
+
+            </a>
+
+            <a href="../graphs/graphs.html"
+                class="module-nav-card next-module">
+
+                <span>NEXT MODULE →</span>
+                <h3>GRAPHS</h3>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-mark">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <p>PLAY WITH LOGIC. MASTER THE ALGORITHM.</p>
+
+        <span class="footer-copy">
+            © <span id="year">2026</span> ALGOVISTA
+        </span>
+
+    </footer>
+
+
+    <script src="trees.js"></script>
+
+</body>
+
+</html>

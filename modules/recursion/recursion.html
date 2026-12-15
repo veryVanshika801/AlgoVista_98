@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recursion | AlgoVista</title>
+
+    <link rel="stylesheet" href="recursion.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-icon">A</span>
+            <span>AlgoVista<span class="logo-dot">.</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="#concepts">CONCEPTS</a>
+            <a href="#visualizer">VISUALIZER</a>
+            <a href="#practice">PRACTICE</a>
+        </div>
+
+        <a href="../../index.html" class="back-btn">
+            ← BACK HOME
+        </a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="top">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">DSA MODULE / 02</span>
+
+            <h1>
+                THINK IN
+                <span>RECURSION.</span>
+            </h1>
+
+            <p>
+                What happens when a function calls itself?
+                Break complex problems into smaller ones,
+                explore the call stack and understand every step.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#visualizer" class="primary-link">
+                    START EXPLORING ↘
+                </a>
+
+                <a href="#concepts" class="secondary-link">
+                    LEARN THE BASICS
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>06</strong>
+                    <span>EXAMPLES</span>
+                </div>
+
+                <div>
+                    <strong>01</strong>
+                    <span>CALL STACK</span>
+                </div>
+
+                <div>
+                    <strong>∞</strong>
+                    <span>POSSIBILITIES</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="recursion-illustration">
+
+                <div class="illustration-top">
+                    <span>FUNCTION CALL</span>
+                    <span>01 / 03</span>
+                </div>
+
+                <div class="recursion-box box-one">
+                    factorial(4)
+                </div>
+
+                <div class="recursion-arrow">↓</div>
+
+                <div class="recursion-box box-two">
+                    factorial(3)
+                </div>
+
+                <div class="recursion-arrow">↓</div>
+
+                <div class="recursion-box box-three">
+                    factorial(2)
+                </div>
+
+                <div class="recursion-arrow">↓</div>
+
+                <div class="recursion-box box-four">
+                    factorial(1)
+                </div>
+
+                <div class="illustration-bottom">
+                    <span>CALL</span>
+                    <span>REPEAT</span>
+                    <span>RETURN</span>
+                </div>
+
+            </div>
+
+            <span class="hero-side-note">BREAK IT DOWN. BUILD IT BACK.</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- TICKER -->
+
+    <div class="ticker">
+
+        <div class="ticker-content">
+
+            <span>CALL</span>
+            <span>REPEAT</span>
+            <span>RETURN</span>
+            <span>SOLVE</span>
+            <span>CALL</span>
+            <span>REPEAT</span>
+            <span>RETURN</span>
+            <span>SOLVE</span>
+
+            <span>CALL</span>
+            <span>REPEAT</span>
+            <span>RETURN</span>
+            <span>SOLVE</span>
+            <span>CALL</span>
+            <span>REPEAT</span>
+            <span>RETURN</span>
+            <span>SOLVE</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECURSION BASICS -->
+
+    <section class="concepts-section" id="concepts">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">THE FOUNDATION / 01</span>
+
+                <h2>
+                    UNDERSTAND
+                    <span>THE BASICS.</span>
+                </h2>
+            </div>
+
+            <p>
+                Four ideas. One powerful technique.
+            </p>
+
+        </div>
+
+
+        <div class="concept-grid">
+
+            <article class="concept-card concept-teal">
+
+                <span class="concept-number">01 / DEFINITION</span>
+
+                <div class="concept-symbol">ƒ(x)</div>
+
+                <h3>What is Recursion?</h3>
+
+                <p>
+                    Recursion is a technique where a function
+                    calls itself to solve smaller versions
+                    of the same problem.
+                </p>
+
+                <span class="concept-footer">FUNCTION CALLS ITSELF</span>
+
+            </article>
+
+
+            <article class="concept-card concept-purple">
+
+                <span class="concept-number">02 / STOPPING POINT</span>
+
+                <div class="concept-symbol">STOP</div>
+
+                <h3>Base Case</h3>
+
+                <p>
+                    The condition that stops recursive calls.
+                    Without a proper base case, the function
+                    may continue calling itself.
+                </p>
+
+                <span class="concept-footer">WHEN TO STOP?</span>
+
+            </article>
+
+
+            <article class="concept-card concept-yellow">
+
+                <span class="concept-number">03 / REPEATING STEP</span>
+
+                <div class="concept-symbol">↻</div>
+
+                <h3>Recursive Case</h3>
+
+                <p>
+                    The part where a function calls itself
+                    with a smaller or simpler input.
+                </p>
+
+                <span class="concept-footer">MAKE THE PROBLEM SMALLER</span>
+
+            </article>
+
+
+            <article class="concept-card concept-pink">
+
+                <span class="concept-number">04 / EXECUTION</span>
+
+                <div class="concept-symbol">LIFO</div>
+
+                <h3>Call Stack</h3>
+
+                <p>
+                    Every function call is stored on a stack.
+                    Calls return in reverse order:
+                    Last In, First Out.
+                </p>
+
+                <span class="concept-footer">CALL → RETURN</span>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECURSION EXAMPLES -->
+
+    <section class="examples-section" id="examples">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">PICK YOUR PROBLEM / 02</span>
+
+                <h2>
+                    CHOOSE YOUR
+                    <span>RECURSION.</span>
+                </h2>
+            </div>
+
+            <p>
+                Select an example to explore its execution.
+            </p>
+
+        </div>
+
+
+        <div class="example-grid">
+
+            <button class="example-card example-teal active"
+                data-example="factorial">
+
+                <span class="example-number">01 / BEGINNER</span>
+                <span class="example-arrow">↗</span>
+
+                <h3>Factorial</h3>
+
+                <p>Multiply a number by the factorial of the previous number.</p>
+
+                <span class="example-complexity">O(n)</span>
+
+            </button>
+
+
+            <button class="example-card example-purple"
+                data-example="sum">
+
+                <span class="example-number">02 / BEGINNER</span>
+                <span class="example-arrow">↗</span>
+
+                <h3>Sum of N Numbers</h3>
+
+                <p>Add numbers by reducing the problem one step at a time.</p>
+
+                <span class="example-complexity">O(n)</span>
+
+            </button>
+
+
+            <button class="example-card example-yellow"
+                data-example="fibonacci">
+
+                <span class="example-number">03 / INTERMEDIATE</span>
+                <span class="example-arrow">↗</span>
+
+                <h3>Fibonacci</h3>
+
+                <p>Calculate a number using the two previous Fibonacci numbers.</p>
+
+                <span class="example-complexity">O(2ⁿ)</span>
+
+            </button>
+
+
+            <button class="example-card example-pink"
+                data-example="power">
+
+                <span class="example-number">04 / BEGINNER</span>
+                <span class="example-arrow">↗</span>
+
+                <h3>Power of a Number</h3>
+
+                <p>Calculate a number raised to a given power.</p>
+
+                <span class="example-complexity">O(n)</span>
+
+            </button>
+
+
+            <button class="example-card example-orange"
+                data-example="reverse">
+
+                <span class="example-number">05 / INTERMEDIATE</span>
+                <span class="example-arrow">↗</span>
+
+                <h3>Reverse an Array</h3>
+
+                <p>Swap elements recursively from both ends of an array.</p>
+
+                <span class="example-complexity">O(n)</span>
+
+            </button>
+
+
+            <button class="example-card example-green"
+                data-example="binary">
+
+                <span class="example-number">06 / INTERMEDIATE</span>
+                <span class="example-arrow">↗</span>
+
+                <h3>Binary Search</h3>
+
+                <p>Find an element by repeatedly dividing a sorted array.</p>
+
+                <span class="example-complexity">O(log n)</span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN VISUALIZER -->
+
+    <section class="visualizer-section" id="visualizer">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">INTERACTIVE LAB / 03</span>
+
+                <h2>
+                    WATCH IT
+                    <span>UNFOLD.</span>
+                </h2>
+            </div>
+
+            <p>
+                Follow every function call and return.
+            </p>
+
+        </div>
+
+
+        <div class="visualizer-panel">
+
+            <!-- VISUALIZER HEADER -->
+
+            <div class="visualizer-header">
+
+                <div>
+                    <span class="panel-label">CURRENT EXAMPLE</span>
+
+                    <h3 id="example-title">Factorial</h3>
+
+                    <p id="example-description">
+                        Understand how factorial works through recursive calls.
+                    </p>
+                </div>
+
+                <span class="status-badge" id="visualizer-status">
+                    READY
+                </span>
+
+            </div>
+
+
+            <!-- INPUTS -->
+
+            <div class="visualizer-inputs">
+
+                <div class="input-group">
+
+                    <label for="recursion-input">INPUT VALUE</label>
+
+                    <input
+                        type="number"
+                        id="recursion-input"
+                        value="4"
+                        min="0"
+                        max="10"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="custom-array-input">ARRAY INPUT</label>
+
+                    <input
+                        type="text"
+                        id="custom-array-input"
+                        value="1, 2, 3, 4, 5"
+                        placeholder="1, 2, 3, 4, 5"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="target-input">SEARCH TARGET</label>
+
+                    <input
+                        type="number"
+                        id="target-input"
+                        value="4"
+                    >
+
+                </div>
+
+
+                <button class="apply-btn" id="apply-input-btn">
+                    APPLY INPUT
+                </button>
+
+            </div>
+
+            <p class="input-error" id="input-error"></p>
+
+
+            <!-- VISUALIZATION AREA -->
+
+            <div class="visualization-layout">
+
+                <!-- CALL STACK -->
+
+                <div class="stack-panel">
+
+                    <div class="visual-section-heading">
+
+                        <div>
+                            <span class="panel-label">MEMORY VIEW / 01</span>
+                            <h4>CALL STACK</h4>
+                        </div>
+
+                        <span class="small-label" id="stack-count">
+                            0 FRAMES
+                        </span>
+
+                    </div>
+
+
+                    <div class="stack-container" id="stack-container">
+
+                        <div class="stack-empty">
+                            <span>STACK IS EMPTY</span>
+                            <p>Start the visualizer to see function calls.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stack-footer">
+
+                        <span>TOP OF STACK</span>
+                        <span>LIFO STRUCTURE</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXECUTION DETAILS -->
+
+                <div class="execution-panel">
+
+                    <div class="visual-section-heading">
+
+                        <div>
+                            <span class="panel-label">LIVE EXECUTION / 02</span>
+                            <h4>WHAT IS HAPPENING?</h4>
+                        </div>
+
+                    </div>
+
+
+                    <div class="execution-display">
+
+                        <span class="execution-label">CURRENT STEP</span>
+
+                        <h3 id="execution-title">
+                            Ready to begin.
+                        </h3>
+
+                        <p id="execution-info">
+                            Choose an example and start the visualization
+                            to see how recursion works.
+                        </p>
+
+                    </div>
+
+
+                    <div class="execution-values">
+
+                        <div>
+                            <span>FUNCTION CALLS</span>
+                            <strong id="function-calls">0</strong>
+                        </div>
+
+                        <div>
+                            <span>RETURNED CALLS</span>
+                            <strong id="returned-calls">0</strong>
+                        </div>
+
+                        <div>
+                            <span>STACK DEPTH</span>
+                            <strong id="stack-depth">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-area">
+
+                        <div class="progress-heading">
+                            <span>EXECUTION PROGRESS</span>
+                            <span id="progress-text">0%</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VISUALIZER CONTROLS -->
+
+            <div class="visualizer-controls">
+
+                <button class="control-btn primary-btn" id="start-btn">
+                    START
+                </button>
+
+                <button class="control-btn" id="pause-btn" disabled>
+                    PAUSE
+                </button>
+
+                <button class="control-btn" id="step-btn">
+                    NEXT STEP →
+                </button>
+
+                <button class="control-btn" id="reset-btn">
+                    RESET
+                </button>
+
+
+                <div class="speed-control">
+
+                    <label for="speed">SPEED</label>
+
+                    <input
+                        type="range"
+                        id="speed"
+                        min="1"
+                        max="5"
+                        value="3"
+                    >
+
+                    <span id="speed-value">3x</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULT -->
+
+            <div class="result-panel">
+
+                <span class="panel-label">FINAL RESULT</span>
+
+                <h3 id="final-result">Waiting for execution...</h3>
+
+                <p id="result-description">
+                    The result will appear here after the recursion finishes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECURSION TREE -->
+
+    <section class="tree-section" id="tree">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">VISUAL BREAKDOWN / 04</span>
+
+                <h2>
+                    THE RECURSION
+                    <span>TREE.</span>
+                </h2>
+            </div>
+
+            <p>
+                See how one call creates smaller calls.
+            </p>
+
+        </div>
+
+
+        <div class="tree-panel">
+
+            <div class="tree-header">
+
+                <div>
+                    <span class="panel-label">CALL RELATIONSHIP</span>
+                    <h3>FUNCTION CALL TREE</h3>
+                </div>
+
+                <span class="tree-tag">FIBONACCI VIEW</span>
+
+            </div>
+
+
+            <div class="tree-container" id="tree-container">
+
+                <div class="tree-placeholder">
+                    <span>F(4)</span>
+                    <p>Select Fibonacci in the visualizer to explore its recursion tree.</p>
+                </div>
+
+            </div>
+
+
+            <div class="tree-footer">
+                <span>ONE CALL</span>
+                <span>→</span>
+                <span>SMALLER CALLS</span>
+                <span>→</span>
+                <span>FINAL ANSWER</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CODE EXPLANATION -->
+
+    <section class="code-section" id="code">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">UNDER THE HOOD / 05</span>
+
+                <h2>
+                    READ THE
+                    <span>CODE.</span>
+                </h2>
+            </div>
+
+            <p>
+                Understand the logic behind each call.
+            </p>
+
+        </div>
+
+
+        <div class="code-layout">
+
+            <div class="code-panel">
+
+                <div class="code-header">
+
+                    <div class="code-file-name">
+                        <span class="file-dot"></span>
+                        recursion.java
+                    </div>
+
+                    <span class="code-language">JAVA</span>
+
+                </div>
+
+
+                <pre class="code-content"><code id="code-display">int factorial(int n) {
+
+    if (n == 1) {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}</code></pre>
+
+                <div class="code-footer">
+                    <span>JAVA / RECURSION</span>
+                    <span id="code-line-info">READY</span>
+                </div>
+
+            </div>
+
+
+            <div class="code-explanation">
+
+                <span class="panel-label">CODE EXPLANATION</span>
+
+                <h3 id="code-heading">
+                    Understand the base case.
+                </h3>
+
+                <p id="code-explanation-text">
+                    The function checks whether n is equal to 1.
+                    If it is, the function returns 1 and stops making
+                    recursive calls.
+                </p>
+
+
+                <div class="code-key-points">
+
+                    <div>
+                        <span class="key-number">01</span>
+                        <span>Identify the base case.</span>
+                    </div>
+
+                    <div>
+                        <span class="key-number">02</span>
+                        <span>Make a smaller recursive call.</span>
+                    </div>
+
+                    <div>
+                        <span class="key-number">03</span>
+                        <span>Return the final answer.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPLEXITY -->
+
+    <section class="complexity-section" id="complexity">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">EFFICIENCY CHECK / 06</span>
+
+                <h2>
+                    KNOW YOUR
+                    <span>COMPLEXITY.</span>
+                </h2>
+            </div>
+
+            <p>
+                Understand how recursion uses time and memory.
+            </p>
+
+        </div>
+
+
+        <div class="complexity-table-wrapper">
+
+            <table class="complexity-table">
+
+                <thead>
+                    <tr>
+                        <th>PROBLEM</th>
+                        <th>TIME COMPLEXITY</th>
+                        <th>SPACE COMPLEXITY</th>
+                        <th>LEVEL</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Factorial</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                        <td>BEGINNER</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sum of N Numbers</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                        <td>BEGINNER</td>
+                    </tr>
+
+                    <tr>
+                        <td>Fibonacci (Basic)</td>
+                        <td>O(2ⁿ)</td>
+                        <td>O(n)</td>
+                        <td>INTERMEDIATE</td>
+                    </tr>
+
+                    <tr>
+                        <td>Power (Basic)</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                        <td>BEGINNER</td>
+                    </tr>
+
+                    <tr>
+                        <td>Reverse Array</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                        <td>INTERMEDIATE</td>
+                    </tr>
+
+                    <tr>
+                        <td>Binary Search</td>
+                        <td>O(log n)</td>
+                        <td>O(log n)</td>
+                        <td>INTERMEDIATE</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRACTICE ARENA -->
+
+    <section class="practice-section" id="practice">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">TEST YOUR LOGIC / 07</span>
+
+                <h2>
+                    THINK. THEN
+                    <span>ANSWER.</span>
+                </h2>
+            </div>
+
+            <p>
+                A little practice goes a long way.
+            </p>
+
+        </div>
+
+
+        <div class="practice-panel">
+
+            <div class="practice-top">
+
+                <span class="practice-label">CHALLENGE / 01</span>
+
+                <span class="practice-difficulty">BEGINNER</span>
+
+            </div>
+
+
+            <h3 id="question-title">
+                What is the base case in this function?
+            </h3>
+
+
+            <pre class="question-code"><code>int sum(int n) {
+
+    if (n == 0) {
+        return 0;
+    }
+
+    return n + sum(n - 1);
+}</code></pre>
+
+
+            <div class="quiz-options" id="quiz-options">
+
+                <button class="quiz-option" data-answer="a">
+                    A. return n;
+                </button>
+
+                <button class="quiz-option" data-answer="b">
+                    B. if (n == 0) return 0;
+                </button>
+
+                <button class="quiz-option" data-answer="c">
+                    C. sum(n - 1);
+                </button>
+
+                <button class="quiz-option" data-answer="d">
+                    D. int sum(int n);
+                </button>
+
+            </div>
+
+
+            <div class="quiz-feedback" id="quiz-feedback">
+                Choose your answer to check your understanding.
+            </div>
+
+
+            <div class="quiz-footer">
+
+                <span id="quiz-score">SCORE: 0 / 0</span>
+
+                <button class="next-question-btn" id="next-question-btn">
+                    NEXT QUESTION →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+
+    <section class="final-section">
+
+        <span class="section-tag">END OF MODULE / KEEP GOING</span>
+
+        <h2>
+            BREAK IT DOWN.
+            <span>BUILD IT BACK.</span>
+        </h2>
+
+        <p>
+            Every complex problem has a smaller version waiting to be solved.
+        </p>
+
+        <a href="../../index.html" class="home-link">
+            BACK TO ALGOVISTA ↗
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="../../index.html" class="footer-logo">
+            ALGOVISTA<span>.</span>
+        </a>
+
+        <p>PLAY WITH LOGIC. MASTER THE ALGORITHM.</p>
+
+        <p>© <span id="year"></span> ALGOVISTA</p>
+
+    </footer>
+
+
+    <script src="recursion.js"></script>
+
+</body>
+
+</html>

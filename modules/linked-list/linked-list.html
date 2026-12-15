@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked List Lab | AlgoVista</title>
+    <link rel="stylesheet" href="linked-list.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../../index.html" class="logo">
+            <span class="logo-mark">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="#visualizer">PLAYGROUND</a>
+            <a href="#learn">LEARN</a>
+            <a href="#complexity">COMPLEXITY</a>
+        </nav>
+
+        <a href="#visualizer" class="nav-button">
+            START VISUALIZING <span>↗</span>
+        </a>
+    </header>
+
+
+    <!-- PAGE INTRO -->
+    <main>
+
+        <section class="page-intro">
+
+            <div class="intro-content">
+
+                <p class="eyebrow">
+                    <span class="status-dot"></span>
+                    ALGOVISTA / DATA STRUCTURES / 02
+                </p>
+
+                <h1>
+                    CONNECT THE
+                    <span class="highlight">NODES.</span>
+                    <br>
+                    UNDERSTAND
+                    <span class="outline-text">LINKED LISTS.</span>
+                </h1>
+
+                <p class="intro-description">
+                    Explore how data connects through nodes and pointers.
+                    Insert, delete, search and reverse your own linked lists
+                    while watching every operation happen.
+                </p>
+
+                <div class="intro-buttons">
+                    <a href="#visualizer" class="primary-button">
+                        OPEN PLAYGROUND <span>↗</span>
+                    </a>
+
+                    <a href="#learn" class="secondary-button">
+                        LEARN THE BASICS
+                    </a>
+                </div>
+
+                <div class="intro-stats">
+
+                    <div class="intro-stat">
+                        <h3>03</h3>
+                        <p>LIST TYPES</p>
+                    </div>
+
+                    <div class="intro-stat">
+                        <h3>10+</h3>
+                        <p>OPERATIONS</p>
+                    </div>
+
+                    <div class="intro-stat">
+                        <h3>∞</h3>
+                        <p>WAYS TO EXPLORE</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTRO ILLUSTRATION -->
+            <div class="intro-visual">
+
+                <div class="visual-label">
+                    <span>FIG. 002 — LINKED LIST STUDY</span>
+                    <span>EST. 2026</span>
+                </div>
+
+                <div class="illustration-board">
+
+                    <div class="illustration-tag tag-yellow">
+                        HEAD
+                    </div>
+
+                    <div class="illustration-nodes">
+
+                        <div class="illustration-node">10</div>
+                        <span class="illustration-arrow">→</span>
+                        <div class="illustration-node">20</div>
+                        <span class="illustration-arrow">→</span>
+                        <div class="illustration-node">30</div>
+                        <span class="illustration-arrow">→</span>
+                        <div class="illustration-node">NULL</div>
+
+                    </div>
+
+                    <div class="illustration-tag tag-pink">
+                        NODE + POINTER
+                    </div>
+
+                    <div class="illustration-note">
+                        DATA IS CONNECTED.
+                        <br>
+                        NOT STORED TOGETHER.
+                    </div>
+
+                </div>
+
+                <div class="visual-footer">
+                    <span>LEARN BY SEEING</span>
+                    <span>SCROLL TO EXPLORE ↓</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOVING TICKER -->
+        <section class="ticker">
+            <div class="ticker-content">
+
+                <span>VISUALIZE</span>
+                <span class="ticker-star">✳</span>
+                <span>CONNECT</span>
+                <span class="ticker-star">✳</span>
+                <span>INSERT</span>
+                <span class="ticker-star">✳</span>
+                <span>DELETE</span>
+                <span class="ticker-star">✳</span>
+                <span>UNDERSTAND</span>
+                <span class="ticker-star">✳</span>
+
+                <span>VISUALIZE</span>
+                <span class="ticker-star">✳</span>
+                <span>CONNECT</span>
+                <span class="ticker-star">✳</span>
+                <span>INSERT</span>
+                <span class="ticker-star">✳</span>
+                <span>DELETE</span>
+                <span class="ticker-star">✳</span>
+                <span>UNDERSTAND</span>
+                <span class="ticker-star">✳</span>
+
+            </div>
+        </section>
+
+
+        <!-- LINKED LIST PLAYGROUND -->
+        <section class="visualizer-section" id="visualizer">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">01 / INTERACTIVE PLAYGROUND</p>
+
+                    <h2>
+                        BUILD YOUR
+                        <span class="highlight">LIST.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Create your own linked list and experiment with
+                        different operations.
+                    </p>
+                </div>
+
+                <div class="section-number">
+                    LAB. 001
+                </div>
+
+            </div>
+
+
+            <!-- LIST TYPE SELECTOR -->
+            <div class="list-type-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">SELECT STRUCTURE</p>
+                        <h3>Choose a linked list type</h3>
+                    </div>
+
+                    <span class="small-label">01 — 03</span>
+                </div>
+
+                <div class="list-type-options">
+
+                    <button class="type-button active"
+                        data-list-type="singly">
+                        <span class="type-number">01</span>
+                        <span class="type-name">SINGLY LINKED LIST</span>
+                        <span class="type-arrow">→</span>
+                    </button>
+
+                    <button class="type-button"
+                        data-list-type="doubly">
+                        <span class="type-number">02</span>
+                        <span class="type-name">DOUBLY LINKED LIST</span>
+                        <span class="type-arrow">→</span>
+                    </button>
+
+                    <button class="type-button"
+                        data-list-type="circular">
+                        <span class="type-number">03</span>
+                        <span class="type-name">CIRCULAR LINKED LIST</span>
+                        <span class="type-arrow">→</span>
+                    </button>
+
+                </div>
+
+                <p class="list-type-description" id="list-type-description">
+                    Each node contains data and a pointer to the next node.
+                    The last node points to NULL.
+                </p>
+
+            </div>
+
+
+            <!-- VISUALIZATION WORKSPACE -->
+            <div class="workspace-grid">
+
+
+                <!-- LEFT: CONTROLS -->
+                <div class="control-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">02 / OPERATIONS</p>
+                            <h3>Control Center</h3>
+                        </div>
+                    </div>
+
+
+                    <!-- VALUE INPUT -->
+                    <div class="input-group">
+
+                        <label for="node-value">NODE VALUE</label>
+
+                        <input
+                            type="number"
+                            id="node-value"
+                            placeholder="Enter a number"
+                        >
+
+                    </div>
+
+
+                    <!-- POSITION INPUT -->
+                    <div class="input-group">
+
+                        <label for="node-position">POSITION</label>
+
+                        <input
+                            type="number"
+                            id="node-position"
+                            placeholder="Enter position"
+                            min="0"
+                        >
+
+                        <p class="input-help">
+                            Positions start from 0.
+                        </p>
+
+                    </div>
+
+
+                    <!-- INSERT OPERATIONS -->
+                    <div class="operation-group">
+
+                        <p class="operation-heading">
+                            INSERT NODE
+                        </p>
+
+                        <button class="operation-button"
+                            data-operation="insert-beginning">
+                            <span>01</span>
+                            Insert at Beginning
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="insert-end">
+                            <span>02</span>
+                            Insert at End
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="insert-position">
+                            <span>03</span>
+                            Insert at Position
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- DELETE OPERATIONS -->
+                    <div class="operation-group">
+
+                        <p class="operation-heading">
+                            DELETE NODE
+                        </p>
+
+                        <button class="operation-button"
+                            data-operation="delete-beginning">
+                            <span>04</span>
+                            Delete from Beginning
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="delete-end">
+                            <span>05</span>
+                            Delete from End
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="delete-position">
+                            <span>06</span>
+                            Delete at Position
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- OTHER OPERATIONS -->
+                    <div class="operation-group">
+
+                        <p class="operation-heading">
+                            OTHER OPERATIONS
+                        </p>
+
+                        <button class="operation-button"
+                            data-operation="search">
+                            <span>07</span>
+                            Search a Value
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="traverse">
+                            <span>08</span>
+                            Traverse List
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="reverse">
+                            <span>09</span>
+                            Reverse List
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="update">
+                            <span>10</span>
+                            Update Node
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- LIST ACTIONS -->
+                    <div class="list-actions">
+
+                        <button id="sample-list-btn" class="secondary-button">
+                            LOAD SAMPLE LIST
+                        </button>
+
+                        <button id="clear-list-btn" class="danger-button">
+                            CLEAR LIST
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT: VISUALIZER -->
+                <div class="visualizer-panel">
+
+                    <div class="visualizer-header">
+
+                        <div>
+                            <p class="eyebrow">03 / LIVE VISUALIZATION</p>
+                            <h3>Your Linked List</h3>
+                        </div>
+
+                        <span class="live-indicator">
+                            <span class="status-dot"></span>
+                            LIVE
+                        </span>
+
+                    </div>
+
+
+                    <!-- LIST STATS -->
+                    <div class="list-stats">
+
+                        <div class="stat-card">
+                            <p>NODE COUNT</p>
+                            <h3 id="node-count">4</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>HEAD VALUE</p>
+                            <h3 id="head-value">10</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>TAIL VALUE</p>
+                            <h3 id="tail-value">40</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>LIST TYPE</p>
+                            <h3 id="current-list-type">SINGLY</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- VISUALIZATION AREA -->
+                    <div class="visualization-area">
+
+                        <div class="visualization-label">
+                            <span>MEMORY STRUCTURE</span>
+                            <span id="visualization-status">READY</span>
+                        </div>
+
+                        <div class="head-label">HEAD</div>
+
+                        <div id="linked-list-container"
+                            class="linked-list-container">
+
+                            <!-- JavaScript renders nodes here -->
+
+                        </div>
+
+                        <div class="tail-label">TAIL</div>
+
+                        <div class="empty-list-message"
+                            id="empty-list-message"
+                            hidden>
+                            Your list is empty.
+                            Add a node to get started.
+                        </div>
+
+                    </div>
+
+
+                    <!-- ANIMATION CONTROLS -->
+                    <div class="animation-controls">
+
+                        <div class="animation-buttons">
+
+                            <button id="previous-step-btn"
+                                class="control-button"
+                                title="Previous step">
+                                PREVIOUS
+                            </button>
+
+                            <button id="play-btn"
+                                class="control-button primary-control">
+                                PLAY
+                            </button>
+
+                            <button id="pause-btn"
+                                class="control-button">
+                                PAUSE
+                            </button>
+
+                            <button id="next-step-btn"
+                                class="control-button"
+                                title="Next step">
+                                NEXT
+                            </button>
+
+                        </div>
+
+                        <div class="speed-control">
+
+                            <label for="animation-speed">
+                                ANIMATION SPEED
+                            </label>
+
+                            <input
+                                type="range"
+                                id="animation-speed"
+                                min="1"
+                                max="5"
+                                value="3"
+                            >
+
+                            <span id="speed-value">3x</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPERATION MESSAGE -->
+                    <div class="operation-message" id="operation-message"
+                        aria-live="polite">
+
+                        <p class="eyebrow">OPERATION STATUS</p>
+
+                        <p id="operation-output">
+                            Your linked list is ready.
+                            Choose an operation to begin.
+                        </p>
+
+                    </div>
+
+
+                    <!-- COMPLEXITY DISPLAY -->
+                    <div class="current-complexity">
+
+                        <div>
+                            <p class="eyebrow">CURRENT OPERATION</p>
+                            <h4 id="current-operation">
+                                Waiting for operation
+                            </h4>
+                        </div>
+
+                        <div>
+                            <p class="eyebrow">TIME COMPLEXITY</p>
+                            <h4 id="time-complexity">O(1) / O(n)</h4>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING SECTION -->
+        <section class="learning-section" id="learn">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">04 / UNDERSTAND THE STRUCTURE</p>
+
+                    <h2>
+                        WHAT IS A
+                        <span class="highlight">LINKED LIST?</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Before changing nodes, understand how they work.
+                    </p>
+                </div>
+
+                <span class="section-number">FIG. 002</span>
+
+            </div>
+
+
+            <div class="learning-grid">
+
+                <article class="learning-card">
+
+                    <span class="card-number">01</span>
+
+                    <h3>NODE</h3>
+
+                    <p>
+                        A node is an individual element of a linked list.
+                        It stores data and one or more links to other nodes.
+                    </p>
+
+                </article>
+
+
+                <article class="learning-card">
+
+                    <span class="card-number">02</span>
+
+                    <h3>DATA</h3>
+
+                    <p>
+                        Data is the actual value stored inside a node.
+                        It can be a number, character or another data type.
+                    </p>
+
+                </article>
+
+
+                <article class="learning-card">
+
+                    <span class="card-number">03</span>
+
+                    <h3>POINTER</h3>
+
+                    <p>
+                        A pointer stores the reference to another node.
+                        It connects the elements of the linked list.
+                    </p>
+
+                </article>
+
+
+                <article class="learning-card">
+
+                    <span class="card-number">04</span>
+
+                    <h3>HEAD & TAIL</h3>
+
+                    <p>
+                        Head refers to the first node.
+                        Tail refers to the last node in the list.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- NODE STRUCTURE -->
+            <div class="node-structure">
+
+                <div class="node-structure-info">
+
+                    <p class="eyebrow">ANATOMY OF A NODE</p>
+
+                    <h3>
+                        Every node has
+                        <span class="highlight">two parts.</span>
+                    </h3>
+
+                    <p>
+                        In a singly linked list, each node contains
+                        a data field and a next pointer.
+                    </p>
+
+                </div>
+
+
+                <div class="node-structure-visual">
+
+                    <div class="structure-node">
+
+                        <div class="structure-part">
+                            <strong>25</strong>
+                            <span>DATA</span>
+                        </div>
+
+                        <div class="structure-part pointer-part">
+                            <strong>→</strong>
+                            <span>NEXT</span>
+                        </div>
+
+                    </div>
+
+                    <div class="structure-labels">
+
+                        <span>DATA FIELD</span>
+                        <span>POINTER FIELD</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPLEXITY SECTION -->
+        <section class="complexity-section" id="complexity">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">05 / PERFORMANCE ANALYSIS</p>
+
+                    <h2>
+                        KNOW THE
+                        <span class="highlight">COST.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Understand how much time each operation takes.
+                    </p>
+                </div>
+
+                <span class="section-number">DATA. 003</span>
+
+            </div>
+
+
+            <div class="complexity-table-wrapper">
+
+                <table class="complexity-table">
+
+                    <thead>
+                        <tr>
+                            <th>OPERATION</th>
+                            <th>TIME COMPLEXITY</th>
+                            <th>EXPLANATION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Access by Index</td>
+                            <td class="complexity-value">O(n)</td>
+                            <td>Nodes are visited one by one.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Search</td>
+                            <td class="complexity-value">O(n)</td>
+                            <td>May need to check every node.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Insert at Beginning</td>
+                            <td class="complexity-value">O(1)</td>
+                            <td>Only the head reference changes.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Insert at End</td>
+                            <td class="complexity-value">O(1) / O(n)</td>
+                            <td>Depends on whether a tail reference is maintained.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Delete at Beginning</td>
+                            <td class="complexity-value">O(1)</td>
+                            <td>The head moves to the next node.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Delete at End</td>
+                            <td class="complexity-value">O(n)</td>
+                            <td>The previous node must be located.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Reverse</td>
+                            <td class="complexity-value">O(n)</td>
+                            <td>Each node's link is changed.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="complexity-note">
+                * Complexities shown are for a singly linked list.
+                Insertion and deletion at a known node can have different costs.
+            </p>
+
+        </section>
+
+
+        <!-- CODE AND PSEUDOCODE -->
+        <section class="code-section" id="code">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">06 / THINK LIKE A PROGRAMMER</p>
+
+                    <h2>
+                        FROM LOGIC
+                        <span class="highlight">TO CODE.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Understand the basic structure behind a linked list.
+                    </p>
+                </div>
+
+                <span class="section-number">CODE. 004</span>
+
+            </div>
+
+
+            <div class="code-grid">
+
+                <div class="code-card">
+
+                    <div class="code-card-header">
+                        <span>01 / NODE STRUCTURE</span>
+                        <span>JAVA</span>
+                    </div>
+
+                    <pre><code>class Node {
+    int data;
+    Node next;
+
+    Node(int value) {
+        data = value;
+        next = null;
+    }
+}</code></pre>
+
+                </div>
+
+
+                <div class="code-card">
+
+                    <div class="code-card-header">
+                        <span>02 / INSERT AT BEGINNING</span>
+                        <span>JAVA</span>
+                    </div>
+
+                    <pre><code>void insertAtBeginning(int value) {
+
+    Node newNode = new Node(value);
+
+    newNode.next = head;
+
+    head = newNode;
+}</code></pre>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK CHALLENGE -->
+        <section class="challenge-section">
+
+            <div class="challenge-content">
+
+                <p class="eyebrow">07 / TEST YOUR LOGIC</p>
+
+                <h2>
+                    READY TO
+                    <span class="highlight">THINK?</span>
+                </h2>
+
+                <p>
+                    You have a linked list containing 10 → 20 → 30.
+                    What will the list look like after inserting 5
+                    at the beginning?
+                </p>
+
+                <div class="challenge-options" id="challenge-options">
+
+                    <button class="challenge-option"
+                        data-answer="wrong">
+                        10 → 20 → 30 → 5
+                    </button>
+
+                    <button class="challenge-option"
+                        data-answer="correct">
+                        5 → 10 → 20 → 30
+                    </button>
+
+                    <button class="challenge-option"
+                        data-answer="wrong">
+                        10 → 5 → 20 → 30
+                    </button>
+
+                </div>
+
+                <p id="challenge-feedback" aria-live="polite">
+                    Select your answer to check your understanding.
+                </p>
+
+            </div>
+
+            <div class="challenge-decoration">
+                <span>01</span>
+                <span>?</span>
+                <span>LOGIC LAB</span>
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM NAVIGATION -->
+        <section class="module-navigation">
+
+            <a href="../searching/searching.html"
+                class="module-nav-card previous-module">
+
+                <span>← PREVIOUS MODULE</span>
+                <h3>SEARCHING</h3>
+
+            </a>
+
+            <a href="../trees/trees.html"
+                class="module-nav-card next-module">
+
+                <span>NEXT MODULE →</span>
+                <h3>TREES</h3>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-mark">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <p>
+            PLAY WITH LOGIC. MASTER THE ALGORITHM.
+        </p>
+
+        <span class="footer-copy">
+            © <span id="year">2026</span> ALGOVISTA
+        </span>
+
+    </footer>
+
+
+    <script src="linked-list.js"></script>
+
+</body>
+</html>

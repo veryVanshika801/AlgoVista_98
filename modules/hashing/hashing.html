@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hashing Lab | AlgoVista</title>
+
+    <link rel="stylesheet" href="hashing.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-mark">A</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="../sorting/sorting.html">SORTING</a>
+            <a href="../searching/searching.html">SEARCHING</a>
+            <a href="../trees/trees.html">TREES</a>
+        </div>
+
+        <a href="#visualizer" class="nav-button">
+            OPEN LAB <span>↗</span>
+        </a>
+
+    </nav>
+
+
+    <!-- INTRO -->
+
+    <section class="page-intro">
+
+        <div class="intro-content">
+
+            <p class="eyebrow">
+                <span class="status-dot"></span>
+                MODULE 09 / DATA STRUCTURES
+            </p>
+
+            <h1>
+                HASH IT.
+                <span class="highlight">FIND IT.</span>
+                <span class="outline-text">STORE IT.</span>
+            </h1>
+
+            <p class="intro-description">
+                How do computers find information so quickly?
+                Explore hash functions, collisions, and hash tables
+                through an interactive visual playground.
+            </p>
+
+            <div class="intro-buttons">
+
+                <a href="#visualizer" class="primary-button">
+                    START EXPERIMENTING <span>↘</span>
+                </a>
+
+                <a href="#learn" class="secondary-button">
+                    LEARN THE BASICS
+                </a>
+
+            </div>
+
+            <div class="intro-stats">
+
+                <div class="intro-stat">
+                    <h3>03</h3>
+                    <p>COLLISION METHODS</p>
+                </div>
+
+                <div class="intro-stat">
+                    <h3>O(1)</h3>
+                    <p>AVERAGE SEARCH</p>
+                </div>
+
+                <div class="intro-stat">
+                    <h3>∞</h3>
+                    <p>POSSIBLE KEYS</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="intro-visual">
+
+            <div class="visual-label">
+                <span>FIG 09.01 / HASH TABLE</span>
+                <span>DATA MAPPING</span>
+            </div>
+
+            <div class="hash-illustration">
+
+                <div class="hash-input">
+                    <span>INPUT KEY</span>
+                    <strong>42</strong>
+                </div>
+
+                <div class="hash-arrow">→</div>
+
+                <div class="hash-function">
+                    <span>HASH FUNCTION</span>
+                    <strong>42 % 10</strong>
+                </div>
+
+                <div class="hash-arrow">→</div>
+
+                <div class="hash-output">
+                    <span>INDEX</span>
+                    <strong>02</strong>
+                </div>
+
+            </div>
+
+            <div class="mini-table">
+
+                <div class="mini-cell">
+                    <span>00</span>
+                    <strong>15</strong>
+                </div>
+
+                <div class="mini-cell">
+                    <span>01</span>
+                    <strong>21</strong>
+                </div>
+
+                <div class="mini-cell active-cell">
+                    <span>02</span>
+                    <strong>42</strong>
+                </div>
+
+                <div class="mini-cell">
+                    <span>03</span>
+                    <strong>08</strong>
+                </div>
+
+                <div class="mini-cell">
+                    <span>04</span>
+                    <strong>--</strong>
+                </div>
+
+            </div>
+
+            <div class="visual-footer">
+                <span>KEY → INDEX → VALUE</span>
+                <span>O(1) AVERAGE ACCESS</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TICKER -->
+
+    <section class="ticker">
+
+        <div class="ticker-content">
+
+            <span>HASH</span>
+            <span class="ticker-star">✳</span>
+            <span>MAP</span>
+            <span class="ticker-star">✳</span>
+            <span>STORE</span>
+            <span class="ticker-star">✳</span>
+            <span>SEARCH</span>
+            <span class="ticker-star">✳</span>
+            <span>COLLIDE</span>
+            <span class="ticker-star">✳</span>
+            <span>RESOLVE</span>
+            <span class="ticker-star">✳</span>
+
+            <span>HASH</span>
+            <span class="ticker-star">✳</span>
+            <span>MAP</span>
+            <span class="ticker-star">✳</span>
+            <span>STORE</span>
+            <span class="ticker-star">✳</span>
+            <span>SEARCH</span>
+            <span class="ticker-star">✳</span>
+            <span>COLLIDE</span>
+            <span class="ticker-star">✳</span>
+            <span>RESOLVE</span>
+            <span class="ticker-star">✳</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISUALIZER -->
+
+    <section class="visualizer-section" id="visualizer">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="eyebrow">01 / INTERACTIVE PLAYGROUND</p>
+
+                <h2>
+                    BUILD YOUR
+                    <span class="highlight">HASH TABLE.</span>
+                </h2>
+
+                <p class="section-description">
+                    Insert keys, search for values, delete entries,
+                    and watch collision handling happen inside your table.
+                </p>
+            </div>
+
+            <span class="section-number">LAB / 09.01</span>
+
+        </div>
+
+
+        <div class="workspace-grid">
+
+            <!-- CONTROL PANEL -->
+
+            <div class="control-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">CONTROL DESK</p>
+                        <h3>Operations</h3>
+                    </div>
+
+                    <span class="panel-number">01—04</span>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="table-size">TABLE SIZE</label>
+
+                    <input
+                        type="number"
+                        id="table-size"
+                        min="3"
+                        max="15"
+                        value="7"
+                    >
+
+                    <p class="input-help">
+                        Choose a table size between 3 and 15.
+                    </p>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="collision-method">
+                        COLLISION HANDLING
+                    </label>
+
+                    <select id="collision-method">
+
+                        <option value="chaining">
+                            Separate Chaining
+                        </option>
+
+                        <option value="linear">
+                            Linear Probing
+                        </option>
+
+                        <option value="quadratic">
+                            Quadratic Probing
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="key-input">KEY</label>
+
+                    <input
+                        type="number"
+                        id="key-input"
+                        placeholder="Example: 42"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="value-input">VALUE</label>
+
+                    <input
+                        type="text"
+                        id="value-input"
+                        placeholder="Example: Alice"
+                        maxlength="20"
+                    >
+
+                </div>
+
+
+                <div class="operation-section">
+
+                    <p class="operation-heading">01 / INSERT</p>
+
+                    <button
+                        class="action-button yellow-button"
+                        id="insert-btn"
+                    >
+                        INSERT KEY <span>↗</span>
+                    </button>
+
+                </div>
+
+
+                <div class="operation-section">
+
+                    <p class="operation-heading">02 / SEARCH</p>
+
+                    <button
+                        class="action-button cyan-button"
+                        id="search-btn"
+                    >
+                        SEARCH KEY <span>⌕</span>
+                    </button>
+
+                </div>
+
+
+                <div class="operation-section">
+
+                    <p class="operation-heading">03 / DELETE</p>
+
+                    <button
+                        class="action-button purple-button"
+                        id="delete-btn"
+                    >
+                        DELETE KEY <span>−</span>
+                    </button>
+
+                </div>
+
+
+                <div class="list-actions">
+
+                    <button
+                        class="secondary-button"
+                        id="sample-btn"
+                    >
+                        LOAD SAMPLE DATA
+                    </button>
+
+                    <button
+                        class="danger-button"
+                        id="reset-btn"
+                    >
+                        RESET HASH TABLE
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- VISUALIZER PANEL -->
+
+            <div class="visualizer-panel">
+
+                <div class="visualizer-header">
+
+                    <div>
+                        <p class="eyebrow">LIVE VISUALIZATION</p>
+                        <h3>Hash Table</h3>
+                    </div>
+
+                    <span class="live-indicator">
+                        <span class="status-dot"></span>
+                        <span id="visualization-status">READY</span>
+                    </span>
+
+                </div>
+
+
+                <!-- STATS -->
+
+                <div class="hash-stats">
+
+                    <div class="stat-card">
+                        <p>TABLE SIZE</p>
+                        <h3 id="stat-size">7</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>ELEMENTS</p>
+                        <h3 id="stat-elements">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>COLLISIONS</p>
+                        <h3 id="stat-collisions">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>LOAD FACTOR</p>
+                        <h3 id="stat-load">0.00</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- HASH FORMULA -->
+
+                <div class="formula-panel">
+
+                    <span>HASH FUNCTION</span>
+
+                    <strong id="hash-formula">
+                        h(key) = key % 7
+                    </strong>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-heading">
+
+                    <span>INDEX</span>
+                    <span>STORED ENTRIES</span>
+                    <span>STATUS</span>
+
+                </div>
+
+                <div id="hash-table" class="hash-table">
+
+                    <!-- Generated by JavaScript -->
+
+                </div>
+
+
+                <!-- LEGEND -->
+
+                <div class="hash-legend">
+
+                    <span>
+                        <i class="legend-empty"></i>
+                        EMPTY
+                    </span>
+
+                    <span>
+                        <i class="legend-filled"></i>
+                        OCCUPIED
+                    </span>
+
+                    <span>
+                        <i class="legend-highlight"></i>
+                        SELECTED
+                    </span>
+
+                    <span>
+                        <i class="legend-deleted"></i>
+                        DELETED
+                    </span>
+
+                </div>
+
+
+                <!-- OPERATION RESULT -->
+
+                <div class="result-panel">
+
+                    <div class="result-heading">
+
+                        <strong>OPERATION LOG</strong>
+
+                        <span id="result-type">WAITING</span>
+
+                    </div>
+
+                    <div id="result-output" class="result-output">
+                        Your operation results will appear here.
+                    </div>
+
+                    <p id="result-details" class="result-details">
+                        Insert a key to begin experimenting.
+                    </p>
+
+                </div>
+
+
+                <!-- HASH CALCULATION -->
+
+                <div class="calculation-panel">
+
+                    <div class="result-heading">
+                        <strong>HASH CALCULATION</strong>
+                        <span>STEP BY STEP</span>
+                    </div>
+
+                    <div id="calculation-output">
+                        The hash calculation will appear here.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEARNING SECTION -->
+
+    <section class="learning-section" id="learn">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="eyebrow">02 / UNDERSTAND THE CONCEPT</p>
+
+                <h2>
+                    WHAT IS
+                    <span class="highlight">HASHING?</span>
+                </h2>
+
+                <p class="section-description">
+                    Hashing is a technique that converts a key into
+                    an index where its associated data can be stored.
+                </p>
+
+            </div>
+
+            <span class="section-number">THEORY / 09.02</span>
+
+        </div>
+
+
+        <div class="concept-grid">
+
+            <article class="concept-card">
+                <span class="concept-number">01</span>
+                <h3>Hash Function</h3>
+                <p>
+                    A function that converts a key into an index
+                    in the hash table.
+                </p>
+                <div class="concept-example">
+                    h(42) = 42 % 7 = 0
+                </div>
+            </article>
+
+            <article class="concept-card">
+                <span class="concept-number">02</span>
+                <h3>Hash Table</h3>
+                <p>
+                    An array-based data structure that stores
+                    key-value pairs using calculated indices.
+                </p>
+                <div class="concept-example">
+                    INDEX → VALUE
+                </div>
+            </article>
+
+            <article class="concept-card">
+                <span class="concept-number">03</span>
+                <h3>Collision</h3>
+                <p>
+                    A collision happens when two different keys
+                    produce the same hash index.
+                </p>
+                <div class="concept-example">
+                    h(10) = h(17)
+                </div>
+            </article>
+
+            <article class="concept-card">
+                <span class="concept-number">04</span>
+                <h3>Load Factor</h3>
+                <p>
+                    The ratio of stored elements to the total
+                    number of available table slots.
+                </p>
+                <div class="concept-example">
+                    α = n / m
+                </div>
+            </article>
+
+        </div>
+
+
+        <!-- COLLISION METHODS -->
+
+        <div class="methods-section">
+
+            <p class="eyebrow">03 / COLLISION RESOLUTION</p>
+
+            <h3>THREE WAYS TO HANDLE COLLISIONS.</h3>
+
+            <div class="methods-grid">
+
+                <article class="method-card">
+
+                    <span class="method-number">METHOD 01</span>
+
+                    <h4>Separate Chaining</h4>
+
+                    <p>
+                        Each table index stores a list of entries.
+                        Multiple keys can exist in the same bucket.
+                    </p>
+
+                    <div class="method-visual chaining-visual">
+
+                        <div class="method-index">02</div>
+
+                        <span>→</span>
+
+                        <div class="method-node">12</div>
+
+                        <span>→</span>
+
+                        <div class="method-node">19</div>
+
+                        <span>→</span>
+
+                        <div class="method-node">26</div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="method-card">
+
+                    <span class="method-number">METHOD 02</span>
+
+                    <h4>Linear Probing</h4>
+
+                    <p>
+                        If a position is occupied, check the next
+                        position until an empty slot is found.
+                    </p>
+
+                    <div class="method-visual probing-visual">
+
+                        <div>02</div>
+                        <div>03</div>
+                        <div class="method-active">04</div>
+                        <div>05</div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="method-card">
+
+                    <span class="method-number">METHOD 03</span>
+
+                    <h4>Quadratic Probing</h4>
+
+                    <p>
+                        If a collision occurs, check positions
+                        using squared offsets from the original index.
+                    </p>
+
+                    <div class="method-visual probing-visual">
+
+                        <div>02</div>
+                        <div>03</div>
+                        <div>06</div>
+                        <div class="method-active">04</div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+
+        <!-- HASH FUNCTION -->
+
+        <div class="formula-section">
+
+            <div class="formula-content">
+
+                <p class="eyebrow">04 / THE MATHEMATICS</p>
+
+                <h3>THE MODULO METHOD.</h3>
+
+                <p>
+                    A common hash function uses the modulo operator.
+                    It divides the key by the table size and returns
+                    the remainder as the index.
+                </p>
+
+            </div>
+
+            <div class="formula-example">
+
+                <span>EXAMPLE</span>
+
+                <strong>h(key) = key % tableSize</strong>
+
+                <div class="formula-steps">
+                    <p>Key = 42</p>
+                    <p>Table size = 7</p>
+                    <p>42 % 7 = 0</p>
+                    <h4>INDEX = 0</h4>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPLEXITY -->
+
+    <section class="complexity-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="eyebrow">05 / PERFORMANCE ANALYSIS</p>
+
+                <h2>
+                    TIME
+                    <span class="highlight">COMPLEXITY.</span>
+                </h2>
+
+                <p class="section-description">
+                    Hash tables are efficient on average, but collisions
+                    can affect their performance.
+                </p>
+
+            </div>
+
+            <span class="section-number">BIG O / 09.05</span>
+
+        </div>
+
+
+        <div class="complexity-table-wrapper">
+
+            <table class="complexity-table">
+
+                <thead>
+                    <tr>
+                        <th>OPERATION</th>
+                        <th>AVERAGE CASE</th>
+                        <th>WORST CASE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Insertion</td>
+                        <td>O(1)</td>
+                        <td>O(n)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Searching</td>
+                        <td>O(1)</td>
+                        <td>O(n)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Deletion</td>
+                        <td>O(1)</td>
+                        <td>O(n)</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="complexity-note">
+            These are expected hash-table complexities under a suitable
+            hash function and reasonable load factor. Worst-case behavior
+            can occur when many keys collide.
+        </p>
+
+    </section>
+
+
+    <!-- APPLICATIONS -->
+
+    <section class="applications-section">
+
+        <p class="eyebrow">06 / REAL WORLD USES</p>
+
+        <h2>
+            WHERE IS
+            <span class="highlight">HASHING USED?</span>
+        </h2>
+
+        <div class="applications-grid">
+
+            <article class="application-card">
+                <span>01</span>
+                <h4>Databases</h4>
+                <p>
+                    Quickly locate records using indexed keys.
+                </p>
+            </article>
+
+            <article class="application-card">
+                <span>02</span>
+                <h4>Compilers</h4>
+                <p>
+                    Store and retrieve identifiers in symbol tables.
+                </p>
+            </article>
+
+            <article class="application-card">
+                <span>03</span>
+                <h4>Caching</h4>
+                <p>
+                    Find previously stored results efficiently.
+                </p>
+            </article>
+
+            <article class="application-card">
+                <span>04</span>
+                <h4>Data Storage</h4>
+                <p>
+                    Organize key-value information for quick access.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHALLENGE -->
+
+    <section class="challenge-section">
+
+        <div class="challenge-content">
+
+            <p class="eyebrow">07 / QUICK KNOWLEDGE CHECK</p>
+
+            <h2>THINK YOU GOT IT?</h2>
+
+            <p>
+                A hash table has 10 slots. The hash function is
+                h(key) = key % 10. What index will key 37 produce?
+            </p>
+
+            <div class="challenge-options">
+
+                <button class="challenge-option" data-answer="wrong">
+                    A. 2
+                </button>
+
+                <button class="challenge-option" data-answer="correct">
+                    B. 7
+                </button>
+
+                <button class="challenge-option" data-answer="wrong">
+                    C. 3
+                </button>
+
+                <button class="challenge-option" data-answer="wrong">
+                    D. 10
+                </button>
+
+            </div>
+
+            <p id="challenge-feedback">
+                Select an answer to check your understanding.
+            </p>
+
+        </div>
+
+
+        <div class="challenge-decoration">
+
+            <span>ALGOVISTA / QUIZ 09</span>
+
+            <span>?</span>
+
+            <span>CALCULATE. CONNECT. CONQUER.</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- MODULE NAVIGATION -->
+
+    <section class="module-navigation">
+
+        <a href="../trees/trees.html" class="module-nav-card">
+
+            <span>← PREVIOUS MODULE</span>
+
+            <h3>Trees</h3>
+
+        </a>
+
+        <a href="../heaps/heaps.html"
+           class="module-nav-card next-module">
+
+            <span>NEXT MODULE →</span>
+
+            <h3>Heaps</h3>
+
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>ALGOVISTA — PLAY WITH LOGIC. MASTER THE ALGORITHM.</p>
+
+        <p class="footer-copy">
+            © <span id="year"></span> ALGOVISTA. ALL RIGHTS RESERVED.
+        </p>
+
+    </footer>
+
+
+    <script src="hashing.js"></script>
+
+</body>
+
+</html>

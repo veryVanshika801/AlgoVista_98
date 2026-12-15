@@ -1,0 +1,1061 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack & Queue Lab | AlgoVista</title>
+    <link rel="stylesheet" href="stack-queue.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-mark">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="#visualizer">PLAYGROUND</a>
+            <a href="#learn">LEARN</a>
+            <a href="#complexity">COMPLEXITY</a>
+        </nav>
+
+        <a href="#visualizer" class="nav-button">
+            START EXPLORING <span>↗</span>
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- INTRO -->
+        <section class="page-intro">
+
+            <div class="intro-content">
+
+                <p class="eyebrow">
+                    <span class="status-dot"></span>
+                    ALGOVISTA / DATA STRUCTURES / 03
+                </p>
+
+                <h1>
+                    STACK IT.
+                    <span class="highlight">QUEUE IT.</span>
+                    <br>
+                    MASTER THE
+                    <span class="outline-text">ORDER.</span>
+                </h1>
+
+                <p class="intro-description">
+                    Two structures. Two different ways to organize data.
+                    Explore LIFO and FIFO through interactive operations
+                    and see exactly how elements move.
+                </p>
+
+                <div class="intro-buttons">
+
+                    <a href="#visualizer" class="primary-button">
+                        OPEN PLAYGROUND <span>↗</span>
+                    </a>
+
+                    <a href="#learn" class="secondary-button">
+                        DISCOVER THE LOGIC
+                    </a>
+
+                </div>
+
+                <div class="intro-stats">
+
+                    <div class="intro-stat">
+                        <h3>02</h3>
+                        <p>STRUCTURES</p>
+                    </div>
+
+                    <div class="intro-stat">
+                        <h3>12+</h3>
+                        <p>OPERATIONS</p>
+                    </div>
+
+                    <div class="intro-stat">
+                        <h3>O(1)</h3>
+                        <p>CORE OPERATIONS</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTRO ILLUSTRATION -->
+            <div class="intro-visual">
+
+                <div class="visual-label">
+                    <span>FIG. 003 — LINEAR STRUCTURES</span>
+                    <span>EST. 2026</span>
+                </div>
+
+                <div class="illustration-board">
+
+                    <div class="illustration-block stack-illustration">
+
+                        <span class="illustration-heading">STACK / LIFO</span>
+
+                        <div class="stack-visual-box">
+                            <div>30</div>
+                            <div>20</div>
+                            <div>10</div>
+                        </div>
+
+                        <span class="illustration-caption">PUSH / POP</span>
+
+                    </div>
+
+
+                    <div class="illustration-block queue-illustration">
+
+                        <span class="illustration-heading">QUEUE / FIFO</span>
+
+                        <div class="queue-visual-box">
+                            <div>10</div>
+                            <div>20</div>
+                            <div>30</div>
+                        </div>
+
+                        <span class="illustration-caption">ENQUEUE / DEQUEUE</span>
+
+                    </div>
+
+                    <div class="illustration-sticker">
+                        ORDER MATTERS.
+                    </div>
+
+                </div>
+
+                <div class="visual-footer">
+                    <span>LEARN BY SEEING</span>
+                    <span>SCROLL TO EXPLORE ↓</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TICKER -->
+        <section class="ticker">
+
+            <div class="ticker-content">
+
+                <span>STACK</span>
+                <span class="ticker-star">✳</span>
+                <span>QUEUE</span>
+                <span class="ticker-star">✳</span>
+                <span>PUSH</span>
+                <span class="ticker-star">✳</span>
+                <span>POP</span>
+                <span class="ticker-star">✳</span>
+                <span>ENQUEUE</span>
+                <span class="ticker-star">✳</span>
+                <span>DEQUEUE</span>
+                <span class="ticker-star">✳</span>
+
+                <span>STACK</span>
+                <span class="ticker-star">✳</span>
+                <span>QUEUE</span>
+                <span class="ticker-star">✳</span>
+                <span>PUSH</span>
+                <span class="ticker-star">✳</span>
+                <span>POP</span>
+                <span class="ticker-star">✳</span>
+                <span>ENQUEUE</span>
+                <span class="ticker-star">✳</span>
+                <span>DEQUEUE</span>
+                <span class="ticker-star">✳</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISUALIZER -->
+        <section class="visualizer-section" id="visualizer">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">01 / INTERACTIVE PLAYGROUND</p>
+
+                    <h2>
+                        CONTROL THE
+                        <span class="highlight">ORDER.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Choose a structure, enter your own values
+                        and experiment with its operations.
+                    </p>
+
+                </div>
+
+                <span class="section-number">LAB. 001</span>
+
+            </div>
+
+
+            <!-- STRUCTURE SELECTOR -->
+            <div class="structure-selector">
+
+                <button class="structure-button active"
+                    data-structure="stack">
+
+                    <span class="structure-number">01</span>
+
+                    <span>
+                        <strong>STACK</strong>
+                        <small>LAST IN, FIRST OUT</small>
+                    </span>
+
+                    <span class="structure-arrow">↗</span>
+
+                </button>
+
+
+                <button class="structure-button"
+                    data-structure="queue">
+
+                    <span class="structure-number">02</span>
+
+                    <span>
+                        <strong>QUEUE</strong>
+                        <small>FIRST IN, FIRST OUT</small>
+                    </span>
+
+                    <span class="structure-arrow">↗</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- WORKSPACE -->
+            <div class="workspace-grid">
+
+
+                <!-- LEFT CONTROL PANEL -->
+                <aside class="control-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <p class="eyebrow">02 / OPERATIONS</p>
+                            <h3>Control Center</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- VALUE INPUT -->
+                    <div class="input-group">
+
+                        <label for="element-value">
+                            ELEMENT VALUE
+                        </label>
+
+                        <input
+                            type="number"
+                            id="element-value"
+                            placeholder="Enter a number"
+                        >
+
+                    </div>
+
+
+                    <!-- STACK OPERATIONS -->
+                    <div class="operation-section" id="stack-operations">
+
+                        <p class="operation-heading">
+                            STACK OPERATIONS
+                        </p>
+
+                        <button class="operation-button"
+                            data-operation="push">
+                            <span>01</span>
+                            Push
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="pop">
+                            <span>02</span>
+                            Pop
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="peek">
+                            <span>03</span>
+                            Peek
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="is-empty">
+                            <span>04</span>
+                            Is Empty?
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- QUEUE OPERATIONS -->
+                    <div class="operation-section" id="queue-operations" hidden>
+
+                        <p class="operation-heading">
+                            QUEUE OPERATIONS
+                        </p>
+
+                        <button class="operation-button"
+                            data-operation="enqueue">
+                            <span>01</span>
+                            Enqueue
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="dequeue">
+                            <span>02</span>
+                            Dequeue
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="front">
+                            <span>03</span>
+                            Front
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="rear">
+                            <span>04</span>
+                            Rear
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="is-empty">
+                            <span>05</span>
+                            Is Empty?
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- COMMON OPERATIONS -->
+                    <div class="operation-section">
+
+                        <p class="operation-heading">
+                            GENERAL OPERATIONS
+                        </p>
+
+                        <button class="operation-button"
+                            data-operation="size">
+                            <span>06</span>
+                            Get Size
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                        <button class="operation-button"
+                            data-operation="traverse">
+                            <span>07</span>
+                            Display All
+                            <span class="operation-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+                    <div class="list-actions">
+
+                        <button id="sample-btn" class="secondary-button">
+                            LOAD SAMPLE DATA
+                        </button>
+
+                        <button id="clear-btn" class="danger-button">
+                            CLEAR STRUCTURE
+                        </button>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- RIGHT VISUALIZER -->
+                <div class="visualizer-panel">
+
+                    <div class="visualizer-header">
+
+                        <div>
+                            <p class="eyebrow">03 / LIVE VISUALIZATION</p>
+                            <h3 id="visualizer-title">Stack Visualizer</h3>
+                        </div>
+
+                        <span class="live-indicator">
+                            <span class="status-dot"></span>
+                            LIVE
+                        </span>
+
+                    </div>
+
+
+                    <!-- STATISTICS -->
+                    <div class="structure-stats">
+
+                        <div class="stat-card">
+                            <p>ELEMENTS</p>
+                            <h3 id="element-count">3</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p id="first-stat-label">TOP</p>
+                            <h3 id="first-stat-value">30</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p id="second-stat-label">BOTTOM</p>
+                            <h3 id="second-stat-value">10</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>STRUCTURE</p>
+                            <h3 id="structure-name">STACK</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- VISUALIZATION -->
+                    <div class="visualization-area">
+
+                        <div class="visualization-label">
+                            <span>MEMORY VIEW</span>
+                            <span id="visualization-status">READY</span>
+                        </div>
+
+
+                        <!-- STACK VIEW -->
+                        <div id="stack-view" class="stack-view">
+
+                            <div class="stack-top-label">
+                                <span>TOP</span>
+                                <span>↓</span>
+                            </div>
+
+                            <div id="stack-container" class="stack-container">
+                                <!-- JavaScript creates stack elements -->
+                            </div>
+
+                            <div class="stack-base">
+                                STACK BASE
+                            </div>
+
+                        </div>
+
+
+                        <!-- QUEUE VIEW -->
+                        <div id="queue-view" class="queue-view" hidden>
+
+                            <div class="queue-labels">
+                                <span>FRONT</span>
+                                <span>REAR</span>
+                            </div>
+
+                            <div id="queue-container" class="queue-container">
+                                <!-- JavaScript creates queue elements -->
+                            </div>
+
+                            <div class="queue-directions">
+                                <span>← DEQUEUE</span>
+                                <span>ENQUEUE →</span>
+                            </div>
+
+                        </div>
+
+
+                        <div id="empty-message" class="empty-message" hidden>
+                            STRUCTURE EMPTY.
+                            <br>
+                            ADD AN ELEMENT TO BEGIN.
+                        </div>
+
+                    </div>
+
+
+                    <!-- ANIMATION CONTROLS -->
+                    <div class="animation-controls">
+
+                        <div class="animation-buttons">
+
+                            <button id="previous-btn" class="control-button">
+                                PREVIOUS
+                            </button>
+
+                            <button id="play-btn"
+                                class="control-button primary-control">
+                                PLAY
+                            </button>
+
+                            <button id="pause-btn" class="control-button">
+                                PAUSE
+                            </button>
+
+                            <button id="next-btn" class="control-button">
+                                NEXT
+                            </button>
+
+                        </div>
+
+
+                        <div class="speed-control">
+
+                            <label for="animation-speed">
+                                ANIMATION SPEED
+                            </label>
+
+                            <input
+                                type="range"
+                                id="animation-speed"
+                                min="1"
+                                max="5"
+                                value="3"
+                            >
+
+                            <span id="speed-value">3x</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPERATION MESSAGE -->
+                    <div class="operation-message" aria-live="polite">
+
+                        <p class="eyebrow">OPERATION STATUS</p>
+
+                        <p id="operation-output">
+                            Your stack is ready. Choose an operation to begin.
+                        </p>
+
+                    </div>
+
+
+                    <!-- COMPLEXITY -->
+                    <div class="current-complexity">
+
+                        <div>
+                            <p class="eyebrow">CURRENT OPERATION</p>
+                            <h4 id="current-operation">
+                                Waiting for operation
+                            </h4>
+                        </div>
+
+                        <div>
+                            <p class="eyebrow">TIME COMPLEXITY</p>
+                            <h4 id="time-complexity">O(1)</h4>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING -->
+        <section class="learning-section" id="learn">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">04 / UNDERSTAND THE LOGIC</p>
+
+                    <h2>
+                        TWO STRUCTURES.
+                        <span class="highlight">TWO RULES.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Understand how Stack and Queue organize elements differently.
+                    </p>
+
+                </div>
+
+                <span class="section-number">FIG. 002</span>
+
+            </div>
+
+
+            <div class="learning-grid">
+
+                <article class="learning-card stack-card">
+
+                    <span class="card-number">01 / STACK</span>
+
+                    <h3>LIFO</h3>
+
+                    <p>
+                        Last In, First Out. The element inserted last
+                        is the first one to be removed.
+                    </p>
+
+                    <div class="mini-visual stack-mini">
+                        <span>30</span>
+                        <span>20</span>
+                        <span>10</span>
+                    </div>
+
+                    <p class="mini-caption">
+                        THE TOP ELEMENT LEAVES FIRST.
+                    </p>
+
+                </article>
+
+
+                <article class="learning-card queue-card">
+
+                    <span class="card-number">02 / QUEUE</span>
+
+                    <h3>FIFO</h3>
+
+                    <p>
+                        First In, First Out. The element inserted first
+                        is the first one to be removed.
+                    </p>
+
+                    <div class="mini-visual queue-mini">
+                        <span>10</span>
+                        <span>20</span>
+                        <span>30</span>
+                    </div>
+
+                    <p class="mini-caption">
+                        THE FRONT ELEMENT LEAVES FIRST.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- REAL LIFE APPLICATIONS -->
+            <div class="applications-section">
+
+                <p class="eyebrow">05 / WHERE ARE THEY USED?</p>
+
+                <h3>
+                    DATA STRUCTURES
+                    <span class="highlight">IN REAL LIFE.</span>
+                </h3>
+
+                <div class="applications-grid">
+
+                    <article class="application-card">
+                        <span class="application-number">01</span>
+                        <h4>UNDO OPERATIONS</h4>
+                        <p>Stacks help applications reverse the most recent action first.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span class="application-number">02</span>
+                        <h4>FUNCTION CALLS</h4>
+                        <p>Function execution uses a call stack to manage active calls.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span class="application-number">03</span>
+                        <h4>PRINT SCHEDULING</h4>
+                        <p>Print jobs can wait in a queue until they are processed.</p>
+                    </article>
+
+                    <article class="application-card">
+                        <span class="application-number">04</span>
+                        <h4>BUFFERING</h4>
+                        <p>Queues help organize data waiting to be processed.</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- STACK VS QUEUE -->
+            <div class="comparison-section">
+
+                <p class="eyebrow">06 / SIDE BY SIDE</p>
+
+                <h3>
+                    STACK
+                    <span class="highlight">VS</span>
+                    QUEUE
+                </h3>
+
+                <div class="comparison-table-wrapper">
+
+                    <table class="comparison-table">
+
+                        <thead>
+                            <tr>
+                                <th>FEATURE</th>
+                                <th>STACK</th>
+                                <th>QUEUE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Principle</td>
+                                <td>LIFO</td>
+                                <td>FIFO</td>
+                            </tr>
+
+                            <tr>
+                                <td>Insertion</td>
+                                <td>Push</td>
+                                <td>Enqueue</td>
+                            </tr>
+
+                            <tr>
+                                <td>Deletion</td>
+                                <td>Pop</td>
+                                <td>Dequeue</td>
+                            </tr>
+
+                            <tr>
+                                <td>Access</td>
+                                <td>Top</td>
+                                <td>Front / Rear</td>
+                            </tr>
+
+                            <tr>
+                                <td>Insertion point</td>
+                                <td>Top</td>
+                                <td>Rear</td>
+                            </tr>
+
+                            <tr>
+                                <td>Deletion point</td>
+                                <td>Top</td>
+                                <td>Front</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPLEXITY -->
+        <section class="complexity-section" id="complexity">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">07 / PERFORMANCE ANALYSIS</p>
+
+                    <h2>
+                        KNOW THE
+                        <span class="highlight">COST.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Most basic Stack and Queue operations take constant time.
+                    </p>
+
+                </div>
+
+                <span class="section-number">DATA. 003</span>
+
+            </div>
+
+
+            <div class="complexity-table-wrapper">
+
+                <table class="complexity-table">
+
+                    <thead>
+                        <tr>
+                            <th>STRUCTURE</th>
+                            <th>OPERATION</th>
+                            <th>TIME COMPLEXITY</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Stack</td>
+                            <td>Push</td>
+                            <td class="complexity-value">O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Stack</td>
+                            <td>Pop</td>
+                            <td class="complexity-value">O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Stack</td>
+                            <td>Peek</td>
+                            <td class="complexity-value">O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Stack</td>
+                            <td>Search</td>
+                            <td class="complexity-value">O(n)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Queue</td>
+                            <td>Enqueue</td>
+                            <td class="complexity-value">O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Queue</td>
+                            <td>Dequeue</td>
+                            <td class="complexity-value">O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Queue</td>
+                            <td>Front / Rear</td>
+                            <td class="complexity-value">O(1)</td>
+                        </tr>
+
+                        <tr>
+                            <td>Queue</td>
+                            <td>Search</td>
+                            <td class="complexity-value">O(n)</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="complexity-note">
+                * These complexities assume a suitable implementation,
+                such as an array-backed stack or a queue with front and rear
+                references. A queue implemented by shifting an array can
+                have O(n) dequeue time.
+            </p>
+
+        </section>
+
+
+        <!-- CODE EXAMPLES -->
+        <section class="code-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">08 / THINK LIKE A PROGRAMMER</p>
+
+                    <h2>
+                        FROM LOGIC
+                        <span class="highlight">TO CODE.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        See how basic Stack and Queue operations are implemented in Java.
+                    </p>
+
+                </div>
+
+                <span class="section-number">CODE. 004</span>
+
+            </div>
+
+
+            <div class="code-grid">
+
+                <div class="code-card">
+
+                    <div class="code-card-header">
+                        <span>01 / STACK PUSH</span>
+                        <span>JAVA</span>
+                    </div>
+
+                    <pre><code>int top = -1;
+int[] stack = new int[100];
+
+void push(int value) {
+
+    if (top == 99) {
+        System.out.println("Stack Overflow");
+        return;
+    }
+
+    top++;
+    stack[top] = value;
+}</code></pre>
+
+                </div>
+
+
+                <div class="code-card">
+
+                    <div class="code-card-header">
+                        <span>02 / QUEUE ENQUEUE</span>
+                        <span>JAVA</span>
+                    </div>
+
+                    <pre><code>int front = 0;
+int rear = -1;
+int[] queue = new int[100];
+
+void enqueue(int value) {
+
+    if (rear == 99) {
+        System.out.println("Queue Full");
+        return;
+    }
+
+    rear++;
+    queue[rear] = value;
+}</code></pre>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHALLENGE -->
+        <section class="challenge-section">
+
+            <div class="challenge-content">
+
+                <p class="eyebrow">09 / TEST YOUR LOGIC</p>
+
+                <h2>
+                    THINK BEFORE
+                    <span class="highlight">YOU POP.</span>
+                </h2>
+
+                <p>
+                    A stack receives these operations:
+                    PUSH(10), PUSH(20), PUSH(30), POP().
+                    What is the top element now?
+                </p>
+
+                <div class="challenge-options" id="challenge-options">
+
+                    <button class="challenge-option" data-answer="wrong">
+                        10
+                    </button>
+
+                    <button class="challenge-option" data-answer="correct">
+                        20
+                    </button>
+
+                    <button class="challenge-option" data-answer="wrong">
+                        30
+                    </button>
+
+                    <button class="challenge-option" data-answer="wrong">
+                        EMPTY
+                    </button>
+
+                </div>
+
+                <p id="challenge-feedback" aria-live="polite">
+                    Select your answer to check your understanding.
+                </p>
+
+            </div>
+
+
+            <div class="challenge-decoration">
+
+                <span>01</span>
+                <span>?</span>
+                <span>LOGIC LAB</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE NAVIGATION -->
+        <section class="module-navigation">
+
+            <a href="../linked-list/linked-list.html"
+                class="module-nav-card previous-module">
+
+                <span>← PREVIOUS MODULE</span>
+                <h3>LINKED LIST</h3>
+
+            </a>
+
+            <a href="../trees/trees.html"
+                class="module-nav-card next-module">
+
+                <span>NEXT MODULE →</span>
+                <h3>TREES</h3>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="../../index.html" class="logo">
+            <span class="logo-mark">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <p>PLAY WITH LOGIC. MASTER THE ALGORITHM.</p>
+
+        <span class="footer-copy">
+            © <span id="year">2026</span> ALGOVISTA
+        </span>
+
+    </footer>
+
+
+    <script src="stack-queue.js"></script>
+
+</body>
+
+</html>
