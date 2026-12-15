@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heaps | AlgoVista</title>
+    <link rel="stylesheet" href="heaps.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="../../index.html" class="logo">
+            <span class="logo-symbol">A</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="../sorting/sorting.html">SORTING</a>
+            <a href="../searching/searching.html">SEARCHING</a>
+            <a href="../trees/trees.html">TREES</a>
+        </div>
+
+        <a href="#playground" class="nav-cta">OPEN LAB ↗</a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-left">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                MODULE 10 / NON-LINEAR DATA STRUCTURES
+            </div>
+
+            <h1>
+                BUILD IT.
+                <span class="highlight">ORDER IT.</span>
+                <span class="outlined">EXTRACT IT.</span>
+            </h1>
+
+            <p class="hero-description">
+                Priority in order. Root at the top.
+                Explore Min Heaps, Max Heaps, heapify
+                and priority queues through an interactive
+                visual playground.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#playground" class="primary-btn">
+                    START EXPERIMENTING ↘
+                </a>
+
+                <a href="#learn" class="secondary-btn">
+                    LEARN THE BASICS
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>02</strong>
+                    <span>HEAP TYPES</span>
+                </div>
+
+                <div>
+                    <strong>O(log n)</strong>
+                    <span>INSERT / EXTRACT</span>
+                </div>
+
+                <div>
+                    <strong>O(n)</strong>
+                    <span>BUILD HEAP</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-visual">
+                <div class="visual-top">
+                    <span>FIG 10.01 / BINARY HEAP</span>
+                    <span>PRIORITY ORDER</span>
+                </div>
+
+                <div class="visual-heading">
+                    <span>MIN HEAP STRUCTURE</span>
+                    <span>ROOT → CHILDREN</span>
+                </div>
+
+                <svg class="hero-tree" viewBox="0 0 500 250"
+                    role="img" aria-label="Example min heap tree">
+                    <g stroke="#171717" stroke-width="2">
+                        <line x1="250" y1="55" x2="135" y2="135"/>
+                        <line x1="250" y1="55" x2="365" y2="135"/>
+                        <line x1="135" y1="135" x2="75" y2="215"/>
+                        <line x1="135" y1="135" x2="195" y2="215"/>
+                        <line x1="365" y1="135" x2="305" y2="215"/>
+                        <line x1="365" y1="135" x2="425" y2="215"/>
+                    </g>
+
+                    <g stroke="#171717" stroke-width="2">
+                        <circle cx="250" cy="55" r="30" fill="#ffdf00"/>
+                        <circle cx="135" cy="135" r="27" fill="#fffef5"/>
+                        <circle cx="365" cy="135" r="27" fill="#fffef5"/>
+                        <circle cx="75" cy="215" r="23" fill="#a88bea"/>
+                        <circle cx="195" cy="215" r="23" fill="#a88bea"/>
+                        <circle cx="305" cy="215" r="23" fill="#a88bea"/>
+                        <circle cx="425" cy="215" r="23" fill="#a88bea"/>
+                    </g>
+
+                    <g fill="#171717" text-anchor="middle"
+                        dominant-baseline="middle"
+                        font-family="monospace" font-weight="bold">
+                        <text x="250" y="55" font-size="20">10</text>
+                        <text x="135" y="135" font-size="18">20</text>
+                        <text x="365" y="135" font-size="18">30</text>
+                        <text x="75" y="215" font-size="15">40</text>
+                        <text x="195" y="215" font-size="15">50</text>
+                        <text x="305" y="215" font-size="15">60</text>
+                        <text x="425" y="215" font-size="15">70</text>
+                    </g>
+                </svg>
+
+                <div class="visual-array-label">
+                    ARRAY REPRESENTATION
+                </div>
+
+                <div class="hero-array">
+                    <div><span>00</span><strong>10</strong></div>
+                    <div><span>01</span><strong>20</strong></div>
+                    <div><span>02</span><strong>30</strong></div>
+                    <div><span>03</span><strong>40</strong></div>
+                    <div><span>04</span><strong>50</strong></div>
+                    <div><span>05</span><strong>60</strong></div>
+                    <div><span>06</span><strong>70</strong></div>
+                </div>
+
+                <div class="visual-bottom">
+                    <span>PARENT → CHILD → PRIORITY</span>
+                    <span>ROOT HAS HIGHEST PRIORITY</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TICKER -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <div class="ticker-content">
+                INSERT ✳ EXTRACT ✳ HEAPIFY ✳ COMPARE ✳ SWAP ✳ PRIORITY ✳
+            </div>
+            <div class="ticker-content" aria-hidden="true">
+                INSERT ✳ EXTRACT ✳ HEAPIFY ✳ COMPARE ✳ SWAP ✳ PRIORITY ✳
+            </div>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- CONCEPT -->
+        <section class="section intro-section" id="learn">
+            <div class="section-label">01 / UNDERSTAND THE CONCEPT</div>
+
+            <div class="intro-grid">
+                <div>
+                    <h2>WHAT IS A <span>HEAP?</span></h2>
+
+                    <p>
+                        A Heap is a complete binary tree that follows
+                        a special ordering property. It is commonly
+                        used to implement priority queues.
+                    </p>
+
+                    <p>
+                        Every level is filled from left to right,
+                        except possibly the last level. The root
+                        stores the highest-priority element.
+                    </p>
+                </div>
+
+                <div class="rules-card">
+                    <div class="card-eyebrow">THE TWO RULES</div>
+
+                    <div class="rule">
+                        <span>01</span>
+                        <div>
+                            <h3>MIN HEAP</h3>
+                            <p>Parent is always smaller than or equal to its children.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule">
+                        <span>02</span>
+                        <div>
+                            <h3>MAX HEAP</h3>
+                            <p>Parent is always greater than or equal to its children.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INDEX FORMULAS -->
+        <section class="section formula-section">
+            <div class="section-label">02 / UNDERSTAND THE STRUCTURE</div>
+            <h2>HEAP <span>INDEX FORMULAS.</span></h2>
+            <p class="section-description">
+                A heap can be stored inside an array.
+                For a zero-based array, these formulas find its relationships.
+            </p>
+
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <span>PARENT</span>
+                    <strong>⌊(i - 1) / 2⌋</strong>
+                    <p>Find the parent of the node at index i.</p>
+                </div>
+
+                <div class="formula-card">
+                    <span>LEFT CHILD</span>
+                    <strong>2i + 1</strong>
+                    <p>Find the left child of the node at index i.</p>
+                </div>
+
+                <div class="formula-card">
+                    <span>RIGHT CHILD</span>
+                    <strong>2i + 2</strong>
+                    <p>Find the right child of the node at index i.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLAYGROUND -->
+        <section class="section playground-section" id="playground">
+            <div class="section-label">03 / INTERACTIVE PLAYGROUND</div>
+
+            <div class="playground-heading">
+                <div>
+                    <h2>YOUR HEAP. <span>YOUR RULES.</span></h2>
+                    <p>Insert, remove, build and explore your own heap.</p>
+                </div>
+
+                <div class="type-control">
+                    <label for="heap-type">HEAP TYPE</label>
+                    <select id="heap-type">
+                        <option value="min">MIN HEAP</option>
+                        <option value="max">MAX HEAP</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>HEAP SIZE</span>
+                    <strong id="heap-size">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>ROOT VALUE</span>
+                    <strong id="root-value">--</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>LAST OPERATION</span>
+                    <strong id="last-operation">NONE</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>HEIGHT</span>
+                    <strong id="heap-height">0</strong>
+                </div>
+            </div>
+
+            <!-- INSERT CONTROLS -->
+            <div class="control-panel">
+                <div class="panel-heading">
+                    <h3>INSERT A VALUE</h3>
+                    <span>OPERATION 01</span>
+                </div>
+
+                <div class="control-row">
+                    <div class="input-group">
+                        <label for="insert-value">ENTER INTEGER</label>
+                        <input type="number" id="insert-value"
+                            placeholder="Example: 42">
+                    </div>
+
+                    <button class="action-btn yellow-btn" id="insert-btn">
+                        INSERT VALUE +
+                    </button>
+
+                    <button class="action-btn cyan-btn" id="peek-btn">
+                        PEEK ROOT
+                    </button>
+
+                    <button class="action-btn black-btn" id="extract-btn">
+                        EXTRACT ROOT
+                    </button>
+                </div>
+            </div>
+
+            <!-- DELETE -->
+            <div class="control-panel">
+                <div class="panel-heading">
+                    <h3>DELETE A VALUE</h3>
+                    <span>OPERATION 02</span>
+                </div>
+
+                <div class="control-row">
+                    <div class="input-group">
+                        <label for="delete-value">VALUE TO DELETE</label>
+                        <input type="number" id="delete-value"
+                            placeholder="Enter existing value">
+                    </div>
+
+                    <button class="action-btn pink-btn" id="delete-btn">
+                        DELETE VALUE
+                    </button>
+                </div>
+            </div>
+
+            <!-- BUILD -->
+            <div class="control-panel">
+                <div class="panel-heading">
+                    <h3>BUILD HEAP FROM ARRAY</h3>
+                    <span>OPERATION 03</span>
+                </div>
+
+                <div class="control-row">
+                    <div class="input-group wide-input">
+                        <label for="array-input">COMMA-SEPARATED VALUES</label>
+                        <input type="text" id="array-input"
+                            placeholder="Example: 40, 10, 60, 20, 30">
+                    </div>
+
+                    <button class="action-btn purple-btn" id="build-btn">
+                        BUILD HEAP
+                    </button>
+
+                    <button class="action-btn orange-btn" id="sample-btn">
+                        LOAD SAMPLE
+                    </button>
+
+                    <button class="action-btn black-btn" id="clear-btn">
+                        CLEAR ALL
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISUALIZATION -->
+            <div class="visual-card">
+                <div class="visual-card-heading">
+                    <div>
+                        <span class="card-eyebrow">FIG 10.02 / LIVE VISUALIZATION</span>
+                        <h3>HEAP TREE</h3>
+                    </div>
+
+                    <span class="live-indicator">LIVE</span>
+                </div>
+
+                <div class="tree-container" id="tree-container">
+                    <svg id="heap-svg" viewBox="0 0 900 300"
+                        role="img" aria-label="Interactive heap tree"></svg>
+                </div>
+
+                <div class="legend">
+                    <span><i class="legend-root"></i> ROOT</span>
+                    <span><i class="legend-node"></i> NODE</span>
+                    <span><i class="legend-active"></i> CHANGED NODE</span>
+                </div>
+            </div>
+
+            <!-- ARRAY REPRESENTATION -->
+            <div class="visual-card array-card">
+                <div class="visual-card-heading">
+                    <div>
+                        <span class="card-eyebrow">FIG 10.03 / ARRAY STORAGE</span>
+                        <h3>ARRAY REPRESENTATION</h3>
+                    </div>
+                </div>
+
+                <div class="array-container" id="array-container">
+                    <p class="empty-message">Your heap is empty.</p>
+                </div>
+            </div>
+
+            <!-- OPERATION OUTPUT -->
+            <div class="output-card">
+                <div class="panel-heading">
+                    <h3>OPERATION EXPLANATION</h3>
+                    <span>LIVE FEEDBACK</span>
+                </div>
+
+                <h4 id="output-title">READY TO EXPLORE</h4>
+                <p id="output-message">
+                    Insert a value or build a heap to get started.
+                </p>
+
+                <div id="steps-container" class="steps-container">
+                    <span>YOUR OPERATION STEPS WILL APPEAR HERE.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- OPERATIONS -->
+        <section class="section operations-section">
+            <div class="section-label">04 / LEARN THE OPERATIONS</div>
+            <h2>HOW HEAPS <span>WORK.</span></h2>
+
+            <div class="operation-grid">
+                <article class="operation-card pink-card">
+                    <span class="operation-number">01 / INSERT</span>
+                    <h3>INSERTION</h3>
+                    <p>
+                        Add the new element at the end of the heap.
+                        Compare it with its parent and move it upward
+                        until the heap property is restored.
+                    </p>
+                    <span class="complexity-tag">O(log n)</span>
+                </article>
+
+                <article class="operation-card orange-card">
+                    <span class="operation-number">02 / EXTRACT</span>
+                    <h3>EXTRACT ROOT</h3>
+                    <p>
+                        Remove the root, place the last element at
+                        the root and move it downward until the
+                        heap property is restored.
+                    </p>
+                    <span class="complexity-tag">O(log n)</span>
+                </article>
+
+                <article class="operation-card purple-card">
+                    <span class="operation-number">03 / HEAPIFY</span>
+                    <h3>HEAPIFY</h3>
+                    <p>
+                        Rearrange elements to satisfy the heap
+                        property. It is used when building a heap
+                        from an unordered array.
+                    </p>
+                    <span class="complexity-tag">O(n) BUILD</span>
+                </article>
+
+                <article class="operation-card cyan-card">
+                    <span class="operation-number">04 / PEEK</span>
+                    <h3>PEEK ROOT</h3>
+                    <p>
+                        View the root element without removing it.
+                        It gives immediate access to the highest
+                        priority value.
+                    </p>
+                    <span class="complexity-tag">O(1)</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- HEAP SORT -->
+        <section class="section heapsort-section">
+            <div class="section-label">05 / BEYOND THE BASICS</div>
+
+            <div class="heapsort-grid">
+                <div>
+                    <h2>MEET <span>HEAP SORT.</span></h2>
+                    <p>
+                        Heap Sort uses a heap to sort an array.
+                        It builds a heap, repeatedly extracts the
+                        root and places it into its final position.
+                    </p>
+                </div>
+
+                <div class="heapsort-card">
+                    <span>HEAP SORT COMPLEXITY</span>
+                    <strong>O(n log n)</strong>
+                    <p>Time complexity in best, average and worst cases.</p>
+                    <span class="sort-space">O(1) AUXILIARY SPACE</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPLEXITY -->
+        <section class="section complexity-section">
+            <div class="section-label">06 / PERFORMANCE</div>
+            <h2>TIME <span>COMPLEXITY.</span></h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>OPERATION</th>
+                            <th>TIME COMPLEXITY</th>
+                            <th>DESCRIPTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Peek</td>
+                            <td>O(1)</td>
+                            <td>Access root element</td>
+                        </tr>
+                        <tr>
+                            <td>Insert</td>
+                            <td>O(log n)</td>
+                            <td>Move element upward</td>
+                        </tr>
+                        <tr>
+                            <td>Extract Root</td>
+                            <td>O(log n)</td>
+                            <td>Restore heap downward</td>
+                        </tr>
+                        <tr>
+                            <td>Delete</td>
+                            <td>O(log n)</td>
+                            <td>Find and restore heap</td>
+                        </tr>
+                        <tr>
+                            <td>Build Heap</td>
+                            <td>O(n)</td>
+                            <td>Heapify an entire array</td>
+                        </tr>
+                        <tr>
+                            <td>Heap Sort</td>
+                            <td>O(n log n)</td>
+                            <td>Sort using a heap</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="table-note">
+                Delete is O(n) to locate an arbitrary value in an
+                unsorted heap array, followed by O(log n) reheapification.
+                The overall worst-case complexity is O(n).
+            </p>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section class="section applications-section">
+            <div class="section-label">07 / WHERE HEAPS ARE USED</div>
+            <h2>HEAPS IN <span>REAL LIFE.</span></h2>
+
+            <div class="application-grid">
+                <article class="application-card">
+                    <span>01</span>
+                    <h3>PRIORITY QUEUES</h3>
+                    <p>Process the highest-priority task first.</p>
+                </article>
+
+                <article class="application-card">
+                    <span>02</span>
+                    <h3>CPU SCHEDULING</h3>
+                    <p>Organise tasks based on scheduling priority.</p>
+                </article>
+
+                <article class="application-card">
+                    <span>03</span>
+                    <h3>GRAPH ALGORITHMS</h3>
+                    <p>Efficiently select minimum-distance candidates.</p>
+                </article>
+
+                <article class="application-card">
+                    <span>04</span>
+                    <h3>TOP K ELEMENTS</h3>
+                    <p>Find the largest or smallest K values.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section class="section quiz-section">
+            <div class="section-label">08 / TEST YOUR UNDERSTANDING</div>
+
+            <div class="quiz-card">
+                <span class="card-eyebrow">QUICK CHALLENGE / 01</span>
+
+                <h2>IN A MIN HEAP, WHAT IS ALWAYS TRUE?</h2>
+
+                <div class="quiz-options">
+                    <button class="quiz-option" data-answer="wrong">
+                        The largest element is at the root.
+                    </button>
+
+                    <button class="quiz-option" data-answer="correct">
+                        The smallest element is at the root.
+                    </button>
+
+                    <button class="quiz-option" data-answer="wrong">
+                        Every level must be completely full.
+                    </button>
+
+                    <button class="quiz-option" data-answer="wrong">
+                        Every child is smaller than its parent.
+                    </button>
+                </div>
+
+                <p id="quiz-feedback" aria-live="polite"></p>
+
+                <button id="quiz-reset" class="action-btn black-btn">
+                    TRY AGAIN ↻
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="../../index.html" class="logo">
+            <span class="logo-symbol">A</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <p>PLAY WITH LOGIC. MASTER THE ALGORITHM.</p>
+        <span>MODULE 10 / HEAPS</span>
+    </footer>
+
+    <script src="heaps.js"></script>
+</body>
+</html>
