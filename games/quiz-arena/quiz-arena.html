@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Arena | AlgoVista</title>
+    <link rel="stylesheet" href="quiz-arena.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="../../index.html" class="brand">
+            <span class="brand-icon">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="#categories">CATEGORIES</a>
+            <a href="#game-modes">GAME MODES</a>
+        </div>
+
+        <a href="../../index.html" class="nav-button">BACK HOME ↗</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                03 / THE GAME ROOM
+            </div>
+
+            <h1>
+                LEARN IT.
+                <span class="highlight">BEAT IT.</span>
+                <span class="outline-text">PROVE IT.</span>
+            </h1>
+
+            <p class="hero-description">
+                Put your DSA knowledge to the test. Solve questions,
+                predict outputs and improve your problem-solving skills.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-button" id="explore-btn">
+                    START PLAYING ↘
+                </button>
+                <a href="#categories" class="secondary-button">
+                    EXPLORE TOPICS
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>10</strong>
+                    <span>DSA TOPICS</span>
+                </div>
+                <div>
+                    <strong>04</strong>
+                    <span>GAME MODES</span>
+                </div>
+                <div>
+                    <strong id="hero-best">00</strong>
+                    <span>BEST SCORE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-label">
+                <span>FIG. 03.01 / QUIZ ARENA</span>
+                <span>TEST YOUR LOGIC</span>
+            </div>
+
+            <div class="visual-question">
+                <span class="mini-label">QUESTION 01 / 05</span>
+                <h2>What is the time complexity of Binary Search?</h2>
+
+                <div class="visual-options">
+                    <div>01 &nbsp; O(n)</div>
+                    <div class="correct-option">02 &nbsp; O(log n)</div>
+                    <div>03 &nbsp; O(n²)</div>
+                </div>
+
+                <div class="visual-footer">
+                    <span>THINK.</span>
+                    <span>SELECT.</span>
+                    <span>WIN.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>THINK FAST ✳ SOLVE SMART ✳ TEST YOUR LOGIC ✳ EARN POINTS ✳ MASTER DSA ✳ </span>
+            <span>THINK FAST ✳ SOLVE SMART ✳ TEST YOUR LOGIC ✳ EARN POINTS ✳ MASTER DSA ✳ </span>
+        </div>
+    </div>
+
+    <!-- GAME MODES -->
+    <section class="section" id="game-modes">
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">01 / CHOOSE YOUR GAME</span>
+                <h2>FOUR WAYS TO <span>PLAY.</span></h2>
+            </div>
+            <p>Different challenges. Same goal. Better problem-solving.</p>
+        </div>
+
+        <div class="mode-grid">
+            <button class="mode-card pink mode-select active" data-mode="classic">
+                <span class="card-number">MODE 01</span>
+                <span class="mode-symbol">?</span>
+                <span class="mode-title">CLASSIC QUIZ</span>
+                <span class="mode-description">Test your knowledge at your own pace.</span>
+                <span class="card-bottom">PLAY CLASSIC ↗</span>
+            </button>
+
+            <button class="mode-card yellow mode-select" data-mode="time">
+                <span class="card-number">MODE 02</span>
+                <span class="mode-symbol">30</span>
+                <span class="mode-title">TIME ATTACK</span>
+                <span class="mode-description">Answer quickly before time runs out.</span>
+                <span class="card-bottom">BEAT THE CLOCK ↗</span>
+            </button>
+
+            <button class="mode-card lavender mode-select" data-mode="daily">
+                <span class="card-number">MODE 03</span>
+                <span class="mode-symbol">01</span>
+                <span class="mode-title">DAILY CHALLENGE</span>
+                <span class="mode-description">Take on today's special question set.</span>
+                <span class="card-bottom">TAKE THE CHALLENGE ↗</span>
+            </button>
+
+            <button class="mode-card orange mode-select" data-mode="boss">
+                <span class="card-number">MODE 04</span>
+                <span class="mode-symbol">B</span>
+                <span class="mode-title">BOSS BATTLE</span>
+                <span class="mode-description">Hard questions. Mixed topics. No shortcuts.</span>
+                <span class="card-bottom">FACE THE BOSS ↗</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section categories-section" id="categories">
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">02 / PICK YOUR SUBJECT</span>
+                <h2>CHOOSE YOUR <span>ARENA.</span></h2>
+            </div>
+            <p>From basic concepts to advanced algorithmic thinking.</p>
+        </div>
+
+        <div class="category-grid">
+            <button class="category-card pink selected" data-topic="all">
+                <span>00 / MIXED</span>
+                <strong>ALL TOPICS</strong>
+                <small>Test everything.</small>
+            </button>
+            <button class="category-card yellow" data-topic="sorting">
+                <span>01 / ARRAYS</span>
+                <strong>SORTING</strong>
+                <small>Arrange the logic.</small>
+            </button>
+            <button class="category-card lavender" data-topic="searching">
+                <span>02 / SEARCH</span>
+                <strong>SEARCHING</strong>
+                <small>Find the answer.</small>
+            </button>
+            <button class="category-card cyan" data-topic="linked">
+                <span>03 / LINEAR</span>
+                <strong>LINKED LISTS</strong>
+                <small>Connect the nodes.</small>
+            </button>
+            <button class="category-card orange" data-topic="stack">
+                <span>04 / LINEAR</span>
+                <strong>STACK & QUEUE</strong>
+                <small>Manage the order.</small>
+            </button>
+            <button class="category-card pink" data-topic="trees">
+                <span>05 / NON-LINEAR</span>
+                <strong>TREES & HEAPS</strong>
+                <small>Explore hierarchy.</small>
+            </button>
+            <button class="category-card lavender" data-topic="graphs">
+                <span>06 / NETWORKS</span>
+                <strong>GRAPHS</strong>
+                <small>Explore connections.</small>
+            </button>
+            <button class="category-card cyan" data-topic="hashing">
+                <span>07 / DATA MAPPING</span>
+                <strong>HASHING</strong>
+                <small>Map the values.</small>
+            </button>
+            <button class="category-card yellow" data-topic="recursion">
+                <span>08 / FUNCTIONS</span>
+                <strong>RECURSION</strong>
+                <small>Break it down.</small>
+            </button>
+            <button class="category-card orange" data-topic="advanced">
+                <span>09 / OPTIMIZATION</span>
+                <strong>DP & GREEDY</strong>
+                <small>Find efficient solutions.</small>
+            </button>
+        </div>
+    </section>
+
+    <!-- QUIZ SETUP -->
+    <section class="section setup-section" id="setup">
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">03 / SET YOUR RULES</span>
+                <h2>READY TO <span>BEGIN?</span></h2>
+            </div>
+            <p>Choose your difficulty and configure your quiz.</p>
+        </div>
+
+        <div class="setup-panel">
+            <div class="setup-form">
+                <div class="form-group">
+                    <label for="difficulty">DIFFICULTY</label>
+                    <select id="difficulty">
+                        <option value="all">ALL LEVELS</option>
+                        <option value="easy">EASY</option>
+                        <option value="medium">MEDIUM</option>
+                        <option value="hard">HARD</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="question-count">NUMBER OF QUESTIONS</label>
+                    <select id="question-count">
+                        <option value="5">05 QUESTIONS</option>
+                        <option value="10">10 QUESTIONS</option>
+                        <option value="15">15 QUESTIONS</option>
+                        <option value="20">20 QUESTIONS</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="timer-setting">TIME PER QUESTION</label>
+                    <select id="timer-setting">
+                        <option value="15">15 SECONDS</option>
+                        <option value="30" selected>30 SECONDS</option>
+                        <option value="60">60 SECONDS</option>
+                        <option value="0">NO TIMER</option>
+                    </select>
+                </div>
+
+                <div class="setup-note" id="setup-note">
+                    CLASSIC MODE — Take your time and understand each question.
+                </div>
+
+                <button class="primary-button start-quiz-button" id="start-quiz">
+                    START QUIZ ↗
+                </button>
+            </div>
+
+            <div class="setup-preview">
+                <span class="mini-label">YOUR CURRENT SETTINGS</span>
+                <div class="preview-row">
+                    <span>GAME MODE</span>
+                    <strong id="preview-mode">CLASSIC QUIZ</strong>
+                </div>
+                <div class="preview-row">
+                    <span>TOPIC</span>
+                    <strong id="preview-topic">ALL TOPICS</strong>
+                </div>
+                <div class="preview-row">
+                    <span>DIFFICULTY</span>
+                    <strong id="preview-difficulty">ALL LEVELS</strong>
+                </div>
+                <div class="preview-row">
+                    <span>QUESTIONS</span>
+                    <strong id="preview-count">05</strong>
+                </div>
+                <div class="preview-row">
+                    <span>BEST SCORE</span>
+                    <strong id="setup-best">00</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section class="quiz-section hidden" id="quiz-screen">
+        <div class="quiz-topbar">
+            <div>
+                <span class="section-tag">04 / YOUR CHALLENGE</span>
+                <h2>THE <span>ARENA.</span></h2>
+            </div>
+            <button class="secondary-button" id="exit-quiz">EXIT QUIZ ×</button>
+        </div>
+
+        <div class="quiz-meta">
+            <span id="quiz-mode-label">CLASSIC QUIZ</span>
+            <span id="quiz-topic-label">ALL TOPICS</span>
+            <span id="quiz-difficulty-label">ALL LEVELS</span>
+        </div>
+
+        <div class="progress-line">
+            <div id="quiz-progress"></div>
+        </div>
+
+        <div class="quiz-layout">
+            <main class="question-panel">
+                <div class="question-header">
+                    <span id="question-number">QUESTION 01 / 05</span>
+                    <div class="timer-box" id="timer-box">
+                        <span>TIME LEFT</span>
+                        <strong id="timer">30</strong>
+                    </div>
+                </div>
+
+                <div class="question-type" id="question-type">CONCEPTUAL</div>
+                <h2 id="question-text">Question will appear here.</h2>
+
+                <div class="code-display hidden" id="code-display"></div>
+
+                <div class="answer-options" id="answer-options"></div>
+
+                <div class="answer-feedback hidden" id="answer-feedback"></div>
+
+                <div class="question-actions">
+                    <button class="secondary-button" id="previous-question">← PREVIOUS</button>
+                    <button class="review-button" id="mark-review">☆ MARK FOR REVIEW</button>
+                    <button class="primary-button" id="submit-answer">SUBMIT ANSWER ↗</button>
+                    <button class="primary-button hidden" id="next-question">NEXT QUESTION →</button>
+                </div>
+            </main>
+
+            <aside class="quiz-sidebar">
+                <div class="sidebar-card">
+                    <span class="mini-label">YOUR PROGRESS</span>
+                    <strong class="sidebar-big" id="sidebar-progress">01/05</strong>
+                    <span class="muted-text">Questions visited</span>
+                </div>
+
+                <div class="sidebar-card">
+                    <span class="mini-label">CURRENT SCORE</span>
+                    <strong class="sidebar-big" id="current-score">00</strong>
+                    <span class="muted-text">Points earned</span>
+                </div>
+
+                <div class="sidebar-card question-map-card">
+                    <span class="mini-label">QUESTION MAP</span>
+                    <div class="question-map" id="question-map"></div>
+                    <div class="map-legend">
+                        <span><i class="legend-current"></i> CURRENT</span>
+                        <span><i class="legend-answered"></i> ANSWERED</span>
+                        <span><i class="legend-review"></i> REVIEW</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results-section hidden" id="results-screen">
+        <div class="results-heading">
+            <span class="section-tag">05 / CHALLENGE COMPLETE</span>
+            <h2>YOU DID <span>IT.</span></h2>
+            <p id="result-message">Your results are ready.</p>
+        </div>
+
+        <div class="result-score-card">
+            <span>YOUR FINAL SCORE</span>
+            <strong id="final-score">000</strong>
+            <span id="score-out-of">OUT OF 50 POINTS</span>
+        </div>
+
+        <div class="result-stats">
+            <div class="result-stat pink">
+                <strong id="correct-count">00</strong>
+                <span>CORRECT</span>
+            </div>
+            <div class="result-stat yellow">
+                <strong id="wrong-count">00</strong>
+                <span>INCORRECT</span>
+            </div>
+            <div class="result-stat lavender">
+                <strong id="accuracy">00%</strong>
+                <span>ACCURACY</span>
+            </div>
+            <div class="result-stat cyan">
+                <strong id="time-taken">00:00</strong>
+                <span>TIME TAKEN</span>
+            </div>
+        </div>
+
+        <div class="performance-panel">
+            <div>
+                <span class="mini-label">PERFORMANCE REPORT</span>
+                <h3 id="performance-title">KEEP PRACTISING.</h3>
+                <p id="performance-text">Every attempt makes you better.</p>
+            </div>
+            <div class="performance-details">
+                <div><span>BEST SCORE</span><strong id="result-best">00</strong></div>
+                <div><span>QUESTIONS</span><strong id="result-total">00</strong></div>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            <button class="primary-button" id="review-answers">REVIEW ANSWERS ↘</button>
+            <button class="secondary-button" id="retry-quiz">PLAY AGAIN</button>
+            <button class="secondary-button" id="back-to-arena">BACK TO ARENA</button>
+        </div>
+
+        <div class="review-section hidden" id="review-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">06 / LEARN FROM YOUR ANSWERS</span>
+                    <h2>ANSWER <span>REVIEW.</span></h2>
+                </div>
+            </div>
+            <div id="review-list"></div>
+        </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="section progress-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">07 / YOUR JOURNEY</span>
+                <h2>TRACK YOUR <span>PROGRESS.</span></h2>
+            </div>
+            <p>Your progress is saved locally on this device.</p>
+        </div>
+
+        <div class="progress-grid">
+            <div class="progress-card">
+                <span>QUIZZES COMPLETED</span>
+                <strong id="completed-quizzes">00</strong>
+            </div>
+            <div class="progress-card">
+                <span>HIGHEST SCORE</span>
+                <strong id="overall-best">00</strong>
+            </div>
+            <div class="progress-card">
+                <span>AVERAGE ACCURACY</span>
+                <strong id="average-accuracy">00%</strong>
+            </div>
+        </div>
+
+        <div class="history-panel">
+            <span class="mini-label">RECENT QUIZ HISTORY</span>
+            <div id="quiz-history">
+                <p class="empty-history">No quizzes completed yet. Your first attempt starts here.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">A. ALGOVISTA</div>
+        <p>THINK CLEAR. CODE SMART. KEEP LEARNING.</p>
+        <span>© <span id="year"></span> ALGOVISTA</span>
+    </footer>
+
+    <script src="quiz-arena.js"></script>
+</body>
+</html>

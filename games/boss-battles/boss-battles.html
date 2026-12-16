@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boss Battles | AlgoVista</title>
+    <link rel="stylesheet" href="boss-battles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="../../index.html#modules">EXPLORE</a>
+            <a href="../quiz-arena/quiz-arena.html">QUIZ ARENA</a>
+        </div>
+
+        <a href="../../index.html" class="nav-button">BACK HOME ↗</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">GAME ROOM / 04 — BOSS BATTLES</p>
+                <h1>FACE THE<br><span>ALGORITHM.</span></h1>
+                <p class="hero-description">
+                    Eight bosses. Three rounds each. One mission:
+                    prove that your DSA skills are stronger than the algorithm.
+                </p>
+
+                <a href="#bosses" class="button button-yellow">ENTER THE ARENA ↘</a>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong id="defeated-count">0/8</strong>
+                        <span>BOSSES DEFEATED</span>
+                    </div>
+                    <div>
+                        <strong id="total-xp">0</strong>
+                        <span>TOTAL XP</span>
+                    </div>
+                    <div>
+                        <strong id="battle-count">0</strong>
+                        <span>BATTLES PLAYED</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <div class="art-label">
+                    <span>THE FINAL ARENA</span>
+                    <span>FIG. 04.01</span>
+                </div>
+
+                <div class="arena-symbol">
+                    <div class="arena-circle">
+                        <span>VS</span>
+                    </div>
+                    <div class="arena-decoration decoration-one"></div>
+                    <div class="arena-decoration decoration-two"></div>
+                    <div class="arena-decoration decoration-three"></div>
+                </div>
+
+                <div class="art-footer">
+                    <span>THINK</span>
+                    <span>→</span>
+                    <span>FIGHT</span>
+                    <span>→</span>
+                    <span>WIN</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="ticker">
+            <div class="ticker-track">
+                <span>CHOOSE YOUR BOSS ✳ TEST YOUR LOGIC ✳ SURVIVE THE ROUNDS ✳ CLAIM YOUR VICTORY ✳ CHOOSE YOUR BOSS ✳ TEST YOUR LOGIC ✳ SURVIVE THE ROUNDS ✳ CLAIM YOUR VICTORY ✳</span>
+                <span>CHOOSE YOUR BOSS ✳ TEST YOUR LOGIC ✳ SURVIVE THE ROUNDS ✳ CLAIM YOUR VICTORY ✳ CHOOSE YOUR BOSS ✳ TEST YOUR LOGIC ✳ SURVIVE THE ROUNDS ✳ CLAIM YOUR VICTORY ✳</span>
+            </div>
+        </div>
+
+        <!-- BOSS SELECTION -->
+
+        <section class="boss-section" id="bosses">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / SELECT YOUR OPPONENT</p>
+                    <h2>THE BOSS <span>LINEUP.</span></h2>
+                </div>
+                <p class="section-note">
+                    Defeat a boss to unlock the next opponent.
+                    Every battle tests a different DSA concept.
+                </p>
+            </div>
+
+            <div class="boss-grid" id="boss-grid"></div>
+        </section>
+
+        <!-- BATTLE ARENA -->
+
+        <section class="battle-section" id="battle-section" hidden>
+            <div class="battle-heading">
+                <div>
+                    <p class="eyebrow">02 / LIVE BATTLE</p>
+                    <h2>ENTER THE <span>ARENA.</span></h2>
+                </div>
+                <button class="button button-outline" id="exit-battle-btn">EXIT BATTLE</button>
+            </div>
+
+            <div class="battle-arena">
+                <div class="fighter boss-fighter">
+                    <div class="fighter-label">
+                        <span>YOUR OPPONENT</span>
+                        <span id="boss-level">BOSS 01</span>
+                    </div>
+
+                    <div class="fighter-avatar boss-avatar" id="boss-avatar">
+                        <span id="boss-symbol">A</span>
+                    </div>
+
+                    <h3 id="battle-boss-name">ARRAY OVERLORD</h3>
+                    <p id="battle-boss-topic">ARRAYS</p>
+
+                    <div class="health-label">
+                        <span>BOSS HEALTH</span>
+                        <strong id="boss-health-text">3 / 3</strong>
+                    </div>
+                    <div class="health-track">
+                        <div class="health-fill boss-health-fill" id="boss-health-fill"></div>
+                    </div>
+                </div>
+
+                <div class="versus">VS</div>
+
+                <div class="fighter player-fighter">
+                    <div class="fighter-label">
+                        <span>YOUR CHARACTER</span>
+                        <span>PLAYER 01</span>
+                    </div>
+
+                    <div class="fighter-avatar player-avatar">
+                        <span>A.</span>
+                    </div>
+
+                    <h3>ALGORITHM HUNTER</h3>
+                    <p>DSA CHALLENGER</p>
+
+                    <div class="health-label">
+                        <span>PLAYER HEALTH</span>
+                        <strong id="player-health-text">3 / 3</strong>
+                    </div>
+                    <div class="health-track">
+                        <div class="health-fill player-health-fill" id="player-health-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="battle-info">
+                <div>
+                    <span>ROUND</span>
+                    <strong id="round-number">01 / 03</strong>
+                </div>
+                <div>
+                    <span>TIME LEFT</span>
+                    <strong id="battle-timer">00:30</strong>
+                </div>
+                <div>
+                    <span>SCORE</span>
+                    <strong id="battle-score">0</strong>
+                </div>
+                <div>
+                    <span>COMBO</span>
+                    <strong id="battle-combo">0</strong>
+                </div>
+            </div>
+
+            <div class="battle-content">
+                <div class="battle-question-panel">
+                    <div class="question-heading">
+                        <span id="round-tag">ROUND 01</span>
+                        <span id="question-difficulty">EASY</span>
+                    </div>
+
+                    <h3 id="battle-question">The battle is about to begin.</h3>
+                    <p id="battle-description">Read the question carefully.</p>
+
+                    <div class="battle-options" id="battle-options"></div>
+
+                    <p class="battle-feedback" id="battle-feedback" aria-live="polite">
+                        Choose your answer.
+                    </p>
+
+                    <div class="battle-actions">
+                        <button class="button button-outline" id="hint-btn">USE HINT</button>
+                        <button class="button button-yellow" id="answer-btn">ATTACK ↗</button>
+                    </div>
+
+                    <div class="hint-box" id="hint-box" hidden></div>
+                </div>
+
+                <aside class="power-panel">
+                    <p class="eyebrow">SPECIAL ABILITIES</p>
+                    <h3>POWER <span>UPS.</span></h3>
+
+                    <button class="power-up" id="fifty-btn">
+                        <span class="power-icon">50/50</span>
+                        <span class="power-text">
+                            <strong>OPTION ELIMINATOR</strong>
+                            <small>Remove two incorrect options</small>
+                        </span>
+                    </button>
+
+                    <button class="power-up" id="shield-btn">
+                        <span class="power-icon">SH</span>
+                        <span class="power-text">
+                            <strong>SHIELD</strong>
+                            <small>Protect against one wrong answer</small>
+                        </span>
+                    </button>
+
+                    <div class="power-note" id="power-note">
+                        Each power-up can be used once per battle.
+                    </div>
+
+                    <div class="power-divider"></div>
+
+                    <div class="battle-tip">
+                        <span>ARENA TIP</span>
+                        <p>Correct answers damage the boss. Wrong answers cost player health.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- RESULT SCREEN -->
+
+        <section class="result-section" id="result-section" hidden>
+            <div class="result-content">
+                <p class="eyebrow" id="result-eyebrow">BATTLE REPORT / 01</p>
+                <h2 id="result-title">VICTORY.</h2>
+                <p id="result-description">The boss has been defeated.</p>
+
+                <div class="result-grid">
+                    <div class="result-card result-yellow">
+                        <span>FINAL SCORE</span>
+                        <strong id="result-score">0</strong>
+                    </div>
+                    <div class="result-card result-cyan">
+                        <span>ACCURACY</span>
+                        <strong id="result-accuracy">0%</strong>
+                    </div>
+                    <div class="result-card result-pink">
+                        <span>XP EARNED</span>
+                        <strong id="result-xp">0</strong>
+                    </div>
+                    <div class="result-card result-purple">
+                        <span>BEST COMBO</span>
+                        <strong id="result-combo">0</strong>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="button button-yellow" id="rematch-btn">REMATCH ↗</button>
+                    <button class="button button-outline" id="next-boss-btn">NEXT BOSS ↗</button>
+                    <button class="button button-outline" id="lineup-btn">BOSS LINEUP</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RULES -->
+
+        <section class="rules-section">
+            <p class="eyebrow">03 / BATTLE GUIDE</p>
+            <h2>KNOW YOUR <span>MISSION.</span></h2>
+
+            <div class="rules-grid">
+                <article class="rule-card rule-pink">
+                    <span>01</span>
+                    <h3>ATTACK</h3>
+                    <p>Answer correctly to reduce the boss's health.</p>
+                </article>
+                <article class="rule-card rule-yellow">
+                    <span>02</span>
+                    <h3>DEFEND</h3>
+                    <p>Protect your health by choosing carefully.</p>
+                </article>
+                <article class="rule-card rule-cyan">
+                    <span>03</span>
+                    <h3>POWER UP</h3>
+                    <p>Use your special abilities when you need them.</p>
+                </article>
+                <article class="rule-card rule-purple">
+                    <span>04</span>
+                    <h3>CONQUER</h3>
+                    <p>Win all three rounds to unlock your next boss.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+        <p>THINK IN LOGIC. PLAY WITH ALGORITHMS.</p>
+        <span>© <span id="year"></span> ALGOVISTA</span>
+    </footer>
+
+    <script src="boss-battles.js"></script>
+</body>
+</html>

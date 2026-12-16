@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Challenge | AlgoVista</title>
+    <link rel="stylesheet" href="daily-challenge.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="../../index.html" class="brand">
+        <span class="brand-symbol">A.</span>
+        <span>ALGOVISTA</span>
+    </a>
+
+    <nav>
+        <a href="../../index.html">HOME</a>
+        <a href="../../index.html#modules">MODULES</a>
+        <a href="../../index.html#learn">LEARN</a>
+    </nav>
+
+    <a href="../../index.html" class="nav-button">BACK HOME ↗</a>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                THE DAILY GAME ROOM / 01
+            </div>
+
+            <h1>
+                ONE DAY.<br>
+                ONE <span>CHALLENGE.</span>
+            </h1>
+
+            <p class="hero-description">
+                Build your problem-solving habit. Take on one new
+                DSA challenge, understand the logic, and keep
+                improving every day.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#today" class="button button-yellow">
+                    START TODAY'S CHALLENGE ↘
+                </a>
+                <a href="#progress" class="button button-light">
+                    VIEW PROGRESS
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong id="hero-streak">0</strong>
+                    <span>DAY STREAK</span>
+                </div>
+                <div>
+                    <strong id="hero-solved">0</strong>
+                    <span>CHALLENGES SOLVED</span>
+                </div>
+                <div>
+                    <strong id="hero-points">0</strong>
+                    <span>TOTAL POINTS</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="art-top">
+                <span>FIG. 01 / DAILY PRACTICE</span>
+                <span>EST. 2026</span>
+            </div>
+
+            <div class="art-calendar">
+                <div class="calendar-sheet">
+                    <span>YOUR NEXT STEP</span>
+                    <strong>01</strong>
+                    <span>SHOW UP. SOLVE IT.</span>
+                </div>
+
+                <div class="art-card art-yellow">
+                    <span>DAILY GOAL</span>
+                    <strong>1</strong>
+                    <span>PROBLEM</span>
+                </div>
+
+                <div class="art-card art-pink">
+                    <span>KEEP GOING</span>
+                    <strong>→</strong>
+                </div>
+            </div>
+
+            <div class="art-bottom">
+                <span>THINK</span>
+                <span>·</span>
+                <span>SOLVE</span>
+                <span>·</span>
+                <span>REPEAT</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>
+                THINK ✳ SOLVE ✳ LEARN ✳ REPEAT ✳
+                BUILD HABITS ✳ STAY CONSISTENT ✳
+                THINK ✳ SOLVE ✳ LEARN ✳ REPEAT ✳
+                BUILD HABITS ✳ STAY CONSISTENT ✳
+            </span>
+            <span aria-hidden="true">
+                THINK ✳ SOLVE ✳ LEARN ✳ REPEAT ✳
+                BUILD HABITS ✳ STAY CONSISTENT ✳
+                THINK ✳ SOLVE ✳ LEARN ✳ REPEAT ✳
+                BUILD HABITS ✳ STAY CONSISTENT ✳
+            </span>
+        </div>
+    </div>
+
+    <!-- TODAY'S CHALLENGE -->
+    <section class="section" id="today">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">01 / THE DAILY TASK</span>
+                <h2>TODAY'S <span>CHALLENGE.</span></h2>
+            </div>
+            <div class="date-display" id="today-date"></div>
+        </div>
+
+        <div class="challenge-layout">
+
+            <article class="challenge-card">
+                <div class="challenge-top">
+                    <span class="challenge-number" id="challenge-number">
+                        DAILY CHALLENGE / 001
+                    </span>
+                    <span class="difficulty" id="difficulty">EASY</span>
+                </div>
+
+                <div class="challenge-meta">
+                    <span id="challenge-topic">ARRAYS</span>
+                    <span id="challenge-time">10 MIN</span>
+                    <span id="challenge-points">+100 POINTS</span>
+                </div>
+
+                <h3 id="challenge-title">Two Sum</h3>
+                <p id="challenge-description"></p>
+
+                <div class="problem-box">
+                    <h4>THE PROBLEM</h4>
+                    <p id="problem-statement"></p>
+
+                    <div class="problem-details">
+                        <div>
+                            <strong>INPUT</strong>
+                            <code id="problem-input"></code>
+                        </div>
+                        <div>
+                            <strong>EXPECTED OUTPUT</strong>
+                            <code id="problem-output"></code>
+                        </div>
+                    </div>
+
+                    <div class="sample-explanation">
+                        <strong>EXPLANATION</strong>
+                        <p id="problem-explanation"></p>
+                    </div>
+                </div>
+
+                <div class="challenge-actions">
+                    <button class="button button-yellow" id="start-timer">
+                        START TIMER
+                    </button>
+                    <button class="button button-light" id="reset-timer">
+                        RESET TIMER
+                    </button>
+                    <div class="timer-display" id="timer">00:00</div>
+                </div>
+            </article>
+
+            <aside class="challenge-side">
+                <div class="side-panel points-panel">
+                    <span class="panel-label">YOUR REWARD</span>
+                    <strong id="reward-points">100</strong>
+                    <span>POINTS AVAILABLE</span>
+                    <div class="reward-line"></div>
+                    <p>Complete today's challenge to add points to your progress.</p>
+                </div>
+
+                <div class="side-panel">
+                    <span class="panel-label">YOUR DAILY STATUS</span>
+                    <div class="status-row">
+                        <span>Today's attempt</span>
+                        <strong id="attempt-status">NOT STARTED</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Hints used</span>
+                        <strong id="hint-count">0 / 3</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Completion</span>
+                        <strong id="completion-status">0%</strong>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ANSWER WORKSPACE -->
+    <section class="section workspace-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">02 / YOUR WORKSPACE</span>
+                <h2>YOUR TURN TO <span>SOLVE.</span></h2>
+            </div>
+            <span class="workspace-tag">ANSWER LAB / 01</span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-instructions">
+                <span class="panel-label">SUBMIT YOUR ANSWER</span>
+                <p>
+                    Work out the expected result from the problem above.
+                    Enter your answer below and submit it for checking.
+                </p>
+                <div class="input-example">
+                    <span>EXAMPLE FORMAT</span>
+                    <code>0,1</code>
+                </div>
+            </div>
+
+            <div class="answer-area">
+                <label for="answer-input">YOUR ANSWER</label>
+                <input
+                    type="text"
+                    id="answer-input"
+                    placeholder="Enter your answer..."
+                    autocomplete="off"
+                >
+
+                <div class="answer-buttons">
+                    <button class="button button-yellow" id="submit-answer">
+                        SUBMIT ANSWER ↗
+                    </button>
+                    <button class="button button-light" id="clear-answer">
+                        CLEAR
+                    </button>
+                </div>
+
+                <p id="answer-feedback" class="feedback" aria-live="polite">
+                    Your result will appear here.
+                </p>
+            </div>
+        </div>
+
+        <div class="solution-controls">
+            <button class="text-button" id="show-hint">
+                + REVEAL NEXT HINT
+            </button>
+            <button class="text-button" id="show-solution">
+                + VIEW SOLUTION
+            </button>
+        </div>
+
+        <div class="hint-box hidden" id="hint-box">
+            <span class="panel-label">HINTS</span>
+            <div id="hint-content"></div>
+        </div>
+
+        <div class="solution-box hidden" id="solution-box">
+            <span class="panel-label">SOLUTION & LOGIC</span>
+            <h3>UNDERSTAND THE APPROACH.</h3>
+            <p id="solution-text"></p>
+            <div class="solution-code" id="solution-code"></div>
+            <a href="../../index.html#modules" class="text-button">
+                EXPLORE RELATED DSA MODULES ↗
+            </a>
+        </div>
+    </section>
+
+    <!-- STREAK AND CALENDAR -->
+    <section class="section" id="calendar-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">03 / BUILD THE HABIT</span>
+                <h2>SHOW UP. <span>EVERY DAY.</span></h2>
+            </div>
+        </div>
+
+        <div class="habit-layout">
+            <div class="streak-card">
+                <span class="panel-label">CURRENT STREAK</span>
+                <strong id="current-streak">0</strong>
+                <span>DAYS IN A ROW</span>
+                <div class="streak-divider"></div>
+
+                <div class="streak-stats">
+                    <div>
+                        <strong id="longest-streak">0</strong>
+                        <span>LONGEST STREAK</span>
+                    </div>
+                    <div>
+                        <strong id="week-count">0 / 7</strong>
+                        <span>THIS WEEK</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <button id="previous-month" aria-label="Previous month">←</button>
+                    <h3 id="calendar-month">MONTH YEAR</h3>
+                    <button id="next-month" aria-label="Next month">→</button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
+                <div class="calendar-legend">
+                    <span><i class="legend-complete"></i> COMPLETED</span>
+                    <span><i class="legend-today"></i> TODAY</span>
+                    <span><i class="legend-missed"></i> MISSED</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="section" id="archive">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">04 / THE CHALLENGE LIBRARY</span>
+                <h2>PAST <span>CHALLENGES.</span></h2>
+            </div>
+            <span class="archive-count" id="archive-count">0 CHALLENGES</span>
+        </div>
+
+        <div class="archive-filters">
+            <select id="topic-filter">
+                <option value="all">ALL TOPICS</option>
+                <option value="Arrays">ARRAYS</option>
+                <option value="Strings">STRINGS</option>
+                <option value="Searching">SEARCHING</option>
+                <option value="Math">MATH</option>
+                <option value="Recursion">RECURSION</option>
+                <option value="Sorting">SORTING</option>
+            </select>
+
+            <select id="difficulty-filter">
+                <option value="all">ALL DIFFICULTIES</option>
+                <option value="Easy">EASY</option>
+                <option value="Medium">MEDIUM</option>
+                <option value="Hard">HARD</option>
+            </select>
+
+            <select id="status-filter">
+                <option value="all">ALL STATUS</option>
+                <option value="completed">COMPLETED</option>
+                <option value="pending">NOT COMPLETED</option>
+            </select>
+        </div>
+
+        <div class="archive-list" id="archive-list"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="section" id="progress">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">05 / YOUR JOURNEY</span>
+                <h2>PROGRESS, <span>NOT PERFECTION.</span></h2>
+            </div>
+        </div>
+
+        <div class="progress-stats">
+            <div class="progress-card progress-pink">
+                <span>TOTAL ATTEMPTED</span>
+                <strong id="total-attempted">0</strong>
+            </div>
+            <div class="progress-card progress-yellow">
+                <span>TOTAL SOLVED</span>
+                <strong id="total-solved">0</strong>
+            </div>
+            <div class="progress-card progress-purple">
+                <span>SUCCESS RATE</span>
+                <strong id="success-rate">0%</strong>
+            </div>
+            <div class="progress-card progress-cyan">
+                <span>TOTAL POINTS</span>
+                <strong id="total-points">0</strong>
+            </div>
+        </div>
+
+        <div class="activity-panel">
+            <div class="activity-heading">
+                <div>
+                    <span class="panel-label">YOUR ACTIVITY</span>
+                    <h3>LAST 7 DAYS</h3>
+                </div>
+                <span id="activity-total">0 COMPLETIONS</span>
+            </div>
+            <div class="activity-chart" id="activity-chart"></div>
+        </div>
+
+        <div class="recent-panel">
+            <span class="panel-label">RECENT ACTIVITY</span>
+            <div id="recent-activity"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-brand">
+        <span class="brand-symbol">A.</span>
+        <strong>ALGOVISTA</strong>
+    </div>
+    <p>THINK. SOLVE. REPEAT.</p>
+    <span>© <span id="year"></span> ALGOVISTA</span>
+</footer>
+
+<script src="daily-challenge.js"></script>
+</body>
+</html>
