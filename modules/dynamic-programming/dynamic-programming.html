@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dynamic Programming | AlgoVista</title>
+
+    <link rel="stylesheet" href="dynamic-programming.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <header class="navbar">
+
+        <a href="../../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="#concepts">CONCEPTS</a>
+            <a href="#visualizer">VISUALIZER</a>
+            <a href="#practice">PRACTICE</a>
+        </nav>
+
+        <a href="../../index.html" class="nav-button">
+            BACK HOME ↗
+        </a>
+
+    </header>
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <div class="module-label">
+                DSA MODULE / 13
+            </div>
+
+            <h1>
+                THINK IN
+                <span class="highlight-text">SUBPROBLEMS.</span>
+                <span class="outline-text">BUILD THE SOLUTION.</span>
+            </h1>
+
+            <p class="hero-description">
+                Solve complex problems by breaking them into
+                smaller subproblems. Explore memoization,
+                tabulation and the power of Dynamic Programming.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#visualizer" class="primary-button">
+                    START EXPLORING ↘
+                </a>
+
+                <a href="#concepts" class="secondary-button">
+                    LEARN THE BASICS
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>06</strong>
+                    <span>PROBLEMS</span>
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    <span>APPROACHES</span>
+                </div>
+
+                <div>
+                    <strong>∞</strong>
+                    <span>POSSIBILITIES</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-right">
+
+            <div class="hero-visual">
+
+                <div class="visual-top">
+                    <span>FIG. 13.01 / DP TABLE</span>
+                    <span>BUILD IT UP</span>
+                </div>
+
+                <div class="visual-equation">
+
+                    <div class="equation-box">
+                        <small>SUBPROBLEM</small>
+                        <strong>F(4)</strong>
+                    </div>
+
+                    <span class="equation-arrow">→</span>
+
+                    <div class="equation-box yellow-box">
+                        <small>RECURRENCE</small>
+                        <strong>F(3)+F(2)</strong>
+                    </div>
+
+                    <span class="equation-arrow">→</span>
+
+                    <div class="equation-box">
+                        <small>ANSWER</small>
+                        <strong>3</strong>
+                    </div>
+
+                </div>
+
+                <div class="mini-dp-table">
+
+                    <div>INDEX</div>
+                    <div>0</div>
+                    <div>1</div>
+                    <div>2</div>
+                    <div>3</div>
+                    <div>4</div>
+
+                    <div>VALUE</div>
+                    <div>0</div>
+                    <div>1</div>
+                    <div>1</div>
+                    <div>2</div>
+                    <div class="mini-highlight">3</div>
+
+                </div>
+
+                <div class="visual-bottom">
+                    <span>REMEMBER THE RESULTS</span>
+                    <span>REUSE THE WORK</span>
+                </div>
+
+            </div>
+
+            <p class="visual-caption">
+                BREAK IT DOWN. BUILD IT BACK.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         TICKER
+    ====================================== -->
+
+    <div class="ticker">
+
+        <div class="ticker-track">
+
+            <span>
+                BREAK DOWN ✳ REMEMBER ✳ REUSE ✳ OPTIMIZE ✳
+                MEMOIZATION ✳ TABULATION ✳
+            </span>
+
+            <span>
+                BREAK DOWN ✳ REMEMBER ✳ REUSE ✳ OPTIMIZE ✳
+                MEMOIZATION ✳ TABULATION ✳
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         CONCEPTS SECTION
+    ====================================== -->
+
+    <section class="concepts section" id="concepts">
+
+        <div class="section-label">
+            01 / UNDERSTAND THE CONCEPT
+        </div>
+
+        <div class="concept-heading">
+
+            <div>
+                <h2>
+                    WHAT IS <span>DYNAMIC PROGRAMMING?</span>
+                </h2>
+
+                <p>
+                    Dynamic Programming is an algorithmic technique
+                    that solves complex problems by dividing them
+                    into smaller overlapping subproblems and
+                    storing their results to avoid repeated work.
+                </p>
+            </div>
+
+            <div class="rules-panel">
+
+                <span class="panel-label">THE TWO KEY PROPERTIES</span>
+
+                <div class="rule">
+                    <strong>01</strong>
+                    <div>
+                        <h3>OVERLAPPING SUBPROBLEMS</h3>
+                        <p>
+                            The same smaller problems appear
+                            repeatedly.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <strong>02</strong>
+                    <div>
+                        <h3>OPTIMAL SUBSTRUCTURE</h3>
+                        <p>
+                            An optimal solution can be built
+                            using optimal solutions to smaller
+                            subproblems.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="concept-cards">
+
+            <article class="concept-card pink-card">
+                <span>01 / TOP-DOWN</span>
+                <h3>MEMOIZATION</h3>
+                <p>
+                    Start with the original problem, solve smaller
+                    problems recursively and store their answers.
+                </p>
+                <div class="concept-tag">RECURSION + STORAGE</div>
+            </article>
+
+            <article class="concept-card orange-card">
+                <span>02 / BOTTOM-UP</span>
+                <h3>TABULATION</h3>
+                <p>
+                    Start with the smallest subproblems and
+                    iteratively build the final answer.
+                </p>
+                <div class="concept-tag">ITERATION + TABLE</div>
+            </article>
+
+            <article class="concept-card purple-card">
+                <span>03 / THE GOAL</span>
+                <h3>AVOID REPEATED WORK</h3>
+                <p>
+                    Calculate a subproblem once and reuse its
+                    stored result whenever needed.
+                </p>
+                <div class="concept-tag">SAVE + REUSE</div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         MEMOIZATION VS TABULATION
+    ====================================== -->
+
+    <section class="approaches section">
+
+        <div class="section-label">
+            02 / TWO WAYS TO SOLVE
+        </div>
+
+        <h2>
+            SAME PROBLEM.
+            <span>DIFFERENT APPROACH.</span>
+        </h2>
+
+        <div class="approach-grid">
+
+            <article class="approach-card">
+
+                <span class="approach-number">01</span>
+
+                <h3>MEMOIZATION</h3>
+
+                <div class="approach-flow">
+                    <div>ORIGINAL PROBLEM</div>
+                    <span>↓</span>
+                    <div>RECURSIVE CALLS</div>
+                    <span>↓</span>
+                    <div class="flow-highlight">STORE RESULTS</div>
+                    <span>↓</span>
+                    <div>FINAL ANSWER</div>
+                </div>
+
+                <p>
+                    Top-down approach. Solve only the subproblems
+                    that are needed and cache their results.
+                </p>
+
+            </article>
+
+
+            <article class="approach-card">
+
+                <span class="approach-number">02</span>
+
+                <h3>TABULATION</h3>
+
+                <div class="approach-flow">
+                    <div>BASE CASES</div>
+                    <span>↓</span>
+                    <div>FILL SMALLER VALUES</div>
+                    <span>↓</span>
+                    <div class="flow-highlight">BUILD THE TABLE</div>
+                    <span>↓</span>
+                    <div>FINAL ANSWER</div>
+                </div>
+
+                <p>
+                    Bottom-up approach. Fill a table from the
+                    smallest subproblems to the largest.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         DP VISUALIZER
+    ====================================== -->
+
+    <section class="visualizer-section section" id="visualizer">
+
+        <div class="section-label">
+            03 / INTERACTIVE DP LAB
+        </div>
+
+        <div class="visualizer-heading">
+
+            <div>
+                <h2>
+                    BUILD THE <span>ANSWER.</span>
+                </h2>
+
+                <p>
+                    Choose a problem, enter your input and
+                    watch the DP table come to life.
+                </p>
+            </div>
+
+            <div class="lab-stamp">
+                ALGOVISTA
+                <strong>DP LAB / 01</strong>
+            </div>
+
+        </div>
+
+
+        <!-- Problem selection -->
+
+        <div class="problem-selector">
+
+            <label for="problem-select">SELECT A PROBLEM</label>
+
+            <select id="problem-select">
+
+                <option value="fibonacci">01 — Fibonacci</option>
+
+                <option value="stairs">02 — Climbing Stairs</option>
+
+                <option value="robber">03 — House Robber</option>
+
+                <option value="coin">04 — Coin Change</option>
+
+                <option value="lcs">05 — Longest Common Subsequence</option>
+
+                <option value="knapsack">06 — 0/1 Knapsack</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Problem description -->
+
+        <div class="problem-info">
+
+            <div>
+                <span id="problem-category">SEQUENCE / DP</span>
+                <h3 id="problem-title">FIBONACCI</h3>
+                <p id="problem-description">
+                    Find the nth Fibonacci number using previously
+                    calculated values.
+                </p>
+            </div>
+
+            <div class="formula-box">
+                <span>RECURRENCE RELATION</span>
+                <strong id="problem-formula">
+                    dp[i] = dp[i-1] + dp[i-2]
+                </strong>
+            </div>
+
+        </div>
+
+
+        <!-- Input controls -->
+
+        <div class="input-panel">
+
+            <div class="input-heading">
+                <h3>YOUR INPUT</h3>
+                <span>EDIT THE VALUES</span>
+            </div>
+
+            <div class="input-grid">
+
+                <div class="input-group" id="input-a-group">
+
+                    <label id="input-a-label" for="input-a">
+                        N
+                    </label>
+
+                    <input
+                        type="text"
+                        id="input-a"
+                        value="7"
+                        placeholder="Enter a value"
+                    >
+
+                </div>
+
+                <div class="input-group" id="input-b-group">
+
+                    <label id="input-b-label" for="input-b">
+                        SECOND INPUT
+                    </label>
+
+                    <input
+                        type="text"
+                        id="input-b"
+                        value=""
+                        placeholder="Enter another value"
+                    >
+
+                </div>
+
+            </div>
+
+            <p class="input-hint" id="input-hint">
+                Enter an integer from 0 to 20.
+            </p>
+
+            <p class="input-error" id="input-error"></p>
+
+            <div class="control-buttons">
+
+                <button id="generate-btn" class="yellow-button">
+                    GENERATE TABLE ↗
+                </button>
+
+                <button id="step-btn" class="dark-button" disabled>
+                    NEXT STEP →
+                </button>
+
+                <button id="run-btn" class="outline-button" disabled>
+                    RUN ALL
+                </button>
+
+                <button id="reset-btn" class="outline-button">
+                    RESET
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Visualization -->
+
+        <div class="visualization-panel">
+
+            <div class="visualization-top">
+
+                <div>
+                    <span>FIG. 13.02 / LIVE VISUALIZATION</span>
+                    <h3>DP TABLE</h3>
+                </div>
+
+                <div class="visual-status" id="visual-status">
+                    WAITING FOR INPUT
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <div id="dp-table" class="dp-table">
+
+                    <p class="table-placeholder">
+                        GENERATE A TABLE TO BEGIN.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step-information">
+
+                <div class="step-number">
+                    <span>CURRENT STEP</span>
+                    <strong id="current-step">00</strong>
+                </div>
+
+                <div class="step-description">
+                    <span>WHAT IS HAPPENING?</span>
+                    <p id="step-description">
+                        Your calculation explanation will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="progress-track">
+                <div id="progress-fill"></div>
+            </div>
+
+
+            <div class="answer-panel">
+
+                <span>FINAL ANSWER</span>
+
+                <strong id="final-answer">—</strong>
+
+                <p id="answer-explanation">
+                    Complete the visualization to reveal the answer.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Complexity -->
+
+        <div class="complexity-strip">
+
+            <div>
+                <span>TIME COMPLEXITY</span>
+                <strong id="time-complexity">O(n)</strong>
+            </div>
+
+            <div>
+                <span>SPACE COMPLEXITY</span>
+                <strong id="space-complexity">O(n)</strong>
+            </div>
+
+            <div>
+                <span>APPROACH</span>
+                <strong id="approach-name">TABULATION</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         COMPLEXITY GUIDE
+    ====================================== -->
+
+    <section class="complexity-section section">
+
+        <div class="section-label">
+            04 / KNOW YOUR COMPLEXITY
+        </div>
+
+        <h2>
+            UNDERSTAND THE <span>TRADE-OFF.</span>
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table class="complexity-table">
+
+                <thead>
+                    <tr>
+                        <th>PROBLEM</th>
+                        <th>TIME</th>
+                        <th>SPACE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Fibonacci</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Climbing Stairs</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                    </tr>
+
+                    <tr>
+                        <td>House Robber</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Coin Change</td>
+                        <td>O(amount × coins)</td>
+                        <td>O(amount)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Longest Common Subsequence</td>
+                        <td>O(m × n)</td>
+                        <td>O(m × n)</td>
+                    </tr>
+
+                    <tr>
+                        <td>0/1 Knapsack</td>
+                        <td>O(n × capacity)</td>
+                        <td>O(n × capacity)</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="complexity-note">
+            These are the complexities of the tabulation
+            implementations used in this module.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================
+         PRACTICE QUIZ
+    ====================================== -->
+
+    <section class="practice-section section" id="practice">
+
+        <div class="section-label">
+            05 / TEST YOUR UNDERSTANDING
+        </div>
+
+        <div class="quiz-panel">
+
+            <div class="quiz-left">
+
+                <span>ALGOVISTA / QUICK CHECK</span>
+
+                <h2>
+                    THINK BEFORE
+                    <span>YOU CLICK.</span>
+                </h2>
+
+                <p>
+                    A little practice goes a long way.
+                    Test your understanding of Dynamic Programming.
+                </p>
+
+            </div>
+
+
+            <div class="quiz-right">
+
+                <span class="question-number">QUESTION 01 / 01</span>
+
+                <h3>
+                    What is the main purpose of storing
+                    subproblem results in Dynamic Programming?
+                </h3>
+
+                <div class="quiz-options">
+
+                    <button class="quiz-option" data-answer="wrong">
+                        A. To increase recursion depth
+                    </button>
+
+                    <button class="quiz-option" data-answer="correct">
+                        B. To avoid recalculating the same subproblems
+                    </button>
+
+                    <button class="quiz-option" data-answer="wrong">
+                        C. To sort the input
+                    </button>
+
+                    <button class="quiz-option" data-answer="wrong">
+                        D. To remove the base case
+                    </button>
+
+                </div>
+
+                <p id="quiz-feedback"></p>
+
+                <button id="quiz-reset" class="outline-button">
+                    TRY AGAIN ↻
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <a href="../../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <p>
+            THINK IN SUBPROBLEMS. BUILD THE SOLUTION.
+        </p>
+
+        <span>
+            © <span id="year"></span> ALGOVISTA
+        </span>
+
+    </footer>
+
+
+    <script src="dynamic-programming.js"></script>
+
+</body>
+
+</html>

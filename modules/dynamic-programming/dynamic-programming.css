@@ -1,0 +1,1373 @@
+
+/* ==========================================
+   ALGOVISTA - DYNAMIC PROGRAMMING
+========================================== */
+
+
+/* ==========================================
+   1. GLOBAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffef4;
+    color: #171717;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --cream: #fffef4;
+    --black: #171717;
+    --yellow: #ffdf00;
+    --cyan: #55c4c5;
+    --pink: #f7b2c8;
+    --orange: #ffb45f;
+    --purple: #c9baf5;
+    --grey: #77766f;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+a,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+.section {
+    padding: 105px 7%;
+}
+
+.section-label {
+    margin-bottom: 35px;
+    color: var(--grey);
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   2. NAVBAR
+========================================== */
+
+.navbar {
+    min-height: 95px;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 2px solid var(--black);
+    background: var(--cream);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.brand-symbol {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    border-radius: 50%;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 800;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #b99b00;
+}
+
+.nav-button {
+    padding: 18px 25px;
+    background: var(--black);
+    color: white;
+    font-family: monospace;
+    font-size: 12px;
+    border: 2px solid var(--black);
+    transition: 0.2s;
+}
+
+.nav-button:hover {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+
+/* ==========================================
+   3. HERO
+========================================== */
+
+.hero {
+    min-height: 690px;
+    padding: 90px 7%;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.module-label {
+    display: inline-block;
+    padding: 13px 18px;
+    margin-bottom: 32px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 {
+    max-width: 750px;
+    font-size: clamp(48px, 6.2vw, 88px);
+    line-height: 0.99;
+    letter-spacing: -5px;
+    font-weight: 950;
+}
+
+.highlight-text {
+    display: inline;
+    padding: 0 7px;
+    background: var(--yellow);
+}
+
+.outline-text {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1.8px var(--black);
+}
+
+.hero-description {
+    max-width: 540px;
+    margin-top: 30px;
+    color: #68675f;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.primary-button,
+.secondary-button {
+    min-height: 56px;
+    padding: 18px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--black);
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-button {
+    background: var(--yellow);
+}
+
+.secondary-button {
+    background: transparent;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    box-shadow: 5px 5px 0 var(--black);
+    transform: translate(-2px, -2px);
+}
+
+.hero-stats {
+    max-width: 550px;
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 2px solid var(--black);
+    display: flex;
+    gap: 65px;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.hero-stats strong {
+    font-size: 32px;
+}
+
+.hero-stats span {
+    color: var(--grey);
+    font-family: monospace;
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   4. HERO VISUAL
+========================================== */
+
+.hero-right {
+    width: 100%;
+}
+
+.hero-visual {
+    min-height: 380px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 35px;
+    background-color: var(--cyan);
+    background-image: radial-gradient(#319fa1 0.8px, transparent 0.8px);
+    background-size: 15px 15px;
+    border: 2px solid var(--black);
+    border-radius: 30px;
+    box-shadow: 12px 12px 0 var(--black);
+    transform: rotate(-1deg);
+}
+
+.visual-top,
+.visual-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.visual-equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.equation-box {
+    min-width: 100px;
+    min-height: 100px;
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: var(--cream);
+    border: 2px solid var(--black);
+    text-align: center;
+}
+
+.equation-box small {
+    font-family: monospace;
+    font-size: 9px;
+}
+
+.equation-box strong {
+    font-size: 19px;
+}
+
+.yellow-box {
+    background: var(--yellow);
+}
+
+.equation-arrow {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.mini-dp-table {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.mini-dp-table div {
+    padding: 13px 4px;
+    background: var(--cream);
+    border: 1.5px solid var(--black);
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.mini-dp-table div:first-child,
+.mini-dp-table div:nth-child(7) {
+    background: var(--yellow);
+    font-weight: bold;
+}
+
+.mini-dp-table .mini-highlight {
+    background: var(--pink);
+    font-weight: bold;
+}
+
+.visual-caption {
+    margin-top: 25px;
+    text-align: right;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   5. TICKER
+========================================== */
+
+.ticker {
+    overflow: hidden;
+    padding: 18px 0;
+    background: var(--yellow);
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+}
+
+.ticker-track {
+    width: max-content;
+    display: flex;
+    animation: tickerMove 24s linear infinite;
+}
+
+.ticker-track span {
+    padding-right: 35px;
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+@keyframes tickerMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ==========================================
+   6. CONCEPTS
+========================================== */
+
+.concept-heading {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.concept-heading h2,
+.approaches h2,
+.visualizer-heading h2,
+.complexity-section h2 {
+    max-width: 800px;
+    font-size: clamp(35px, 4.3vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.concept-heading h2 span,
+.approaches h2 span,
+.visualizer-heading h2 span,
+.complexity-section h2 span {
+    color: #c5a500;
+}
+
+.concept-heading > div:first-child > p {
+    max-width: 650px;
+    margin-top: 28px;
+    color: #68675f;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.rules-panel {
+    padding: 35px;
+    background: #8fd8d3;
+    border: 2px solid var(--black);
+    box-shadow: 9px 9px 0 var(--black);
+}
+
+.panel-label {
+    display: block;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--black);
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.rule {
+    display: flex;
+    gap: 20px;
+    padding-top: 25px;
+}
+
+.rule > strong {
+    font-size: 22px;
+}
+
+.rule h3 {
+    font-size: 17px;
+}
+
+.rule p {
+    margin-top: 8px;
+    color: #3f5654;
+    line-height: 1.6;
+}
+
+.concept-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 75px;
+}
+
+.concept-card {
+    min-height: 260px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 2px solid var(--black);
+    box-shadow: 6px 6px 0 var(--black);
+    transition: 0.2s;
+}
+
+.concept-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--black);
+}
+
+.pink-card {
+    background: var(--pink);
+}
+
+.orange-card {
+    background: var(--orange);
+}
+
+.purple-card {
+    background: var(--purple);
+}
+
+.concept-card > span {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.concept-card h3 {
+    margin-top: 38px;
+    font-size: 23px;
+}
+
+.concept-card p {
+    margin-top: 14px;
+    line-height: 1.7;
+}
+
+.concept-tag {
+    margin-top: auto;
+    padding-top: 25px;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   7. APPROACHES
+========================================== */
+
+.approaches {
+    background: #f3f0e4;
+}
+
+.approach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.approach-card {
+    padding: 35px;
+    background: var(--cream);
+    border: 2px solid var(--black);
+}
+
+.approach-number {
+    color: #9a8b59;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.approach-card h3 {
+    margin: 20px 0 25px;
+    font-size: 28px;
+}
+
+.approach-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.approach-flow div {
+    width: min(100%, 310px);
+    padding: 13px;
+    background: var(--purple);
+    border: 1.5px solid var(--black);
+    text-align: center;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.approach-flow .flow-highlight {
+    background: var(--yellow);
+}
+
+.approach-flow span {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.approach-card p {
+    margin-top: 25px;
+    color: #68675f;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   8. VISUALIZER
+========================================== */
+
+.visualizer-section {
+    background: var(--cream);
+}
+
+.visualizer-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.visualizer-heading p {
+    margin-top: 20px;
+    color: #68675f;
+    line-height: 1.7;
+}
+
+.lab-stamp {
+    min-width: 145px;
+    padding: 20px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    font-family: monospace;
+    font-size: 11px;
+    text-align: center;
+}
+
+.lab-stamp strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.problem-selector {
+    margin-top: 55px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: #f2eee2;
+    border: 2px solid var(--black);
+}
+
+.problem-selector label,
+.input-group label {
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.problem-selector select {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: var(--cream);
+    border: 2px solid var(--black);
+    outline: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.problem-info {
+    padding: 30px;
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: var(--pink);
+    border: 2px solid var(--black);
+}
+
+.problem-info > div:first-child > span,
+.formula-box > span {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.problem-info h3 {
+    margin-top: 12px;
+    font-size: 27px;
+}
+
+.problem-info p {
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.formula-box {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    background: var(--cream);
+    border: 2px solid var(--black);
+}
+
+.formula-box strong {
+    font-family: monospace;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   9. INPUT PANEL
+========================================== */
+
+.input-panel {
+    margin-top: 25px;
+    padding: 30px;
+    background: #e4dcfa;
+    border: 2px solid var(--black);
+}
+
+.input-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-heading h3 {
+    font-size: 21px;
+}
+
+.input-heading span {
+    font-family: monospace;
+    font-size: 10px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    background: var(--cream);
+    border: 2px solid var(--black);
+    outline: none;
+}
+
+.input-group input:focus {
+    box-shadow: 4px 4px 0 var(--black);
+}
+
+.input-hint {
+    margin-top: 13px;
+    color: #5c5869;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.input-error {
+    min-height: 20px;
+    margin-top: 10px;
+    color: #a32036;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.control-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.yellow-button,
+.dark-button,
+.outline-button {
+    min-height: 48px;
+    padding: 13px 19px;
+    border: 2px solid var(--black);
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.yellow-button {
+    background: var(--yellow);
+}
+
+.dark-button {
+    background: var(--black);
+    color: white;
+}
+
+.outline-button {
+    background: var(--cream);
+    color: var(--black);
+}
+
+.yellow-button:hover,
+.dark-button:hover,
+.outline-button:hover {
+    box-shadow: 4px 4px 0 var(--black);
+    transform: translate(-2px, -2px);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* ==========================================
+   10. VISUALIZATION PANEL
+========================================== */
+
+.visualization-panel {
+    margin-top: 30px;
+    padding: 30px;
+    background-color: var(--cyan);
+    background-image: radial-gradient(#319fa1 0.8px, transparent 0.8px);
+    background-size: 16px 16px;
+    border: 2px solid var(--black);
+    border-radius: 22px;
+    box-shadow: 9px 9px 0 var(--black);
+}
+
+.visualization-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.visualization-top span {
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.visualization-top h3 {
+    margin-top: 10px;
+    font-size: 25px;
+}
+
+.visual-status {
+    padding: 11px 15px;
+    background: var(--yellow);
+    border: 1.5px solid var(--black);
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.table-wrapper {
+    width: 100%;
+    margin-top: 30px;
+    overflow-x: auto;
+}
+
+.dp-table {
+    min-width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.dp-row {
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+}
+
+.dp-cell {
+    width: 64px;
+    min-height: 62px;
+    padding: 9px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: var(--cream);
+    border: 1.5px solid var(--black);
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.dp-cell small {
+    color: #777;
+    font-size: 9px;
+    font-weight: normal;
+}
+
+.dp-cell.header-cell {
+    background: var(--yellow);
+    font-size: 11px;
+}
+
+.dp-cell.current-cell {
+    background: var(--pink);
+    box-shadow: 4px 4px 0 var(--black);
+    transform: translate(-2px, -2px);
+}
+
+.dp-cell.completed-cell {
+    background: #b8a2ef;
+}
+
+.dp-cell.base-cell {
+    background: var(--orange);
+}
+
+.table-placeholder {
+    padding: 35px;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.step-information {
+    margin-top: 35px;
+    padding-top: 25px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 25px;
+    border-top: 1.5px solid var(--black);
+}
+
+.step-number,
+.step-description {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.step-number span,
+.step-description span {
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.step-number strong {
+    font-size: 35px;
+}
+
+.step-description p {
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.progress-track {
+    height: 9px;
+    margin-top: 25px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--black);
+}
+
+#progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--yellow);
+    transition: width 0.25s;
+}
+
+.answer-panel {
+    margin-top: 25px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+}
+
+.answer-panel > span {
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.answer-panel > strong {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    font-size: 38px;
+}
+
+.answer-panel p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   11. COMPLEXITY STRIP
+========================================== */
+
+.complexity-strip {
+    margin-top: 35px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+}
+
+.complexity-strip div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.complexity-strip span {
+    color: var(--grey);
+    font-family: monospace;
+    font-size: 10px;
+}
+
+.complexity-strip strong {
+    font-size: 24px;
+}
+
+
+/* ==========================================
+   12. COMPLEXITY TABLE
+========================================== */
+
+.complexity-section {
+    background: #f3f0e4;
+}
+
+.complexity-table {
+    width: 100%;
+    margin-top: 40px;
+    border-collapse: collapse;
+    background: var(--cream);
+}
+
+.complexity-table th,
+.complexity-table td {
+    padding: 19px;
+    border: 1.5px solid var(--black);
+    text-align: left;
+}
+
+.complexity-table th {
+    background: var(--yellow);
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.complexity-table td {
+    font-size: 14px;
+}
+
+.complexity-table tbody tr:hover {
+    background: var(--pink);
+}
+
+.complexity-note {
+    margin-top: 15px;
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   13. QUIZ
+========================================== */
+
+.quiz-panel {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    border: 2px solid var(--black);
+    box-shadow: 9px 9px 0 var(--black);
+}
+
+.quiz-left {
+    padding: 40px;
+    background: var(--orange);
+}
+
+.quiz-left > span,
+.question-number {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.quiz-left h2 {
+    margin-top: 55px;
+    font-size: 43px;
+    line-height: 1.05;
+}
+
+.quiz-left h2 span {
+    display: block;
+}
+
+.quiz-left p {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.quiz-right {
+    padding: 40px;
+    background: var(--purple);
+}
+
+.quiz-right h3 {
+    margin-top: 25px;
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 25px;
+}
+
+.quiz-option {
+    padding: 15px;
+    background: var(--cream);
+    border: 1.5px solid var(--black);
+    text-align: left;
+    line-height: 1.5;
+    transition: 0.2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+    background: var(--yellow);
+}
+
+.quiz-option.correct {
+    background: #a8dfb2;
+}
+
+.quiz-option.wrong {
+    background: var(--pink);
+}
+
+#quiz-feedback {
+    min-height: 45px;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+#quiz-reset {
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   14. FOOTER
+========================================== */
+
+.footer {
+    padding: 35px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 2px solid var(--black);
+}
+
+.footer p,
+.footer > span {
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   15. RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-right {
+        max-width: 650px;
+    }
+
+    .concept-heading {
+        grid-template-columns: 1fr;
+    }
+
+    .concept-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quiz-panel {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .nav-button {
+        padding: 13px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 65px 6%;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 11vw, 66px);
+        letter-spacing: -3px;
+    }
+
+    .hero-stats {
+        gap: 30px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+        padding: 18px;
+    }
+
+    .equation-box {
+        min-width: 0;
+        flex: 1;
+        min-height: 80px;
+    }
+
+    .equation-box strong {
+        font-size: 13px;
+    }
+
+    .equation-arrow {
+        font-size: 17px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .concept-cards,
+    .approach-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .visualizer-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .problem-selector {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .problem-info {
+        grid-template-columns: 1fr;
+    }
+
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .visualization-panel,
+    .input-panel {
+        padding: 20px;
+    }
+
+    .step-information {
+        grid-template-columns: 1fr;
+    }
+
+    .complexity-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-left,
+    .quiz-right {
+        padding: 27px;
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .hero-stats {
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .hero-stats strong {
+        font-size: 25px;
+    }
+
+    .visualization-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .control-buttons button {
+        flex: 1 1 100%;
+    }
+
+    .answer-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-panel > strong {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .complexity-table th,
+    .complexity-table td {
+        padding: 12px 8px;
+        font-size: 11px;
+    }
+
+}
