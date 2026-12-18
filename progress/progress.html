@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Progress | AlgoVista</title>
+    <link rel="stylesheet" href="progress.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">EXPLORE</a>
+            <a href="../index.html#playground">PLAYGROUND</a>
+            <a href="../index.html#games">GAMES</a>
+            <a href="../index.html#about">ABOUT</a>
+        </div>
+
+        <a href="../index.html" class="nav-button">BACK TO HOME ↗</a>
+    </nav>
+
+    <div class="top-strip"></div>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">05 / YOUR JOURNEY</p>
+                <h1>EVERY STEP <span>COUNTS.</span></h1>
+                <p class="hero-description">
+                    Learning DSA is a journey, not a race.
+                    Keep exploring, track your progress, and
+                    celebrate what you've learned.
+                </p>
+                <a href="#topic-progress" class="primary-button">
+                    VIEW MY PROGRESS ↗
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <span class="art-label label-one">KEEP LEARNING</span>
+                <div class="go-circle">GO</div>
+                <span class="art-label label-two">KEEP GROWING</span>
+                <p>YOUR JOURNEY STARTS HERE.</p>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section class="overview-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / THE BIG PICTURE</p>
+                    <h2>YOUR <span>OVERVIEW.</span></h2>
+                </div>
+                <p class="section-note">Every little step adds up.</p>
+            </div>
+
+            <div class="overview-grid">
+                <div class="stat-card yellow-card">
+                    <p>OVERALL PROGRESS</p>
+                    <h3 id="overall-percent">0%</h3>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="overall-bar"></div>
+                    </div>
+                    <small id="overall-caption">0 of 14 topics completed</small>
+                </div>
+
+                <div class="stat-card cyan-card">
+                    <p>TOPICS COMPLETED</p>
+                    <h3 id="topics-completed">0/14</h3>
+                    <small>Keep moving forward</small>
+                </div>
+
+                <div class="stat-card lavender-card">
+                    <p>TOTAL XP EARNED</p>
+                    <h3 id="total-xp">0</h3>
+                    <small>Experience points</small>
+                </div>
+
+                <div class="stat-card orange-card">
+                    <p>LEARNING STREAK</p>
+                    <h3><span id="streak-count">0</span> DAYS</h3>
+                    <small>Consecutive active days</small>
+                </div>
+            </div>
+
+            <div class="mini-stats">
+                <div>
+                    <span id="quiz-count">0</span>
+                    <p>QUIZZES ATTEMPTED</p>
+                </div>
+                <div>
+                    <span id="game-count">0</span>
+                    <p>GAMES PLAYED</p>
+                </div>
+                <div>
+                    <span id="accuracy">0%</span>
+                    <p>QUIZ ACCURACY</p>
+                </div>
+                <div>
+                    <span id="sessions-count">0</span>
+                    <p>LEARNING SESSIONS</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOPIC PROGRESS -->
+        <section class="topic-section" id="topic-progress">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">02 / KNOW YOUR TOPICS</p>
+                    <h2>DSA <span>PROGRESS.</span></h2>
+                </div>
+                <p class="section-note">One topic at a time.</p>
+            </div>
+
+            <div class="topic-controls">
+                <input type="text" id="topic-search"
+                    placeholder="Search a topic...">
+
+                <select id="status-filter">
+                    <option value="all">All Topics</option>
+                    <option value="not-started">Not Started</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <select id="sort-filter">
+                    <option value="default">Default Order</option>
+                    <option value="progress-high">Highest Progress</option>
+                    <option value="progress-low">Lowest Progress</option>
+                    <option value="name">Name A-Z</option>
+                </select>
+            </div>
+
+            <div class="topic-list" id="topic-list"></div>
+
+            <p class="empty-message" id="empty-message">
+                No topics match your search.
+            </p>
+        </section>
+
+        <!-- CONTINUE LEARNING -->
+        <section class="continue-section">
+            <div class="continue-copy">
+                <p class="eyebrow">03 / PICK UP WHERE YOU LEFT</p>
+                <h2>READY FOR YOUR <span>NEXT STEP?</span></h2>
+                <p id="continue-description">
+                    Start exploring a DSA topic and build your progress
+                    one lesson at a time.
+                </p>
+                <a href="../modules/arrays/arrays.html"
+                   class="primary-button" id="continue-button">
+                    START LEARNING ↗
+                </a>
+            </div>
+
+            <div class="continue-art">
+                <div class="step-number">01</div>
+                <p>LEARN.</p>
+                <p>PRACTICE.</p>
+                <p>REPEAT.</p>
+            </div>
+        </section>
+
+        <!-- GAME STATISTICS -->
+        <section class="game-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">04 / PLAY AND IMPROVE</p>
+                    <h2>GAME <span>STATISTICS.</span></h2>
+                </div>
+            </div>
+
+            <div class="game-grid">
+                <div class="game-card">
+                    <span class="game-number">01</span>
+                    <h3>QUIZ ARENA</h3>
+                    <p>Test your DSA knowledge.</p>
+                    <strong id="quiz-best">Best: 0</strong>
+                </div>
+
+                <div class="game-card">
+                    <span class="game-number">02</span>
+                    <h3>DAILY CHALLENGE</h3>
+                    <p>Build a consistent habit.</p>
+                    <strong id="daily-completed">0 completed</strong>
+                </div>
+
+                <div class="game-card">
+                    <span class="game-number">03</span>
+                    <h3>TIME TRIALS</h3>
+                    <p>Practice under time limits.</p>
+                    <strong id="time-trials">0 played</strong>
+                </div>
+
+                <div class="game-card">
+                    <span class="game-number">04</span>
+                    <h3>BOSS BATTLES</h3>
+                    <p>Take on the toughest topics.</p>
+                    <strong id="boss-wins">0 victories</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY CALENDAR -->
+        <section class="activity-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">05 / SHOW UP AND GROW</p>
+                    <h2>ACTIVITY <span>TRACKER.</span></h2>
+                </div>
+                <p class="section-note">Your learning history.</p>
+            </div>
+
+            <div class="activity-panel">
+                <div class="calendar-header">
+                    <button id="prev-month" aria-label="Previous month">←</button>
+                    <h3 id="calendar-month"></h3>
+                    <button id="next-month" aria-label="Next month">→</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar-grid"></div>
+
+                <div class="calendar-legend">
+                    <span>LESS ACTIVITY</span>
+                    <i class="level-0"></i>
+                    <i class="level-1"></i>
+                    <i class="level-2"></i>
+                    <i class="level-3"></i>
+                    <span>MORE ACTIVITY</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section class="achievement-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">06 / LITTLE WINS MATTER</p>
+                    <h2>YOUR <span>ACHIEVEMENTS.</span></h2>
+                </div>
+            </div>
+
+            <div class="achievement-grid" id="achievement-grid"></div>
+        </section>
+
+        <!-- RESET -->
+        <section class="reset-section">
+            <div>
+                <p class="eyebrow">YOUR DATA, YOUR CHOICE</p>
+                <h3>WANT TO START FRESH?</h3>
+                <p>Resetting clears your saved progress on this browser.</p>
+            </div>
+            <button id="reset-progress" class="reset-button">
+                RESET PROGRESS
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+        <p>LEARN. PRACTICE. MASTER.</p>
+        <p>© <span id="year"></span> ALGOVISTA</p>
+    </footer>
+
+    <script src="progress.js"></script>
+</body>
+</html>
