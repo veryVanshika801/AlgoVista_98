@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complexity Explorer | AlgoVista</title>
+    <link rel="stylesheet" href="complexity.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="../../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="#library">EXPLORE</a>
+            <a href="#comparison">COMPARE</a>
+            <a href="#revision">REVISION</a>
+        </div>
+
+        <a href="#library" class="nav-button">START LEARNING ↗</a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-top">
+            <span class="eyebrow">02 / YOUR LEARNING DESK</span>
+            <span class="hero-label">TIME + SPACE COMPLEXITY</span>
+        </div>
+
+        <div class="hero-main">
+            <div>
+                <h1>HOW FAST<br>DOES YOUR <span>CODE GROW?</span></h1>
+                <p>
+                    Understand algorithm efficiency, compare growth rates
+                    and learn to think beyond just getting the right answer.
+                </p>
+                <a href="#library" class="primary-button">EXPLORE COMPLEXITY ↗</a>
+            </div>
+
+            <div class="hero-art">
+                <div class="art-heading">GROWTH IS EVERYTHING.</div>
+                <div class="art-bars">
+                    <div class="art-bar bar-one">O(1)</div>
+                    <div class="art-bar bar-two">O(log n)</div>
+                    <div class="art-bar bar-three">O(n)</div>
+                    <div class="art-bar bar-four">O(n²)</div>
+                </div>
+                <div class="art-caption">INPUT SIZE →</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="overview section-wrap">
+        <div class="section-heading">
+            <span class="eyebrow">01 / THE BIG PICTURE</span>
+            <h2>COMPLEXITY AT A GLANCE.</h2>
+        </div>
+
+        <div class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-number">08</span>
+                <span class="stat-label">CORE COMPLEXITIES</span>
+                <p>From constant to factorial growth.</p>
+            </article>
+
+            <article class="stat-card cyan-card">
+                <span class="stat-number">12+</span>
+                <span class="stat-label">DSA TOPICS</span>
+                <p>Algorithm examples across DSA.</p>
+            </article>
+
+            <article class="stat-card yellow-card">
+                <span class="stat-number">02</span>
+                <span class="stat-label">MAIN MEASURES</span>
+                <p>Time complexity and space complexity.</p>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">WAYS TO IMPROVE</span>
+                <p>Learn to write more efficient code.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- BIG O QUICK REFERENCE -->
+    <section class="reference-section section-wrap" id="library">
+        <div class="section-heading">
+            <span class="eyebrow">02 / QUICK REFERENCE</span>
+            <h2>MEET THE BIG O FAMILY.</h2>
+            <p>Choose a complexity to understand how it behaves as input grows.</p>
+        </div>
+
+        <div class="complexity-grid" id="complexity-grid"></div>
+    </section>
+
+    <!-- COMPLEXITY DETAIL -->
+    <section class="detail-section section-wrap" id="complexity-detail">
+        <div class="section-heading">
+            <span class="eyebrow">03 / DEEPER UNDERSTANDING</span>
+            <h2>BREAK IT DOWN.</h2>
+        </div>
+
+        <div class="detail-panel">
+            <div class="detail-top">
+                <div>
+                    <span class="eyebrow">SELECTED COMPLEXITY</span>
+                    <h3 id="detail-name">O(1) — CONSTANT</h3>
+                </div>
+                <span class="complexity-tag" id="detail-tag">VERY EFFICIENT</span>
+            </div>
+
+            <p id="detail-description"></p>
+
+            <div class="detail-columns">
+                <div class="detail-box">
+                    <h4>THE IDEA</h4>
+                    <p id="detail-analogy"></p>
+                </div>
+
+                <div class="detail-box">
+                    <h4>WHERE YOU'LL FIND IT</h4>
+                    <p id="detail-usage"></p>
+                </div>
+            </div>
+
+            <div class="code-example">
+                <div class="code-heading">
+                    <span>JAVA EXAMPLE</span>
+                    <span id="detail-code-label">CONSTANT TIME</span>
+                </div>
+                <pre><code id="detail-code"></code></pre>
+            </div>
+
+            <div class="detail-footer">
+                <span>TIME: <strong id="detail-time"></strong></span>
+                <span>SPACE: <strong id="detail-space"></strong></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- GROWTH CHART -->
+    <section class="chart-section section-wrap" id="growth-chart">
+        <div class="section-heading">
+            <span class="eyebrow">04 / VISUAL LEARNING</span>
+            <h2>WATCH THE GROWTH.</h2>
+            <p>Change the input size and see how the number of operations grows.</p>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-controls">
+                <div>
+                    <label for="input-size">INPUT SIZE (N)</label>
+                    <div class="input-value" id="input-size-value">10</div>
+                </div>
+
+                <input type="range" id="input-size" min="1" max="20" value="10">
+
+                <button class="small-button" id="reset-chart">RESET</button>
+            </div>
+
+            <div class="chart-legend" id="chart-legend"></div>
+
+            <div class="chart-canvas-wrap">
+                <canvas id="growth-canvas"></canvas>
+            </div>
+
+            <div class="growth-results" id="growth-results"></div>
+        </div>
+    </section>
+
+    <!-- ALGORITHM LIBRARY -->
+    <section class="algorithm-section section-wrap" id="algorithms">
+        <div class="section-heading">
+            <span class="eyebrow">05 / DSA LIBRARY</span>
+            <h2>ALGORITHMS UNDER THE LENS.</h2>
+            <p>Explore the time and space complexity of common algorithms.</p>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="algorithm-search" placeholder="Search algorithms or topics...">
+
+            <select id="topic-filter">
+                <option value="all">ALL TOPICS</option>
+                <option value="Arrays">Arrays</option>
+                <option value="Searching">Searching</option>
+                <option value="Sorting">Sorting</option>
+                <option value="Recursion">Recursion</option>
+                <option value="Linked Lists">Linked Lists</option>
+                <option value="Stacks & Queues">Stacks & Queues</option>
+                <option value="Hashing">Hashing</option>
+                <option value="Trees">Trees</option>
+                <option value="Graphs">Graphs</option>
+                <option value="Greedy">Greedy</option>
+                <option value="Dynamic Programming">Dynamic Programming</option>
+                <option value="Backtracking">Backtracking</option>
+            </select>
+
+            <select id="complexity-filter">
+                <option value="all">ALL COMPLEXITIES</option>
+                <option value="O(1)">O(1)</option>
+                <option value="O(log n)">O(log n)</option>
+                <option value="O(n)">O(n)</option>
+                <option value="O(n log n)">O(n log n)</option>
+                <option value="O(n²)">O(n²)</option>
+                <option value="O(n³)">O(n³)</option>
+                <option value="O(2ⁿ)">O(2ⁿ)</option>
+                <option value="O(n!)">O(n!)</option>
+            </select>
+        </div>
+
+        <div class="algorithm-count" id="algorithm-count"></div>
+        <div class="algorithm-grid" id="algorithm-grid"></div>
+        <p class="empty-message" id="empty-message" hidden>No matching algorithms found.</p>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="comparison-section section-wrap" id="comparison">
+        <div class="section-heading">
+            <span class="eyebrow">06 / SIDE BY SIDE</span>
+            <h2>WHO'S MORE EFFICIENT?</h2>
+            <p>Pick two algorithms and compare their performance.</p>
+        </div>
+
+        <div class="comparison-controls">
+            <div>
+                <label for="compare-one">ALGORITHM ONE</label>
+                <select id="compare-one"></select>
+            </div>
+
+            <div class="versus">VS</div>
+
+            <div>
+                <label for="compare-two">ALGORITHM TWO</label>
+                <select id="compare-two"></select>
+            </div>
+
+            <button class="primary-button" id="compare-button">COMPARE ↗</button>
+        </div>
+
+        <div class="comparison-result" id="comparison-result">
+            <p>Select two algorithms and press compare to see the results.</p>
+        </div>
+    </section>
+
+    <!-- REVISION NOTES -->
+    <section class="revision-section section-wrap" id="revision">
+        <div class="section-heading">
+            <span class="eyebrow">07 / BEFORE THE EXAM</span>
+            <h2>THE QUICK REVISION DESK.</h2>
+            <p>Short notes to help you revise the important concepts.</p>
+        </div>
+
+        <div class="revision-grid">
+            <article class="revision-card">
+                <span>01</span>
+                <h3>WHAT IS TIME COMPLEXITY?</h3>
+                <p>Time complexity describes how the number of operations performed by an algorithm grows with input size. It does not directly measure clock time.</p>
+            </article>
+
+            <article class="revision-card">
+                <span>02</span>
+                <h3>WHAT IS SPACE COMPLEXITY?</h3>
+                <p>Space complexity describes how much memory an algorithm requires as the input size increases. It can include auxiliary memory used during execution.</p>
+            </article>
+
+            <article class="revision-card">
+                <span>03</span>
+                <h3>WHAT IS BIG O?</h3>
+                <p>Big O notation describes an asymptotic upper bound on an algorithm's growth rate. It helps us reason about performance for large inputs.</p>
+            </article>
+
+            <article class="revision-card">
+                <span>04</span>
+                <h3>BEST, AVERAGE AND WORST CASE</h3>
+                <p>Best case is the most favourable input, average case represents expected behaviour, and worst case is the maximum work for inputs of a given size.</p>
+            </article>
+
+            <article class="revision-card">
+                <span>05</span>
+                <h3>DROP CONSTANTS</h3>
+                <p>In asymptotic analysis, constant factors are ignored. For example, O(2n) simplifies to O(n).</p>
+            </article>
+
+            <article class="revision-card">
+                <span>06</span>
+                <h3>KEEP THE DOMINANT TERM</h3>
+                <p>For large input sizes, the fastest-growing term dominates. Therefore, O(n² + n + 1) simplifies to O(n²).</p>
+            </article>
+
+            <article class="revision-card">
+                <span>07</span>
+                <h3>NESTED LOOPS</h3>
+                <p>Two independent nested loops that each run n times often produce O(n²) time complexity.</p>
+            </article>
+
+            <article class="revision-card">
+                <span>08</span>
+                <h3>RECURSION</h3>
+                <p>Recursive algorithms need analysis of both the work done in each call and the number of recursive calls. The call stack also uses memory.</p>
+            </article>
+        </div>
+
+        <div class="revision-tip">
+            <strong>EXAM TIP:</strong>
+            Always identify the input size, count the dominant operations,
+            simplify the expression and state the final complexity.
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-section section-wrap" id="quiz">
+        <div class="section-heading">
+            <span class="eyebrow">08 / TEST YOURSELF</span>
+            <h2>THE COMPLEXITY CHECK.</h2>
+            <p>A short quiz to check whether the concepts have clicked.</p>
+        </div>
+
+        <div class="quiz-panel">
+            <div class="quiz-top">
+                <span id="quiz-progress">QUESTION 1 / 5</span>
+                <span id="quiz-score">SCORE: 0</span>
+            </div>
+
+            <h3 id="quiz-question"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p id="quiz-feedback" aria-live="polite"></p>
+
+            <button class="primary-button" id="next-question" disabled>NEXT QUESTION ↗</button>
+            <button class="small-button" id="restart-quiz">RESTART QUIZ</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="../../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+        <p>UNDERSTAND THE GROWTH. IMPROVE THE CODE.</p>
+        <span>© <span id="year"></span> ALGOVISTA</span>
+    </footer>
+
+    <script src="complexity.js"></script>
+</body>
+</html>

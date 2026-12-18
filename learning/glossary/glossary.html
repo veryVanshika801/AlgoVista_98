@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Glossary | AlgoVista</title>
+    <link rel="stylesheet" href="glossary.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="../../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="../cheat-sheets/cheat-sheets.html">CHEAT SHEETS</a>
+            <a href="../complexity/complexity.html">COMPLEXITY</a>
+            <a href="../roadmap/roadmap.html">ROADMAP</a>
+        </nav>
+
+        <a href="../../index.html" class="nav-button">BACK TO HOME ↗</a>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-topline">04 / YOUR LEARNING DESK</div>
+
+        <div class="hero-content">
+            <div>
+                <p class="eyebrow">THE DSA DICTIONARY</p>
+                <h1>KNOW YOUR <span>TERMS.</span></h1>
+                <p class="hero-description">
+                    Every concept, one simple explanation.
+                    Search, explore and understand the language of DSA.
+                </p>
+            </div>
+
+            <div class="hero-side">
+                <div class="hero-letter">ABC</div>
+                <p>LEARN A LITTLE EVERY DAY.</p>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat">
+                <strong id="total-terms">0</strong>
+                <span>TERMS</span>
+            </div>
+
+            <div class="stat">
+                <strong id="total-categories">14</strong>
+                <span>CATEGORIES</span>
+            </div>
+
+            <div class="stat">
+                <strong id="explored-count">0</strong>
+                <span>EXPLORED</span>
+            </div>
+
+            <div class="stat">
+                <strong id="favorite-count">0</strong>
+                <span>FAVOURITES</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SEARCH -->
+    <main>
+
+        <section class="search-section">
+            <div class="section-label">01 / FIND A TERM</div>
+
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search terms, definitions or keywords..."
+                    autocomplete="off"
+                >
+                <button id="clear-search" type="button">CLEAR</button>
+            </div>
+
+            <p class="search-hint">
+                Try searching for Binary Search, Recursion, BFS, Big O...
+            </p>
+        </section>
+
+
+        <!-- WORD OF THE DAY -->
+        <section class="daily-section">
+            <div class="daily-card">
+                <div class="daily-content">
+                    <span class="section-label">02 / WORD OF THE DAY</span>
+                    <h2 id="daily-term">LOADING...</h2>
+                    <p id="daily-definition"></p>
+                    <button id="daily-open" class="yellow-button" type="button">
+                        EXPLORE THIS TERM ↗
+                    </button>
+                </div>
+
+                <div class="daily-decoration">01</div>
+            </div>
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="quick-actions">
+            <button id="random-button" class="action-card" type="button">
+                <span class="action-number">01</span>
+                <span class="action-symbol">?</span>
+                <strong>RANDOM TERM</strong>
+                <small>Discover something new.</small>
+            </button>
+
+            <button id="favorites-button" class="action-card" type="button">
+                <span class="action-number">02</span>
+                <span class="action-symbol">★</span>
+                <strong>MY FAVOURITES</strong>
+                <small>Revise your saved terms.</small>
+            </button>
+
+            <button id="revision-button" class="action-card" type="button">
+                <span class="action-number">03</span>
+                <span class="action-symbol">R</span>
+                <strong>QUICK REVISION</strong>
+                <small>Compact definitions mode.</small>
+            </button>
+        </section>
+
+
+        <!-- ALPHABET -->
+        <section class="alphabet-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">03 / ALPHABETICAL INDEX</span>
+                    <h2>FIND YOUR LETTER.</h2>
+                </div>
+                <button id="all-letters" class="text-button" type="button">
+                    SHOW ALL
+                </button>
+            </div>
+
+            <div class="alphabet-list" id="alphabet-list"></div>
+        </section>
+
+
+        <!-- CATEGORY FILTERS -->
+        <section class="category-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">04 / EXPLORE BY TOPIC</span>
+                    <h2>CHOOSE YOUR AREA.</h2>
+                </div>
+            </div>
+
+            <div class="category-list" id="category-list"></div>
+        </section>
+
+
+        <!-- RESULTS -->
+        <section class="glossary-section" id="glossary">
+            <div class="section-heading results-heading">
+                <div>
+                    <span class="section-label">05 / THE DICTIONARY</span>
+                    <h2 id="results-title">ALL TERMS.</h2>
+                    <p id="results-description">Explore the complete DSA vocabulary.</p>
+                </div>
+
+                <div class="results-count">
+                    <strong id="results-count">0</strong>
+                    <span>RESULTS</span>
+                </div>
+            </div>
+
+            <div class="glossary-grid" id="glossary-grid"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+                <h3>NO TERMS FOUND.</h3>
+                <p>Try another keyword or clear your filters.</p>
+                <button id="reset-filters" class="yellow-button" type="button">
+                    RESET FILTERS
+                </button>
+            </div>
+        </section>
+
+
+        <!-- RECENTLY VIEWED -->
+        <section class="recent-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">06 / YOUR ACTIVITY</span>
+                    <h2>RECENTLY EXPLORED.</h2>
+                </div>
+            </div>
+
+            <div class="recent-list" id="recent-list"></div>
+            <p class="recent-empty" id="recent-empty">Your recently viewed terms will appear here.</p>
+        </section>
+
+
+        <!-- PROGRESS -->
+        <section class="progress-section">
+            <div class="progress-card">
+                <div>
+                    <span class="section-label">07 / YOUR PROGRESS</span>
+                    <h2>KEEP BUILDING YOUR VOCABULARY.</h2>
+                    <p>Every term you explore takes you one step further.</p>
+                </div>
+
+                <div class="progress-details">
+                    <strong id="progress-percent">0%</strong>
+                    <span>TERMS EXPLORED</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <button id="reset-progress" class="reset-button" type="button">
+                        RESET GLOSSARY PROGRESS
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- TERM DETAIL MODAL -->
+    <div class="modal-overlay" id="term-modal" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+            <div class="modal-header">
+                <span id="modal-category">CATEGORY</span>
+                <button id="close-modal" class="close-button" type="button" aria-label="Close">
+                    ×
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-meta">
+                    <span id="modal-difficulty">BEGINNER</span>
+                    <span id="modal-number">TERM 01</span>
+                </div>
+
+                <h2 id="modal-title">TERM NAME</h2>
+
+                <p id="modal-definition" class="modal-definition"></p>
+
+                <div class="modal-block">
+                    <h3>IN SIMPLE WORDS</h3>
+                    <p id="modal-simple"></p>
+                </div>
+
+                <div class="modal-block">
+                    <h3>EXAMPLE</h3>
+                    <pre id="modal-example"></pre>
+                </div>
+
+                <div class="modal-block">
+                    <h3>WHERE IS IT USED?</h3>
+                    <p id="modal-usage"></p>
+                </div>
+
+                <div class="modal-block">
+                    <h3>TIME / SPACE COMPLEXITY</h3>
+                    <p id="modal-complexity"></p>
+                </div>
+
+                <div class="modal-block">
+                    <h3>RELATED TERMS</h3>
+                    <div id="modal-related" class="related-list"></div>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="copy-definition" class="black-button" type="button">
+                        COPY DEFINITION
+                    </button>
+
+                    <button id="modal-favorite" class="yellow-button" type="button">
+                        ☆ SAVE FAVOURITE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- QUICK REVISION MODAL -->
+    <div class="modal-overlay" id="revision-modal" aria-hidden="true">
+        <div class="revision-box" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <span>QUICK REVISION / FLASHCARDS</span>
+                <button id="close-revision" class="close-button" type="button" aria-label="Close">
+                    ×
+                </button>
+            </div>
+
+            <div class="revision-content">
+                <span id="revision-counter">TERM 01</span>
+                <h2 id="revision-term">ARRAY</h2>
+                <p id="revision-definition" hidden></p>
+
+                <button id="reveal-definition" class="yellow-button" type="button">
+                    REVEAL DEFINITION
+                </button>
+
+                <div class="revision-controls">
+                    <button id="previous-revision" class="black-button" type="button">
+                        ← PREVIOUS
+                    </button>
+                    <button id="next-revision" class="black-button" type="button">
+                        NEXT →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">
+            <span class="brand-symbol">A.</span>
+            <strong>ALGOVISTA</strong>
+        </div>
+
+        <p>LEARN THE TERMS. UNDERSTAND THE LOGIC.</p>
+        <span>© <span id="year"></span> ALGOVISTA</span>
+    </footer>
+
+
+    <script src="glossary.js"></script>
+</body>
+</html>

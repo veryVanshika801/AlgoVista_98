@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Roadmap | AlgoVista</title>
+    <link rel="stylesheet" href="roadmap.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="../../index.html" class="brand">
+            <span class="brand-symbol">A.</span>
+            <span>ALGOVISTA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="../../index.html">HOME</a>
+            <a href="../cheat-sheets/cheat-sheets.html">CHEAT SHEETS</a>
+            <a href="../complexity/complexity.html">COMPLEXITY</a>
+        </div>
+
+        <a href="#roadmap" class="nav-button">VIEW ROADMAP ↗</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-topline">
+                <span>03 / YOUR LEARNING DESK</span>
+                <span>THE DSA JOURNEY</span>
+            </div>
+
+            <div class="hero-content">
+                <div>
+                    <p class="eyebrow">LEARN. PRACTICE. LEVEL UP.</p>
+                    <h1>YOUR NEXT<br> <span>STEP.</span></h1>
+                    <p class="hero-description">
+                        A structured path from the basics to advanced
+                        problem-solving. Learn in order, track your progress,
+                        and build your DSA foundation one topic at a time.
+                    </p>
+
+                    <a href="#roadmap" class="primary-button">
+                        START YOUR JOURNEY ↗
+                    </a>
+                </div>
+
+                <div class="hero-art" aria-label="Roadmap illustration">
+                    <div class="art-label">THE PATH TO MASTERY</div>
+                    <div class="path-line"></div>
+                    <div class="path-node node-one">01</div>
+                    <div class="path-node node-two">02</div>
+                    <div class="path-node node-three">03</div>
+                    <div class="path-node node-four">04</div>
+                    <div class="art-caption">ONE STEP AT A TIME.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="progress-section" id="progress">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR CURRENT STATUS</p>
+                    <h2>THE BIG PICTURE.</h2>
+                </div>
+                <span class="section-number">01 / PROGRESS</span>
+            </div>
+
+            <div class="progress-panel">
+                <div class="progress-main">
+                    <div>
+                        <span class="small-label">OVERALL COMPLETION</span>
+                        <div class="progress-number">
+                            <strong id="overall-percent">0%</strong>
+                            <span>OF YOUR ROADMAP</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="overall-progress"></div>
+                    </div>
+                </div>
+
+                <div class="progress-stats">
+                    <div>
+                        <strong id="completed-count">0</strong>
+                        <span>COMPLETED</span>
+                    </div>
+                    <div>
+                        <strong id="remaining-count">0</strong>
+                        <span>REMAINING</span>
+                    </div>
+                    <div>
+                        <strong id="stage-count">0/7</strong>
+                        <span>STAGES STARTED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="next-section">
+            <div class="next-card">
+                <div class="next-copy">
+                    <span class="small-label">YOUR NEXT RECOMMENDED STEP</span>
+                    <h2 id="next-topic-name">Programming Basics</h2>
+                    <p id="next-topic-description">
+                        Start with the foundations of programming and problem-solving.
+                    </p>
+                    <span id="next-topic-meta" class="next-meta">FOUNDATIONS · BEGINNER</span>
+                </div>
+
+                <button id="next-topic-button" class="primary-button">
+                    VIEW TOPIC ↗
+                </button>
+            </div>
+        </section>
+
+        <section class="roadmap-section" id="roadmap">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE LEARNING PATH</p>
+                    <h2>FOLLOW THE ROUTE.</h2>
+                    <p class="section-description">
+                        Move through the stages in order. Complete topics
+                        to unlock your next learning milestones.
+                    </p>
+                </div>
+                <span class="section-number">02 / ROADMAP</span>
+            </div>
+
+            <div class="roadmap-controls">
+                <input
+                    type="search"
+                    id="topic-search"
+                    placeholder="Search a topic..."
+                    aria-label="Search topics"
+                >
+
+                <select id="stage-filter" aria-label="Filter by stage">
+                    <option value="all">All stages</option>
+                </select>
+
+                <select id="difficulty-filter" aria-label="Filter by difficulty">
+                    <option value="all">All difficulties</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+
+                <select id="status-filter" aria-label="Filter by status">
+                    <option value="all">All topics</option>
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+
+            <div class="roadmap-legend">
+                <span><i class="legend-dot completed-dot"></i> Completed</span>
+                <span><i class="legend-dot current-dot"></i> Next up</span>
+                <span><i class="legend-dot pending-dot"></i> Pending</span>
+            </div>
+
+            <div id="roadmap-container" class="roadmap-container"></div>
+
+            <p id="no-topics" class="empty-message" hidden>
+                No topics match your search. Try another filter.
+            </p>
+        </section>
+
+        <section class="skills-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BEFORE YOU MOVE FORWARD</p>
+                    <h2>SKILL CHECKLIST.</h2>
+                    <p class="section-description">
+                        Keep track of the important skills you want to develop.
+                    </p>
+                </div>
+                <span class="section-number">03 / SKILLS</span>
+            </div>
+
+            <div class="skills-grid" id="skills-grid"></div>
+        </section>
+
+        <section class="revision-section">
+            <div>
+                <p class="eyebrow">NEED A QUICK RECAP?</p>
+                <h2>REVISE AS YOU GO.</h2>
+                <p>
+                    Learning a topic is only the beginning. Revisit key
+                    concepts and understand how efficient your solutions are.
+                </p>
+            </div>
+
+            <div class="revision-links">
+                <a href="../cheat-sheets/cheat-sheets.html">
+                    <span>01</span>
+                    <div>
+                        <strong>CHEAT SHEETS</strong>
+                        <small>Quick revision notes for DSA topics.</small>
+                    </div>
+                    <b>↗</b>
+                </a>
+
+                <a href="../complexity/complexity.html">
+                    <span>02</span>
+                    <div>
+                        <strong>COMPLEXITY EXPLORER</strong>
+                        <small>Understand time and space complexity.</small>
+                    </div>
+                    <b>↗</b>
+                </a>
+            </div>
+        </section>
+
+        <section class="reset-section">
+            <p>
+                Progress is saved on this device using your browser.
+            </p>
+            <button id="reset-progress" class="reset-button">
+                RESET ROADMAP PROGRESS
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../../index.html" class="footer-brand">ALGOVISTA.</a>
+        <p>LEARN THE LOGIC. BUILD THE SOLUTION.</p>
+        <span>© <span id="year"></span> ALGOVISTA</span>
+    </footer>
+
+    <!-- Topic details popup -->
+    <div class="modal" id="topic-modal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal" aria-label="Close">
+                ×
+            </button>
+
+            <span class="small-label" id="modal-stage">STAGE 01</span>
+            <h2 id="modal-title">Topic Name</h2>
+            <p id="modal-description"></p>
+
+            <div class="modal-meta">
+                <span id="modal-difficulty"></span>
+                <span id="modal-duration"></span>
+            </div>
+
+            <div class="modal-block">
+                <h3>PREREQUISITES</h3>
+                <p id="modal-prerequisites"></p>
+            </div>
+
+            <div class="modal-block">
+                <h3>WHAT YOU WILL LEARN</h3>
+                <ul id="modal-concepts"></ul>
+            </div>
+
+            <div class="modal-block">
+                <h3>YOUR LEARNING CHECKLIST</h3>
+                <div id="modal-checklist"></div>
+            </div>
+
+            <button id="complete-topic" class="primary-button modal-complete">
+                MARK AS COMPLETED
+            </button>
+        </div>
+    </div>
+
+    <script src="roadmap.js"></script>
+</body>
+</html>
